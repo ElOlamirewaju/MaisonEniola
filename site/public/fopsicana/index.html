@@ -2,11 +2,11 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>FopsiCana 2027 · Mofope's 25th in Punta Cana</title>
 <meta name="robots" content="noindex, nofollow">
 <meta name="description" content="Mofope's 25th birthday trip to Punta Cana, 7–12 August 2027. Planned by Maison Eniola.">
-<meta name="theme-color" content="#14324A">
+<meta name="theme-color" content="#081C24">
 <link rel="icon" href="/icons/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <meta property="og:type" content="website">
@@ -18,248 +18,509 @@
 <meta property="og:url" content="https://maisoneniola.bid/fopsicana/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500..900;1,9..144,500..900&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#FFF4E6,#101d2b);--card:light-dark(#FFFDF8,#172a3d);--ink:light-dark(#14324A,#f6ead8);--mute:light-dark(#5e6b78,#b4bfca);--red:light-dark(#C93D27,#ff7a5c);--pink:light-dark(#F7B6CB,#7a3550);--teal:light-dark(#0B6E78,#5cc8d2);--sun:#F2B33D;--navy:#14324A}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{
+  --night:#081C24;--lagoon:#0F3440;--sea:#EAF2EF;--paper:#FBFAF7;
+  --gold:#C9A86A;--gold-ink:#86662C;--hibiscus:#D4566F;--hib-soft:#F7E3E6;
+  --ink:#0E2229;--mute:#52666C;--rule:rgba(14,34,41,.14);--rule-dk:rgba(201,168,106,.35);
+  --serif:"Cormorant Garamond",Georgia,serif;--sans:Jost,system-ui,sans-serif;
+  --ease:cubic-bezier(.2,.7,.1,1);
+}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Outfit,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Fraunces,Georgia,serif;font-style:italic;font-weight:800;line-height:1.05;margin:0}
-h2{font-size:clamp(36px,6vw,56px)}
-a{color:var(--teal)}html{scroll-padding-top:64px;scroll-behavior:smooth}
-section{padding:72px 16px}.in{max-width:1180px;margin:0 auto}
-.lead{color:var(--mute);max-width:62ch;margin:10px 0 28px}
+html{scroll-behavior:smooth;scroll-padding-top:72px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.65 var(--sans);overflow-x:clip;font-feature-settings:"lnum" 1}
+input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:var(--serif);font-weight:500;margin:0;line-height:1.02;letter-spacing:-.01em}
+h2{font-size:clamp(44px,9vw,76px)}
+h2 em{font-style:italic}
+p{margin:0}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+section{padding:96px 0}
+.intro{max-width:56ch;color:var(--mute);margin:18px 0 44px;font-size:18px}
+.dark{background:var(--night);color:#EDE6DA}.dark .intro{color:#A9B8B6}
+.sea{background:var(--sea)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 26px;border-radius:999px;font:500 15px var(--sans);letter-spacing:.02em;text-decoration:none;border:1px solid var(--gold);color:var(--night);background:var(--gold);cursor:pointer;transition:background .25s,color .25s}
+.btn:hover{background:#D9BD86}
+.btn.ghost{background:transparent;color:var(--gold)}.btn.ghost:hover{background:rgba(201,168,106,.12)}
+.light .btn.ghost,.sea .btn.ghost{color:var(--gold-ink);border-color:var(--gold-ink)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+/* ---------- gate ---------- */
+body.locked{overflow:hidden}
+body.locked main,body.locked header{visibility:hidden}
+#gate{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:24px;background:radial-gradient(120% 70% at 50% 110%,#1d4a52 0%,var(--night) 60%);transition:transform 1s var(--ease)}
+#gate.out{transform:translateY(-100%)}
+.inv{position:relative;width:min(390px,100%);padding:64px 34px 34px;text-align:center;color:#EDE6DA;border:1px solid var(--gold);border-radius:200px 200px 6px 6px;transition:opacity .6s,transform .8s var(--ease)}
+.inv::before{content:"";position:absolute;inset:7px;border:1px solid var(--rule-dk);border-radius:194px 194px 3px 3px;pointer-events:none}
+#gate.out .inv{opacity:0;transform:scale(.96)}
+.inv .pre{font:italic 400 20px var(--serif);color:var(--gold)}
+.inv h1{font:italic 500 clamp(54px,15vw,68px)/1 var(--serif);margin:8px 0 6px}
+.inv .when{font-size:14px;letter-spacing:.06em;color:#A9B8B6}
+.inv form{margin-top:34px;text-align:left}
+.inv label{font-size:13px;color:#A9B8B6}
+.inv input{width:100%;margin:6px 0 18px;padding:10px 2px;font:400 18px var(--sans);color:#fff;background:transparent;border:0;border-bottom:1px solid var(--gold);border-radius:0}
+.inv input:focus{outline:none;border-bottom-width:2px}
+.inv .btn{width:100%}
+.inv .err{min-height:22px;margin-top:10px;font-size:14px;color:#F0A3B1;text-align:center}
+.inv .by{margin-top:18px;font-size:13px;color:#7F9493}.inv .by a{color:var(--gold)}
+.shake{animation:shake .4s}
+@keyframes shake{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+
+/* ---------- header ---------- */
+header{position:fixed;inset:0 0 auto;z-index:40;transition:background .35s,border-color .35s;border-bottom:1px solid transparent}
+header.solid{background:rgba(8,28,36,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-color:var(--rule-dk)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font:italic 500 26px var(--serif);color:#F3ECE0;text-decoration:none}
+.menu-btn{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 4px;background:none;border:0;color:#F3ECE0;font:400 15px var(--sans);letter-spacing:.04em;cursor:pointer}
+.menu-btn i{display:block;width:22px;height:1px;background:var(--gold);box-shadow:0 6px 0 var(--gold)}
+#bar{position:absolute;left:0;bottom:-1px;height:2px;width:0;background:var(--gold)}
+#menu{position:fixed;inset:0;z-index:50;background:var(--night);color:#F3ECE0;display:flex;flex-direction:column;padding:22px;opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}
+#menu.open{opacity:1;visibility:visible}
+#menu .top{display:flex;justify-content:space-between;align-items:center;height:42px}
+#menu nav{margin:auto 0;display:flex;flex-direction:column;gap:2px}
+#menu nav a{font:italic 400 clamp(38px,10vw,56px)/1.15 var(--serif);text-decoration:none;color:#F3ECE0;transform:translateY(12px);opacity:0;transition:transform .5s var(--ease),opacity .5s,color .2s}
+#menu.open nav a{transform:none;opacity:1}
+#menu nav a:hover{color:var(--gold)}
+#menu .foot{font-size:14px;color:#7F9493}
+
+/* ---------- hero ---------- */
+#home{position:relative;min-height:100svh;padding:110px 0 64px;background:radial-gradient(90% 60% at 80% 20%,rgba(201,168,106,.18),transparent 60%),radial-gradient(80% 60% at 10% 100%,#174a54 0%,transparent 70%),var(--night);color:#F3ECE0;overflow:hidden;display:flex;align-items:center}
+.hero{display:grid;gap:44px;align-items:center;width:100%}
+@media(min-width:880px){.hero{grid-template-columns:1.15fr .85fr}}
+.arch{position:relative;aspect-ratio:3/4;max-width:420px;width:58%;max-height:42svh;justify-self:center;border-radius:999px 999px 4px 4px;overflow:hidden;outline:1px solid var(--gold);outline-offset:10px}
+@media(min-width:880px){.arch{order:2;width:100%}}
+.arch img{width:100%;height:100%;object-fit:cover;animation:drift 26s ease-in-out infinite alternate}
+@keyframes drift{from{transform:scale(1.04)}to{transform:scale(1.14) translate(-2%,1%)}}
+.hero .lead{font:italic 400 22px var(--serif);color:var(--gold)}
+.hero h1{font:italic 500 clamp(72px,19vw,150px)/.9 var(--serif);margin:10px 0 18px;letter-spacing:-.02em}
+.hero h1 span{display:block;font-style:normal;font-weight:400;font-size:.42em;letter-spacing:.2em;color:var(--gold);margin-top:6px}
+.hero .where{max-width:34ch;color:#C8D2CF;font-size:17px}
+.count{display:flex;gap:0;margin:34px 0 30px;border-top:1px solid var(--rule-dk);border-bottom:1px solid var(--rule-dk)}
+.count div{flex:1;padding:14px 0;text-align:center}
+.count div+div{border-left:1px solid var(--rule-dk)}
+.count b{display:block;font:500 clamp(34px,9vw,48px)/1 var(--serif);font-variant-numeric:lining-nums tabular-nums}
+.count small{font-size:12px;color:#A9B8B6;letter-spacing:.06em}
+.hero .acts{display:flex;flex-wrap:wrap;gap:12px}
+.cnote{font-size:13px;color:#7F9493;margin-top:-18px;margin-bottom:28px}
+
+/* ---------- tag strip ---------- */
+.tag{background:var(--lagoon);color:#E5EDEA;padding:34px 0}
+.tag .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px}
+.tag p{font:italic 400 24px/1.25 var(--serif);max-width:30ch}
+.tag nav{display:flex;flex-wrap:wrap;gap:10px}
+.tag a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid var(--rule-dk);border-radius:999px;text-decoration:none;font-size:15px;transition:border-color .2s,background .2s}
+.tag a:hover{border-color:var(--gold);background:rgba(201,168,106,.1)}
+.tag a.rev{background:var(--gold);color:var(--night);border-color:var(--gold)}
+
+/* ---------- letter ---------- */
+.letter{display:grid;gap:44px;align-items:center}
+@media(min-width:880px){.letter{grid-template-columns:.8fr 1.2fr;gap:72px}}
+.letter figure{margin:0;border-radius:999px 999px 4px 4px;overflow:hidden;aspect-ratio:4/5;max-width:380px}
+.letter figure img{width:100%;height:100%;object-fit:cover}
+.letter blockquote{margin:22px 0 22px;font:italic 400 clamp(26px,5.4vw,36px)/1.3 var(--serif);color:var(--ink)}
+.letter cite{font-style:normal;font-size:15px;color:var(--gold-ink);letter-spacing:.04em}
+.draft{margin-top:14px;font-size:13px;color:var(--mute)}
+
+/* ---------- tracker ---------- */
+.steps{list-style:none;margin:0;padding:0;position:relative;display:grid;gap:0}
+.steps li{position:relative;padding:0 0 34px 64px}
+.steps li::before{content:"";position:absolute;left:21px;top:44px;bottom:0;width:1px;background:var(--rule)}
+.steps li:last-child::before{display:none}
+.steps li.done::before{background:var(--gold)}
+.steps .dot{position:absolute;left:0;top:0;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font:500 20px var(--serif);border:1px solid var(--rule);background:var(--paper);color:var(--mute)}
+.steps .done .dot{background:var(--gold);border-color:var(--gold);color:var(--night)}
+.steps .next .dot{border-color:var(--gold-ink);color:var(--gold-ink);box-shadow:0 0 0 0 rgba(201,168,106,.6);animation:ping 2.4s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 14px rgba(201,168,106,0)}100%{box-shadow:0 0 0 0 rgba(201,168,106,0)}}
+.steps h3{font-size:30px;padding-top:4px}
+.steps .st{display:inline-block;margin:6px 0 6px;font-size:13px;letter-spacing:.04em;color:var(--mute)}
+.steps .done .st{color:var(--gold-ink)}.steps .next .st{color:var(--hibiscus);font-weight:500}
+.steps p{color:var(--mute);max-width:52ch}
+@media(min-width:880px){
+  .steps{grid-template-columns:repeat(4,1fr);gap:26px}
+  .steps li{padding:64px 0 0}
+  .steps li::before{left:44px;right:-26px;top:21px;bottom:auto;width:auto;height:1px}
+}
+
+/* ---------- itinerary ---------- */
+.tabs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -22px 34px;padding:0 22px 4px;scroll-snap-type:x mandatory}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none;scroll-snap-align:start;min-width:86px;padding:12px 14px 14px;border:1px solid var(--rule-dk);border-radius:999px 999px 10px 10px;background:transparent;color:#C8D2CF;font:400 13px var(--sans);letter-spacing:.04em;cursor:pointer;text-align:center;transition:background .25s,color .25s,border-color .25s}
+.tabs button b{display:block;font:500 34px/1 var(--serif);color:#F3ECE0;margin-top:4px}
+.tabs button[aria-selected=true]{background:var(--gold);border-color:var(--gold);color:var(--night)}
+.tabs button[aria-selected=true] b{color:var(--night)}
+.tabs button.bd{border-color:var(--hibiscus)}
+.tabs button.bd[aria-selected=true]{background:var(--hibiscus);color:#fff}.tabs button.bd[aria-selected=true] b{color:#fff}
+.panel{display:grid;gap:30px;transition:opacity .35s,transform .35s var(--ease)}
+.panel.swap{opacity:0;transform:translateY(8px)}
+@media(min-width:880px){.panel{grid-template-columns:.9fr 1.1fr;gap:64px}}
+.panel .dn{font-size:14px;color:var(--gold);letter-spacing:.06em}
+.panel h3{font:italic 500 clamp(48px,11vw,80px)/1 var(--serif);margin:8px 0 12px}
+.panel .bdline{color:#F0A3B1;font:italic 400 20px var(--serif)}
+.times{list-style:none;margin:0;padding:0}
+.times li{display:grid;grid-template-columns:96px 1fr;gap:18px;padding:18px 0;border-top:1px solid var(--rule-dk)}
+.times li:last-child{border-bottom:1px solid var(--rule-dk)}
+.times b{font:500 22px/1.2 var(--serif);color:var(--gold)}
+.dayctl{display:flex;gap:10px;margin-top:22px}
+.dayctl button{width:48px;height:48px;border-radius:50%;border:1px solid var(--rule-dk);background:none;color:var(--gold);font-size:18px;cursor:pointer}
+.dayctl button:hover{border-color:var(--gold)}
+.itnote{margin-top:44px;font-size:14px;color:#7F9493}
+
+/* ---------- details ---------- */
+.facts{display:grid;margin:0;border-top:1px solid var(--rule)}
+@media(min-width:720px){.facts{grid-template-columns:1fr 1fr;column-gap:56px}}
+.facts div{padding:22px 0;border-bottom:1px solid var(--rule);display:grid;grid-template-columns:120px 1fr;gap:16px}
+.facts dt{font-size:14px;color:var(--mute);padding-top:6px}
+.facts dd{margin:0}
+.facts dd b{display:block;font:500 26px/1.15 var(--serif)}
+.facts dd small{font-size:15px;color:var(--mute)}
+.facts a{color:var(--gold-ink)}
+
+/* ---------- resort ---------- */
+.gal{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -22px;padding:0 22px 8px}
+.gal::-webkit-scrollbar{display:none}
+.gal button{flex:none;width:min(78vw,360px);scroll-snap-align:start;padding:0;border:0;background:none;text-align:left;cursor:zoom-in;color:inherit}
+.gal img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:4px;transition:transform .6s var(--ease)}
+.gal button:first-child img{border-radius:999px 999px 4px 4px}
+.gal button:hover img{transform:scale(1.02)}
+.gal span{display:block;margin-top:10px;font-size:14px;color:var(--mute)}
+.galctl{display:flex;justify-content:space-between;align-items:center;margin:22px 0 48px}
+.galctl .n{font:italic 400 20px var(--serif);color:var(--gold-ink)}
+.galctl div{display:flex;gap:10px}
+.galctl button{width:48px;height:48px;border-radius:50%;border:1px solid var(--gold-ink);background:none;color:var(--gold-ink);font-size:18px;cursor:pointer}
+.perks{list-style:none;margin:0;padding:0;display:grid;border-top:1px solid var(--rule)}
+@media(min-width:720px){.perks{grid-template-columns:1fr 1fr;column-gap:56px}}
+.perks li{padding:16px 0 16px 30px;border-bottom:1px solid var(--rule);position:relative;font:400 21px/1.35 var(--serif)}
+.perks li::before{content:"";position:absolute;left:4px;top:25px;width:8px;height:8px;background:var(--gold);transform:rotate(45deg)}
+dialog{padding:0;border:0;background:transparent;max-width:min(92vw,720px);width:100%}
+dialog::backdrop{background:rgba(8,28,36,.92)}
+dialog figure{margin:0}dialog img{width:100%;max-height:78vh;object-fit:contain}
+dialog figcaption{color:#EDE6DA;text-align:center;margin-top:12px;font:italic 400 20px var(--serif)}
+.lbctl{display:flex;justify-content:center;gap:12px;margin-top:14px}
+.lbctl button{min-width:48px;height:48px;padding:0 16px;border-radius:999px;border:1px solid var(--gold);background:none;color:var(--gold);font:400 15px var(--sans);cursor:pointer}
+
+/* ---------- guests ---------- */
+.find{display:flex;flex-wrap:wrap;align-items:flex-end;gap:14px 22px;margin:0 0 18px}
+.find label{display:block;font-size:14px;color:var(--mute)}
+.find input{width:min(320px,80vw);padding:10px 2px;font:italic 400 26px var(--serif);border:0;border-bottom:1px solid var(--gold-ink);background:transparent;color:var(--ink);border-radius:0}
+.find input:focus{outline:none;border-bottom-width:2px}
+#found{min-height:28px;font:italic 400 22px var(--serif);color:var(--gold-ink);margin-bottom:30px}
+.rules{color:var(--mute);margin-bottom:8px}
+.tally{display:flex;flex-wrap:wrap;gap:8px 26px;margin:0 0 34px;padding:16px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.tally span{font-size:15px;color:var(--mute)}.tally b{font:500 26px var(--serif);color:var(--ink);margin-right:6px}
+.rooms{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr))}
+.room{position:relative;background:#fff;border:1px solid var(--rule);border-radius:4px;padding:22px 22px 18px;transition:border-color .3s,box-shadow .3s,opacity .3s}
+.room .no{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--rule);padding-bottom:12px;margin-bottom:12px}
+.room .no b{font:500 52px/1 var(--serif);color:var(--gold-ink)}
+.room .no span{font-size:14px;color:var(--mute)}
+.room ul{list-style:none;margin:0;padding:0}
+.room li{padding:6px 0}
+.room li .nm{font:500 26px/1.1 var(--serif)}
+.room li .meta{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13px;color:var(--mute)}
+.room .ok{color:var(--gold-ink)}.room .ok::before{content:"✓ "}
+.room .aw{color:var(--hibiscus)}
+.room .alone{font:italic 400 18px var(--serif);color:var(--mute)}
+.room .pr{margin-top:12px;padding-top:12px;border-top:1px solid var(--rule);font-size:14px;color:var(--mute)}
+.room .pr b{font-weight:500;color:var(--ink)}
+.room.bd{background:var(--hib-soft);border-color:rgba(212,86,111,.4)}
+.room.bd .no b{color:var(--hibiscus)}
+.room.pend{border:1px dashed var(--gold-ink);background:transparent}
+.room .pn{font-size:14px;color:var(--gold-ink);margin:-4px 0 8px}
+.rooms.filter .room{opacity:.35}
+.rooms.filter .room.hit{opacity:1;border-color:var(--gold-ink);box-shadow:0 0 0 1px var(--gold-ink),0 18px 40px -20px rgba(14,34,41,.35)}
+.standby{margin-top:40px;padding:26px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);display:grid;gap:8px 40px}
+@media(min-width:720px){.standby{grid-template-columns:auto 1fr;align-items:center}.standby ul{grid-column:1/-1}}
+.standby h3{font:italic 500 32px var(--serif)}.standby p{color:var(--mute);font-size:15px}
+.standby ul{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.standby li{font:500 24px var(--serif);padding:6px 20px;border:1px dashed var(--gold-ink);border-radius:999px}
+.gnote{margin-top:26px;font-size:14px;color:var(--mute);max-width:70ch}
+
+/* ---------- packing ---------- */
+.packtop{display:grid;gap:30px;align-items:center;margin-bottom:40px}
+@media(min-width:880px){.packtop{grid-template-columns:auto 1fr;gap:56px}}
+.ring{position:relative;width:170px;height:170px}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:3}
+.ring .bg{stroke:var(--rule)}.ring .fg{stroke:var(--gold-ink);stroke-linecap:round;transition:stroke-dashoffset .6s var(--ease)}
+.ring div{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.ring b{font:500 46px/1 var(--serif)}.ring small{font-size:13px;color:var(--mute)}
+.bug{border-left:2px solid var(--hibiscus);padding:4px 0 4px 22px;max-width:56ch}
+.bug b{display:block;font:italic 500 30px/1.15 var(--serif);margin-bottom:6px}
+.bug p{color:var(--mute)}
+.packs{display:grid;gap:34px 56px}
+@media(min-width:720px){.packs{grid-template-columns:1fr 1fr}}
+.pk h3{font:italic 500 30px var(--serif);padding-bottom:10px;border-bottom:1px solid var(--rule);margin-bottom:6px}
+.pk label{display:flex;gap:14px;align-items:flex-start;padding:10px 0;cursor:pointer;line-height:1.4}
+.pk input{appearance:none;-webkit-appearance:none;flex:none;width:22px;height:22px;margin:0;border:1px solid var(--gold-ink);border-radius:50%;display:grid;place-items:center;cursor:pointer;transition:background .2s}
+.pk input::after{content:"";width:6px;height:11px;border:solid var(--paper);border-width:0 2px 2px 0;transform:rotate(45deg) scale(0);margin-top:-3px;transition:transform .25s var(--ease)}
+.pk input:checked{background:var(--gold-ink)}
+.pk input:checked::after{transform:rotate(45deg) scale(1)}
+.pk input:checked+span{color:var(--mute);text-decoration:line-through;text-decoration-color:var(--gold)}
+.packfoot{margin-top:30px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;font-size:14px;color:var(--mute)}
+.linkbtn{background:none;border:0;padding:0;font:inherit;color:var(--gold-ink);text-decoration:underline;cursor:pointer;min-height:44px}
+
+/* ---------- faqs ---------- */
+.faq{border-top:1px solid var(--rule);max-width:860px}
+.faq .q{width:100%;display:flex;justify-content:space-between;gap:20px;align-items:center;text-align:left;padding:22px 0;background:none;border:0;border-bottom:1px solid var(--rule);font:500 clamp(24px,5vw,30px)/1.2 var(--serif);color:var(--ink);cursor:pointer}
+.faq .q i{flex:none;position:relative;width:18px;height:18px}
+.faq .q i::before,.faq .q i::after{content:"";position:absolute;left:0;top:8px;width:18px;height:1px;background:var(--gold-ink);transition:transform .35s var(--ease)}
+.faq .q i::after{transform:rotate(90deg)}
+.faq .q[aria-expanded=true] i::after{transform:rotate(0)}
+.faq .a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s var(--ease)}
+.faq .a>div{overflow:hidden}
+.faq .a p{padding:16px 0 26px;color:var(--mute);max-width:62ch}
+.faq .a a{color:var(--gold-ink)}
+.faq .q[aria-expanded=true]+.a{grid-template-rows:1fr}
+.faq .q[aria-expanded=true]{border-bottom-color:transparent}
+.faq .q[aria-expanded=true]+.a{border-bottom:1px solid var(--rule)}
+
+/* ---------- contact ---------- */
+#contact{text-align:center}
+#contact h2{margin-bottom:16px}
+#contact .intro{margin:0 auto 34px}
+.cbtn{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+footer{background:var(--night);color:#7F9493;text-align:center;padding:26px 22px 40px;font-size:13px;border-top:1px solid var(--rule-dk)}
+footer a{color:var(--gold)}
 </style>
 </head>
-<body>
+<body class="locked">
 
-<style>
-#gate{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:16px;background:linear-gradient(rgba(20,50,74,.55),rgba(20,50,74,.85)),url(img/c1.jpg) center/cover}
-#gate form{background:var(--card);border-radius:18px;padding:32px 26px;width:min(400px,100%);text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.35)}
-#gate h1{font-size:40px}#gate h1 span{color:var(--red)}
-#gate p{color:var(--mute);margin:8px 0 20px}
-#gate input{width:100%;font:16px Outfit,sans-serif;padding:13px 14px;border:2px solid var(--pink);border-radius:12px;background:var(--bg);color:var(--ink)}
-#gate input:focus{outline:3px solid var(--teal);outline-offset:1px}
-#gate button{margin-top:12px;width:100%;min-height:48px;border:0;border-radius:12px;background:var(--red);color:#fff;font:600 16px Outfit,sans-serif;cursor:pointer}
-#gate .err{color:var(--red);font-size:14px;min-height:20px;margin:8px 0 0}
-body.locked main,body.locked header{visibility:hidden}
-</style>
-<div id="gate"><form id="gf"><h1>Fopsi<span>Cana</span> 2027</h1><p>Mofope’s 25th birthday trip. Enter the password to view.</p><p class="small" style="margin:-12px 0 16px">Created by <a href="/">Maison Eniola</a></p>
-<label for="pw" style="position:absolute;left:-9999px">Password</label><input id="pw" type="password" autocomplete="off" placeholder="Password"><button type="submit">Let me in</button><p class="err" id="err"></p></form></div>
+<div id="gate">
+  <div class="inv" id="inv">
+    <p class="pre">Mofope turns 25</p>
+    <h1>FopsiCana</h1>
+    <p class="when">Punta Cana, 7–12 August 2027</p>
+    <form id="gf">
+      <label for="pw">Password</label>
+      <input id="pw" type="password" autocomplete="off" autocapitalize="off" spellcheck="false">
+      <button class="btn" type="submit">Open the invitation</button>
+      <p class="err" id="err" role="alert"></p>
+    </form>
+    <p class="by">Created by <a href="/">Maison Eniola</a></p>
+  </div>
+</div>
 
-<style>
-header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid color-mix(in srgb,var(--ink) 12%,transparent)}
-header .in{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px}
-.logo{flex:none;font:italic 800 22px Fraunces,serif;color:var(--ink);text-decoration:none}.logo span{color:var(--red)}
-nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:1;justify-content:flex-end}
-@media(max-width:700px){nav{justify-content:flex-start}}
-nav a{flex:none;color:var(--ink);text-decoration:none;font-weight:500;font-size:15px;padding:10px 12px;border-radius:999px}
-nav a:hover,nav a:focus-visible{background:var(--pink);outline:none}
-</style>
-<header><div class="in"><a class="logo" href="#home">Fopsi<span>Cana</span></a>
-<nav><a href="#progress">Tracker</a><a href="#itinerary">Itinerary</a><a href="#details">Details</a><a href="#resort">Resort</a><a href="#guests">Guest list</a><a href="#packing">Packing</a><a href="#faqs">FAQs</a><a href="#contact">Contact</a></nav></div></header>
+<header id="hdr"><div class="wrap">
+  <a class="logo" href="#home">FopsiCana</a>
+  <button class="menu-btn" id="mbtn" aria-expanded="false" aria-controls="menu">Menu <i></i></button>
+</div><div id="bar"></div></header>
+
+<div id="menu" role="dialog" aria-modal="true" aria-label="Menu">
+  <div class="top"><span class="logo">FopsiCana</span><button class="menu-btn" id="mclose">Close</button></div>
+  <nav>
+    <a href="#progress">Trip progress</a><a href="#itinerary">Itinerary</a><a href="#details">Trip details</a><a href="#resort">The resort</a><a href="#guests">Rooms &amp; guests</a><a href="#packing">Packing list</a><a href="#faqs">Questions</a><a href="#contact">Contact us</a>
+  </nav>
+  <p class="foot">Planned for Mofope by Maison Eniola</p>
+</div>
 
 <main>
-<style>
-#home{position:relative;min-height:88vh;display:grid;align-items:end;padding:0;color:#fff;background:linear-gradient(180deg,rgba(20,50,74,.15),rgba(20,50,74,.8)),url(img/aerial.jpg) center/cover}
-#home .in{width:100%;padding:0 16px 64px}
-.welcome{font:600 14px Outfit,sans-serif;letter-spacing:.3em;color:var(--sun)}
-#home h1{font-size:clamp(64px,13vw,150px);letter-spacing:-2px;margin:6px 0 10px}#home h1 span{color:#ff8a6e}
-.tag{font-size:clamp(18px,2.6vw,24px);font-weight:500;margin:0}
-.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
-.chips span{background:rgba(255,253,248,.16);border:1px solid rgba(255,255,255,.35);padding:8px 14px;border-radius:999px;font-weight:500}
-.sun{position:absolute;top:9%;right:7%;width:clamp(90px,16vw,170px);aspect-ratio:1;border-radius:50%;background:var(--pink);box-shadow:0 0 0 14px rgba(242,179,61,.35),0 0 0 30px rgba(242,179,61,.15)}
-</style>
-<section id="home"><div class="sun" aria-hidden="true"></div><div class="in">
-<div class="welcome">WELCOME TO</div><h1>Fopsi<span>Cana</span> 2027</h1>
-<p class="tag">Sun · Sweets · Sea · Adventure. Mofope’s 25th in Punta Cana.</p>
-<div class="chips"><span>Sat 7 – Thu 12 Aug 2027</span><span>Caribe Deluxe Princess</span><span>18 guests · 9 rooms booked</span><span>#mfpc</span></div><p class="by">Created by maisoneniola</p></div></section>
-<style>.tagme{background:var(--red);color:#fff;padding:28px 16px}.tagme .in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px}.tagme h2{font-size:clamp(28px,4vw,38px)}.tagme p{margin:6px 0 0;max-width:56ch}.tagme .h{display:flex;flex-wrap:wrap;gap:10px}.tagme a{color:#14324A;background:#FFF4E6;text-decoration:none;font-weight:600;padding:12px 18px;border-radius:999px;min-height:48px;display:inline-flex;align-items:center}.tagme a.rev{background:var(--sun)}.by{margin:18px 0 0;font-size:14px;opacity:.85}</style>
-<section class="tagme"><div class="in"><div><h2>Tag us in your photos</h2><p>Share your FopsiCana moments and tag Maison Eniola. After the trip, please leave us a review on maisoneniola.bid.</p></div><div class="h"><a href="https://instagram.com/maison.eniola">Instagram @maison.eniola</a><a href="https://www.tiktok.com/@maisoneniola">TikTok @maisoneniola</a><a class="rev" href="/reviews/">Leave a review</a></div></div></section>
+<section id="home"><div class="wrap hero">
+  <div class="arch"><img src="img/c1.jpg" alt="The main pool and swim-up bar at Caribe Deluxe Princess"></div>
+  <div>
+    <p class="lead">Mofope’s 25th birthday</p>
+    <h1>FopsiCana<span>2027</span></h1>
+    <p class="where">Sun, sweets, sea and adventure. Five nights at Caribe Deluxe Princess, Punta Cana, from Saturday 7 to Thursday 12 August.</p>
+    <div class="count" id="count" aria-live="off">
+      <div><b id="cd-d">–</b><small>days</small></div><div><b id="cd-h">–</b><small>hours</small></div><div><b id="cd-m">–</b><small>minutes</small></div><div><b id="cd-s">–</b><small>seconds</small></div>
+    </div>
+    <p class="cnote" id="cnote">Until the group lands in Punta Cana at 14:35 on 7 August.</p>
+    <div class="acts"><a class="btn" href="#itinerary">See the plan</a><button class="btn ghost" id="ics" type="button">Add to my calendar</button></div>
+  </div>
+</div></section>
 
-<style>
-.note{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:40px;align-items:center}
-.note img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:20px}
-.note blockquote{margin:0;font:italic 500 clamp(20px,2.4vw,26px)/1.45 Fraunces,serif}
-.note cite{display:block;margin-top:16px;font:600 16px Outfit,sans-serif;font-style:normal;color:var(--red)}
-.small{font-size:13px;color:var(--mute)}
-@media(max-width:760px){.note{grid-template-columns:1fr}}
-</style>
-<section><div class="in note"><img src="img/c2.jpg" alt="Resort pool lined with palm trees">
-<div><h2 style="margin-bottom:18px">Thank you</h2><blockquote>“Thank you for saying yes to celebrating my 25th with me. Five days of sun, sweets, sea and adventure with my favourite people: I can’t wait to see you all in Punta Cana.”</blockquote><cite>Mofope, the birthday girl</cite><p class="small">Draft message for Mofope to edit.</p></div></div></section>
+<div class="tag"><div class="wrap">
+  <p>Share your FopsiCana photos and tag Maison Eniola. After the trip, we’d love a review.</p>
+  <nav aria-label="Tag Maison Eniola">
+    <a href="https://instagram.com/maison.eniola">Instagram @maison.eniola</a>
+    <a href="https://www.tiktok.com/@maisoneniola">TikTok @maisoneniola</a>
+    <a class="rev" href="/reviews/">Leave a review</a>
+  </nav>
+</div></div>
 
-<style>
-#itinerary{background:var(--navy);color:#f6ead8}
-#itinerary .lead{color:#c9d3dc}
-.days{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:18px}
-.day{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:20px;padding:22px}
-.day.bd{background:var(--pink);color:#14324A;border:0}
-.date{font:600 13px Outfit,sans-serif;letter-spacing:.14em;color:var(--sun)}.bd .date{color:#9b2a3f}
-.day h3{font-size:28px;margin:6px 0 14px}
-.day ol{list-style:none;margin:0;padding:0;display:grid;gap:10px}
-.day li{display:grid;grid-template-columns:76px minmax(0,1fr);gap:8px}
-.day li b{font-weight:600;color:#ffcf7a}.bd li b{color:#9b2a3f}
-</style>
-<style>
-#progress{padding-top:56px;padding-bottom:56px}
-.track{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px;counter-reset:st}
-.track li{position:relative;background:var(--card);border-radius:20px;padding:22px 22px 20px;border:2px solid color-mix(in srgb,var(--ink) 12%,transparent)}
-.track .ic{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font:700 18px Outfit,sans-serif;background:color-mix(in srgb,var(--ink) 10%,transparent);color:var(--mute)}
-.track h3{font-size:26px;margin:14px 0 4px}.track p{margin:0;color:var(--mute);font-size:15px}
-.track .st{display:inline-block;margin-top:12px;font:600 13px Outfit,sans-serif;border-radius:999px;padding:4px 12px;background:color-mix(in srgb,var(--ink) 8%,transparent);color:var(--mute)}
-.track .done{border-color:var(--teal)}.track .done .ic{background:var(--teal);color:#fff}.track .done .st{background:var(--teal);color:#fff}
-.track .next{border-color:var(--sun);box-shadow:0 10px 30px color-mix(in srgb,var(--sun) 30%,transparent)}.track .next .ic{background:var(--sun);color:#14324A}.track .next .st{background:var(--sun);color:#14324A}
-.bar{height:10px;border-radius:999px;background:color-mix(in srgb,var(--ink) 10%,transparent);margin:0 0 22px;overflow:hidden}
-.bar i{display:block;height:100%;width:25%;background:linear-gradient(90deg,var(--teal),var(--sun));border-radius:999px}
-.cd{font:italic 800 20px Fraunces,serif;color:var(--red);margin:0 0 14px}
-</style>
-<section id="progress"><div class="in"><h2>Trip tracker</h2><p class="lead">Where we are with the bookings. We'll update this as each step is done.</p>
-<p class="cd" id="cd"></p>
-<div class="bar" role="img" aria-label="1 of 4 steps done"><i></i></div>
-<ol class="track">
-<li class="done"><div class="ic">✓</div><h3>Accommodation</h3><p>Caribe Deluxe Princess, 5 nights all-inclusive, 7–12 Aug. 9 rooms booked for 17 guests; Room 10 still to be added for the extra guests.</p><span class="st">9 rooms booked</span></li>
-<li class="next"><div class="ic">2</div><h3>Flights</h3><p>Book your flight to land in Punta Cana (PUJ) on Sat 7 Aug, ideally close to the 14:35 group arrival.</p><span class="st">Next up</span></li>
-<li><div class="ic">3</div><h3>Activities</h3><p>Saona catamaran, quad biking, the birthday boat tour and Coco Bongo.</p><span class="st">Coming soon</span></li>
-<li><div class="ic">4</div><h3>Fly to Punta Cana</h3><p>Pack your bag, print your eTicket and get ready for FopsiCana.</p><span class="st">Sat 7 Aug 2027</span></li>
-</ol></div></section>
+<section class="light"><div class="wrap letter">
+  <figure><img src="img/c2.jpg" alt="Pool lined with palm trees"></figure>
+  <div>
+    <h2>Thank you</h2>
+    <blockquote>“Thank you for saying yes to celebrating my 25th with me. Five days of sun, sweets, sea and adventure with my favourite people: I can’t wait to see you all in Punta Cana.”</blockquote>
+    <cite>Mofope, the birthday girl</cite>
+    <p class="draft">Draft message for Mofope to edit.</p>
+  </div>
+</div></section>
 
-<section id="itinerary"><div class="in"><h2>Itinerary</h2>
-<p class="lead">Six days, one plan. Exact times and meeting points will be confirmed closer to the trip.</p>
-<div class="days" id="days"></div></div></section>
+<section id="progress" class="sea"><div class="wrap">
+  <h2>Trip progress</h2>
+  <p class="intro">Where we are with the bookings. We’ll update this as each step is done.</p>
+  <ol class="steps">
+    <li class="done"><span class="dot">✓</span><h3>Accommodation</h3><span class="st">9 rooms booked</span><p>Caribe Deluxe Princess, 5 nights all-inclusive, 7–12 August. 9 rooms are booked for 17 guests; Room 10 is still to be added for the extra guests.</p></li>
+    <li class="next"><span class="dot">2</span><h3>Flights</h3><span class="st">Next up</span><p>Book your flight to land in Punta Cana (PUJ) on Saturday 7 August, ideally close to the 14:35 group arrival.</p></li>
+    <li><span class="dot">3</span><h3>Activities</h3><span class="st">Coming soon</span><p>Saona catamaran, quad biking, the birthday boat tour and Coco Bongo.</p></li>
+    <li><span class="dot">4</span><h3>Fly to Punta Cana</h3><span class="st">Saturday 7 August 2027</span><p>Pack your bag, fill in your eTicket and get ready for FopsiCana.</p></li>
+  </ol>
+</div></section>
 
-<style>
-.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px}
-.fact{background:var(--card);border-radius:18px;padding:20px;border:1px solid color-mix(in srgb,var(--ink) 10%,transparent)}
-.fact b{display:block;font:italic 700 24px Fraunces,serif;color:var(--red);margin:4px 0}
-.fact small{color:var(--mute);font-size:14px}
-.k{font-size:13px;font-weight:600;letter-spacing:.08em;color:var(--teal)}
-</style>
-<section id="details"><div class="in"><h2>Trip details</h2><p class="lead">Everything you need before you book your flight and pack your bags.</p>
-<div class="facts" id="facts"></div></div></section>
+<section id="itinerary" class="dark"><div class="wrap">
+  <h2>Itinerary</h2>
+  <p class="intro">Six days, one plan. Tap a day to see it. Exact times and meeting points will be confirmed closer to the trip.</p>
+  <div class="tabs" role="tablist" id="tabs" aria-label="Trip days"></div>
+  <div class="panel" id="panel" role="tabpanel"></div>
+  <div class="dayctl"><button id="dprev" aria-label="Previous day">←</button><button id="dnext" aria-label="Next day">→</button></div>
+</div></section>
 
-<style>
-#resort{background:var(--card)}
-.gal{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}
-.gal figure{flex:0 0 min(78%,420px);margin:0;scroll-snap-align:start}
-.gal img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:18px;display:block}
-.gal figcaption{font-size:14px;color:var(--mute);margin-top:6px}
-.gbtn{display:flex;gap:10px;justify-content:flex-end;margin-bottom:12px}
-.gbtn button{width:46px;height:46px;border-radius:50%;border:2px solid var(--ink);background:none;color:var(--ink);font-size:20px;cursor:pointer}
-.perks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin-top:28px;padding:0;list-style:none}
-.perks li{background:var(--bg);border-radius:14px;padding:14px 16px;font-weight:500;border-left:4px solid var(--teal)}
-</style>
-<section id="resort"><div class="in"><h2>Caribe Deluxe Princess</h2>
-<p class="lead">An all-inclusive, renovated beach resort on Playa Bávaro: 8 restaurants, 3 pools, a swim-up bar, a spa, an entertainment team at the main pool and shows every night.</p>
-<div class="gbtn"><button id="prev" aria-label="Previous photo">‹</button><button id="next" aria-label="Next photo">›</button></div>
-<div class="gal" id="gal"></div>
-<ul class="perks" id="perks"></ul></div></section>
+<section id="details" class="light"><div class="wrap">
+  <h2>Trip details</h2>
+  <p class="intro">Everything you need before you book your flight and pack your bag.</p>
+  <dl class="facts" id="facts"></dl>
+</div></section>
 
-<style>
-.plan{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
-.room{background:var(--card);border-radius:18px;overflow:hidden;border:1px solid color-mix(in srgb,var(--ink) 12%,transparent);display:flex;flex-direction:column}
-.room h3{font:600 15px Outfit,sans-serif;display:flex;justify-content:space-between;background:var(--navy);color:var(--sun);padding:12px 18px}
-.room h3 span{color:#f6ead8;font-weight:400}
-.room.bd h3{background:#d94a86;color:#fff}.room.pend{border:2px dashed var(--sun)}.room.pend h3{background:var(--sun);color:#14324A}.room.pend h3 span{color:#14324A}.pnote{margin:0;padding:10px 18px;background:color-mix(in srgb,var(--sun) 22%,var(--card));font-size:14px;font-weight:600}.room.bd{background:color-mix(in srgb,var(--pink) 45%,var(--card))}
-.room ul{list-style:none;margin:0;padding:14px 18px;display:grid;gap:8px;flex:1}
-.room li{font:italic 700 22px Fraunces,serif;display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}
-.room li.alone{font:400 15px Outfit,sans-serif;color:var(--mute)}
-.paid,.wait{font:600 12px Outfit,sans-serif;font-style:normal;background:var(--teal);color:#fff;border-radius:999px;padding:2px 9px}.wait{background:var(--sun);color:#14324A}.city{font:400 14px Outfit,sans-serif;font-style:normal;color:var(--mute)}
-.price{margin:0 18px 16px;padding:10px 12px;border-radius:12px;background:var(--bg);font-weight:600;font-size:15px}
-.price em{font-style:normal;color:var(--red)}
-.rules{display:flex;flex-wrap:wrap;gap:10px;margin:-12px 0 24px}
-.rules span{background:var(--card);border-radius:999px;padding:8px 14px;font-weight:500}
-</style>
-<section id="guests"><div class="in"><h2>Guest list</h2>
-<p class="lead">Who is sleeping where, and the price for each person for the 5-night all-inclusive stay. A tick means your planning fee is paid. This is not the room payment. The plan may still change slightly as the list is finalised.</p>
-<div class="rules"><span>Girls with girls</span><span>Boys with boys</span><span>Peter &amp; Gracie together</span><span id="count"></span></div>
-<div class="plan" id="plan"></div>
-<p class="small" style="margin-top:16px"><b>Awaiting</b> means a newly added guest: the resort booking currently covers 17 guests in 9 rooms, and Room 10 will be added to include them. Prices are in euros. CA$ amounts are approximate and depend on the exchange rate at payment.</p></div></section>
+<section id="resort" class="sea"><div class="wrap">
+  <h2>The resort</h2>
+  <p class="intro">Caribe Deluxe Princess is an all-inclusive, renovated beach resort on Playa Bávaro, with 8 restaurants, 3 pools, a swim-up bar, a spa, an entertainment team at the main pool and shows every night. Tap a photo to see it larger.</p>
+  <div class="gal" id="gal"></div>
+  <div class="galctl"><span class="n" id="galn">1 of 7</span><div><button id="gprev" aria-label="Previous photo">←</button><button id="gnext" aria-label="Next photo">→</button></div></div>
+  <ul class="perks" id="perks"></ul>
+</div></section>
+<dialog id="lb" aria-label="Photo"><figure><img id="lbimg" alt=""><figcaption id="lbcap"></figcaption></figure>
+  <div class="lbctl"><button id="lbprev" aria-label="Previous photo">←</button><button id="lbclose">Close</button><button id="lbnext" aria-label="Next photo">→</button></div></dialog>
 
-<style>
-#packing{background:light-dark(#E6F3F2,#12313a)}
-.packs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
-.pk{background:var(--card);border-radius:20px;padding:20px 22px}
-.pk h3{font-size:24px;color:var(--teal);margin-bottom:8px}
-.pk label{display:flex;gap:10px;align-items:flex-start;padding:7px 0;cursor:pointer;line-height:1.4}
-.pk input{width:20px;height:20px;flex:none;margin:1px 0 0;accent-color:var(--teal)}
-.pk input:checked+span{text-decoration:line-through;color:var(--mute)}
-.bug{display:flex;gap:16px;align-items:center;background:var(--sun);color:#14324A;border-radius:20px;padding:18px 22px;margin:0 0 20px}
-.bug b{font:italic 800 24px Fraunces,serif;display:block}.bug p{margin:2px 0 0}
-.bug .e{font-size:36px;flex:none}
-</style>
-<section id="packing"><div class="in"><h2>What to pack</h2><p class="lead">Tick things off as they go in your bag. Your ticks stay on this phone or computer.</p>
-<div class="bug"><span class="e" aria-hidden="true">🦟</span><div><b>Don't forget bug spray for your body</b><p>Mosquitoes come out around sunset, especially near gardens and on excursions. Pack an insect repellent you can put on your skin and use it every evening.</p></div></div>
-<div class="packs" id="packs"></div></div></section>
+<section id="guests" class="light"><div class="wrap">
+  <h2>Rooms &amp; guests</h2>
+  <p class="intro">Who is sleeping where, and the price for each person for the 5-night all-inclusive stay.</p>
+  <div class="find"><div><label for="q">Find your room</label><input id="q" type="search" placeholder="Type your name" autocomplete="off"></div></div>
+  <p id="found" aria-live="polite"></p>
+  <p class="rules">Girls share with girls, boys with boys, and Peter and Gracie share a room.</p>
+  <div class="tally" id="tally"></div>
+  <div class="rooms" id="rooms"></div>
+  <div class="standby"><h3>On standby</h3><p>If a place opens up, Maison Eniola will let you know.</p><ul id="standby"></ul></div>
+  <p class="gnote">A tick means that guest’s planning fee is paid; it is not the room payment. Room 10 is not booked yet and will be added for the extra guests. Prices are in euros; CA$ amounts are approximate and depend on the exchange rate at payment.</p>
+</div></section>
 
-<style>
-#faqs{background:#E9895F;color:#3a1b10}
-#faqs h2{color:#fff}#faqs .lead{color:#4a2416}
-.faq{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px}
-.faq details{background:#FBD3BE;border-radius:20px;padding:20px 22px}
-.faq summary{cursor:pointer;font:italic 800 24px/1.2 Fraunces,serif;color:#8c2f1c;list-style:none;min-height:44px}
-.faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:" +";color:#C93D27}.faq details[open] summary::after{content:" –"}
-.faq p{margin:10px 0 0}.faq a{color:#7a1f10;font-weight:600}
-</style>
-<section id="faqs"><div class="in"><h2>FAQs</h2><p class="lead">The questions everyone asks. Tap one to open it.</p><div class="faq" id="faq"></div></div></section>
+<section id="packing" class="sea"><div class="wrap">
+  <h2>Packing list</h2>
+  <p class="intro">Tick things off as they go in your bag. Your ticks are saved on this phone or computer.</p>
+  <div class="packtop">
+    <div class="ring"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="bg" cx="50" cy="50" r="46"/><circle class="fg" id="ringfg" cx="50" cy="50" r="46"/></svg><div><b id="ringn">0</b><small id="ringt">of 0 packed</small></div></div>
+    <div class="bug"><b>Don’t forget bug spray for your body</b><p>Mosquitoes come out around sunset, especially near gardens and on excursions. Pack an insect repellent you can put on your skin and use it every evening.</p></div>
+  </div>
+  <div class="packs" id="packs"></div>
+  <div class="packfoot"><span id="packmsg"></span><button class="linkbtn" id="packclear" type="button">Clear my ticks</button></div>
+</div></section>
 
-<style>
-#contact{background:var(--navy);color:#f6ead8;text-align:center}
-#contact .lead{color:#c9d3dc;margin-inline:auto}
-.cbtn{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
-.cbtn a{color:#14324A;background:var(--sun);text-decoration:none;font-weight:600;padding:14px 22px;border-radius:999px;min-height:48px}
-footer{background:#0c2131;color:#9fb0bf;text-align:center;padding:22px 16px;font-size:14px}
-</style>
-<section id="contact"><div class="in"><h2>Questions? Talk to us</h2>
-<p class="lead">Your trip is planned and looked after by Maison Eniola.</p>
-<div class="cbtn"><a href="https://wa.me/34663412843">WhatsApp +34 663 412 843</a><a href="https://instagram.com/maison.eniola">Instagram @maison.eniola</a><a href="https://www.tiktok.com/@maisoneniola">TikTok @maisoneniola</a><a href="https://maisoneniola.bid">maisoneniola.bid</a></div></div></section>
+<section id="faqs" class="light"><div class="wrap">
+  <h2>Questions</h2>
+  <p class="intro">The questions everyone asks. Tap one to open it.</p>
+  <div class="faq" id="faq"></div>
+</div></section>
+
+<section id="contact" class="dark"><div class="wrap">
+  <h2>Talk to us</h2>
+  <p class="intro">Your trip is planned and looked after by Maison Eniola.</p>
+  <div class="cbtn">
+    <a class="btn" href="https://wa.me/34663412843">WhatsApp +34 663 412 843</a>
+    <a class="btn ghost" href="https://instagram.com/maison.eniola">Instagram @maison.eniola</a>
+    <a class="btn ghost" href="https://www.tiktok.com/@maisoneniola">TikTok @maisoneniola</a>
+    <a class="btn ghost" href="/">maisoneniola.bid</a>
+  </div>
+</div></section>
 </main>
-<footer>FopsiCana 2027 · Made for Mofope’s 25th · Created by <a href="/" style="color:#F2B33D">Maison Eniola</a></footer>
+<footer>FopsiCana 2027, made for Mofope’s 25th. Created by <a href="/">Maison Eniola</a>.</footer>
 
 <script>
-{
+(()=>{
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-// password gate (a light lock, not real security)
+/* password gate: a light lock, not real security */
 const PASS='maisoneniola';
 let ok=false;try{ok=sessionStorage.getItem('fc_ok2')==='1'}catch(e){}
-const unlock=()=>{$('gate').remove();document.body.classList.remove('locked')};
-if(ok)unlock();else{document.body.classList.add('locked');$('pw').focus()}
+const open=anim=>{document.body.classList.remove('locked');const g=$('gate');if(!g)return;
+  if(anim&&!reduce){g.classList.add('out');setTimeout(()=>g.remove(),1000)}else g.remove()};
+if(ok)open(false);else setTimeout(()=>{try{$('pw').focus()}catch(e){}},50);
 $('gf').addEventListener('submit',e=>{e.preventDefault();
- if($('pw').value.trim().toLowerCase()===PASS){try{sessionStorage.setItem('fc_ok2','1')}catch(e){}unlock()}
- else{$('err').textContent='That password is not right. Ask Mofope or Maison Eniola.'}});
+  if($('pw').value.trim().toLowerCase()===PASS){try{sessionStorage.setItem('fc_ok2','1')}catch(e){}open(true)}
+  else{$('err').textContent='That password is not right. Ask Mofope or Maison Eniola for it.';const v=$('inv');v.classList.remove('shake');void v.offsetWidth;v.classList.add('shake')}});
 
+/* header + menu */
+const hdr=$('hdr'),bar=$('bar');
+const onScroll=()=>{const y=scrollY,h=document.documentElement.scrollHeight-innerHeight;hdr.classList.toggle('solid',y>40);bar.style.width=(h>0?y/h*100:0)+'%'};
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+const menu=$('menu'),mb=$('mbtn');
+const setMenu=o=>{menu.classList.toggle('open',o);mb.setAttribute('aria-expanded',o);document.body.style.overflow=o?'hidden':'';if(o)$('mclose').focus();else mb.focus()};
+mb.onclick=()=>setMenu(true);$('mclose').onclick=()=>setMenu(false);
+menu.querySelectorAll('nav a').forEach((a,i)=>{a.style.transitionDelay=(i*40)+'ms';a.onclick=()=>{menu.classList.remove('open');mb.setAttribute('aria-expanded',false);document.body.style.overflow=''}});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.classList.contains('open'))setMenu(false)});
+
+/* countdown to group arrival: 14:35 Punta Cana time (UTC-4) on 7 Aug 2027 */
+const T=Date.UTC(2027,7,7,18,35);
+const pad=n=>String(n).padStart(2,'0');
+const tick=()=>{let s=Math.floor((T-Date.now())/1000);
+  if(s<=0){$('count').hidden=true;$('cnote').textContent='Welcome to Punta Cana. FopsiCana has begun.';return}
+  const d=Math.floor(s/86400);s%=86400;$('cd-d').textContent=d;$('cd-h').textContent=pad(Math.floor(s/3600));$('cd-m').textContent=pad(Math.floor(s%3600/60));$('cd-s').textContent=pad(s%60)};
+tick();setInterval(tick,1000);
+
+/* add to calendar */
+$('ics').onclick=()=>{
+  const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Maison Eniola//FopsiCana 2027//EN','BEGIN:VEVENT','UID:fopsicana-2027@maisoneniola.bid','DTSTAMP:20261222T120000Z','DTSTART;VALUE=DATE:20270807','DTEND;VALUE=DATE:20270813',
+   'SUMMARY:FopsiCana 2027 - Mofope\'s 25th in Punta Cana','LOCATION:Caribe Deluxe Princess\\, Playa Bávaro\\, Punta Cana','DESCRIPTION:Group lands at Punta Cana airport (PUJ) at 14:35 on 7 August. Trip page: https://maisoneniola.bid/fopsicana/','END:VEVENT','END:VCALENDAR'].join('\r\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));a.download='FopsiCana-2027.ics';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000)};
+
+/* itinerary */
 const days=[
- {d:'SAT 7 AUG',t:'Arrival day',i:[['14:35','Most of the group lands at Punta Cana airport (PUJ)'],['15:00','Check in, find your room, straight to the pool'],['Evening','Welcome dinner together']]},
- {d:'SUN 8 AUG',t:'Sea day',i:[['Morning','Catamaran trip to Saona Island'],['Afternoon','Natural pool, beach and lunch on the island'],['Evening','Sweets night']]},
- {d:'MON 9 AUG',t:'Adventure day',i:[['Morning','Quad biking through the countryside'],['Afternoon','Back to the resort to rest'],['Night','Coco Bongo show and party']]},
- {d:'TUE 10 AUG',t:'Mofope’s birthday',bd:1,i:[['Morning','Birthday brunch'],['Afternoon','Boat tour'],['Evening','FopsiCana birthday dinner']]},
- {d:'WED 11 AUG',t:'Play day',i:[['Daytime','Optional full-day tour, or pool and spa'],['Afternoon','Fopsilympics pool games'],['Evening','Culture night']]},
- {d:'THU 12 AUG',t:'Farewell',i:[['Morning','Farewell brunch'],['12:00','Check out'],['Afternoon','Transfers to the airport']]},
+ {w:'Sat',n:7,t:'Arrival day',i:[['14:35','Most of the group lands at Punta Cana airport (PUJ)'],['15:00','Check in, find your room, straight to the pool'],['Evening','Welcome dinner together']]},
+ {w:'Sun',n:8,t:'Sea day',i:[['Morning','Catamaran trip to Saona Island'],['Afternoon','Natural pool, beach and lunch on the island'],['Evening','Sweets night']]},
+ {w:'Mon',n:9,t:'Adventure day',i:[['Morning','Quad biking through the countryside'],['Afternoon','Back to the resort to rest'],['Night','Coco Bongo show and party']]},
+ {w:'Tue',n:10,t:'Birthday',bd:1,i:[['Morning','Birthday brunch'],['Afternoon','Boat tour'],['Evening','FopsiCana birthday dinner']]},
+ {w:'Wed',n:11,t:'Play day',i:[['Daytime','Optional full-day tour, or pool and spa'],['Afternoon','Fopsilympics pool games'],['Evening','Culture night']]},
+ {w:'Thu',n:12,t:'Farewell',i:[['Morning','Farewell brunch'],['12:00','Check out'],['Afternoon','Transfers to the airport']]},
 ];
-$('days').innerHTML=days.map(x=>`<article class="day${x.bd?' bd':''}"><div class="date">${x.d}</div><h3>${x.t}</h3><ol>${x.i.map(([a,b])=>`<li><b>${a}</b><span>${b}</span></li>`).join('')}</ol></article>`).join('');
+const full={Sat:'Saturday',Sun:'Sunday',Mon:'Monday',Tue:'Tuesday',Wed:'Wednesday',Thu:'Thursday'};
+$('tabs').innerHTML=days.map((d,k)=>`<button role="tab" id="tab${k}" aria-controls="panel" aria-selected="${k===0}" tabindex="${k===0?0:-1}"${d.bd?' class="bd"':''}>${d.w}<b>${d.n}</b></button>`).join('');
+let cur=0;
+const drawDay=k=>{const d=days[k];$('panel').setAttribute('aria-labelledby','tab'+k);$('panel').innerHTML=`<div><p class="dn">Day ${k+1} of 6, ${full[d.w]} ${d.n} August</p><h3>${d.t}</h3>${d.bd?'<p class="bdline">Mofope turns 25 today.</p>':''}</div><ol class="times">${d.i.map(([a,b])=>`<li><b>${a}</b><span>${b}</span></li>`).join('')}</ol>`};
+const selDay=(k,focus)=>{k=(k+days.length)%days.length;if(k===cur&&$('panel').innerHTML)return;cur=k;
+  document.querySelectorAll('#tabs button').forEach((b,i)=>{b.setAttribute('aria-selected',i===k);b.tabIndex=i===k?0:-1});
+  const btn=$('tab'+k);if(focus)btn.focus();btn.scrollIntoView({block:'nearest',inline:'nearest',behavior:reduce?'auto':'smooth'});
+  const p=$('panel');if(reduce){drawDay(k);return}p.classList.add('swap');setTimeout(()=>{drawDay(k);p.classList.remove('swap')},180)};
+drawDay(0);
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)selDay(+b.id.slice(3))});
+$('tabs').addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();selDay(cur+1,true)}if(e.key==='ArrowLeft'){e.preventDefault();selDay(cur-1,true)}});
+$('dprev').onclick=()=>selDay(cur-1);$('dnext').onclick=()=>selDay(cur+1);
+let sx=null;$('panel').addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});
+$('panel').addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>50)selDay(cur+(dx<0?1:-1));sx=null});
 
+/* details */
 const facts=[
- ['Dates','Sat 7 – Thu 12 Aug','5 nights, all inclusive'],
+ ['Dates','Sat 7 to Thu 12 August','5 nights, all inclusive'],
  ['Resort','Caribe Deluxe Princess','Playa Bávaro, Punta Cana'],
- ['Fly into','Punta Cana (PUJ)','About 20 km, a 20–28 minute drive'],
- ['Group arrival','14:35 on Sat 7 Aug','Aim to land as close to this as you can'],
- ['Check-in · out','15:00 · 12:00','Check-out on Thu 12 Aug'],
- ['Included','Room, meals, drinks','Snacks, pools, shows and activities at the resort'],
+ ['Fly into','Punta Cana (PUJ)','About 20 km, a 20 to 28 minute drive'],
+ ['Group arrival','14:35 on Sat 7 August','Aim to land as close to this as you can'],
+ ['Check-in','15:00','Check-out is 12:00 on Thu 12 August'],
+ ['Included','Room, meals and drinks','Snacks, pools, shows and activities at the resort'],
  ['Not included','Flights and trips','Saona, quad bikes, Coco Bongo and the spa are extra'],
- ['Before you fly','Free eTicket','Fill it in online before airline check-in'],
+ ['Before you fly','Free eTicket','Fill it in online before airline check-in at <a href="https://eticket.migracion.gob.do">eticket.migracion.gob.do</a>'],
 ];
-$('facts').innerHTML=facts.map(([k,b,s])=>`<div class="fact"><div class="k">${k}</div><b>${b}</b><small>${s}</small></div>`).join('');
+$('facts').innerHTML=facts.map(([k,b,s])=>`<div><dt>${k}</dt><dd><b>${b}</b><small>${s}</small></dd></div>`).join('');
 
-const pics=[['car','Caribe Deluxe room with a king bed'],['c1','Main pool and swim-up bar'],['c2','Pool among the palms'],['c3','Room with garden balcony'],['c4','Lounge corner and terrace'],['c5','Room lounge with sofa bed'],['c6','Bathroom']];
-$('gal').innerHTML=pics.map(([f,c])=>`<figure><img src="img/${f}.jpg" alt="${c}"><figcaption>${c}</figcaption></figure>`).join('');
-const step=d=>{const g=$('gal');g.scrollBy({left:d*(g.firstElementChild.offsetWidth+14),behavior:'smooth'})};
-$('prev').addEventListener('click',()=>step(-1));$('next').addEventListener('click',()=>step(1));
-$('gal').tabIndex=0;$('gal').addEventListener('keydown',e=>{if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
-$('perks').innerHTML=['8 restaurants: Mexican, Asian, Dominican, Brazilian, Italian','3 outdoor pools and a swim-up bar','Pool games and parties with the entertainment team','Disco, 24-hour bar and nightly shows','Free water park and bowling','Spa, steam room and gym'].map(x=>`<li>${x}</li>`).join('');
+/* resort gallery + lightbox */
+const pics=[['c1','Main pool and swim-up bar'],['car','Caribe Deluxe room with a king bed'],['c2','Pool among the palms'],['c3','Room with garden balcony'],['c4','Lounge corner and terrace'],['c5','Room lounge with sofa bed'],['c6','Bathroom']];
+const gal=$('gal');
+gal.innerHTML=pics.map(([f,c],k)=>`<button type="button" data-k="${k}" aria-label="Open photo: ${c}"><img src="img/${f}.jpg" alt="${c}"><span>${c}</span></button>`).join('');
+const gw=()=>gal.firstElementChild.offsetWidth+14;
+const gidx=()=>Math.round(gal.scrollLeft/gw());
+gal.addEventListener('scroll',()=>{$('galn').textContent=`${Math.min(gidx(),pics.length-1)+1} of ${pics.length}`},{passive:true});
+$('gprev').onclick=()=>gal.scrollBy({left:-gw(),behavior:reduce?'auto':'smooth'});$('gnext').onclick=()=>gal.scrollBy({left:gw(),behavior:reduce?'auto':'smooth'});
+const lb=$('lb');let li=0;
+const show=k=>{li=(k+pics.length)%pics.length;$('lbimg').src=`img/${pics[li][0]}.jpg`;$('lbimg').alt=pics[li][1];$('lbcap').textContent=pics[li][1]};
+gal.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;show(+b.dataset.k);if(lb.showModal)lb.showModal();else lb.setAttribute('open','')});
+$('lbprev').onclick=()=>show(li-1);$('lbnext').onclick=()=>show(li+1);$('lbclose').onclick=()=>lb.close();
+lb.addEventListener('click',e=>{if(e.target===lb)lb.close()});
+lb.addEventListener('keydown',e=>{if(e.key==='ArrowRight')show(li+1);if(e.key==='ArrowLeft')show(li-1)});
+$('perks').innerHTML=['8 restaurants: Mexican, Asian, Dominican, Brazilian and Italian','3 outdoor pools and a swim-up bar','Pool games and parties with the entertainment team','Disco, 24-hour bar and nightly shows','Free water park and bowling','Spa, steam room and gym'].map(x=>`<li>${x}</li>`).join('');
 
+/* rooms */
 const P={d:['Double','€692','CA$1,066'],t:['Triple','€473','CA$729'],s:['Single','€969','CA$1,492']};
 const rooms=[
  {n:1,l:'Birthday girl',p:'d',bd:1,g:[['Mofope',1],['Moyin',1]]},
@@ -268,16 +529,46 @@ const rooms=[
  {n:4,l:'Girls',p:'d',g:[['Ojay',0,'Edinburgh'],['Chinenye',0]]},
  {n:5,l:'Girls',p:'d',g:[['Oyin',0],['Onyinye Nwosu',0]]},
  {n:6,l:'Sisters',p:'d',g:[['Kenechi',0],['Angel',0]]},
- {n:7,l:'Alone',p:'s',g:[['Dami',0]]},
- {n:8,l:'Boys',p:'d',g:[['Tomiwa',1],['Awose',2]]},
- {n:9,l:'Alone',p:'s',g:[['Gideon',1,'London']]},
+ {n:7,l:'On her own',p:'s',g:[['Dami',0]]},
+ {n:8,l:'Boys',p:'d',spare:1,g:[['Tomiwa',1]]},
+ {n:9,l:'On his own',p:'s',g:[['Gideon',1,'London']]},
  {n:10,l:'Boys',p:'d',pend:1,g:[['Timi Joel',0,'Lagos'],['Lanre',0,'Winnipeg']]},
 ];
-const badge=v=>v===1?'<span class="paid">✓ planning fee paid</span>':v===2?'<span class="wait">awaiting</span>':'';
-$('plan').innerHTML=rooms.map(r=>{const p=P[r.p];return `<article class="room${r.bd?' bd':''}${r.pend?' pend':''}"><h3>Room ${r.n}<span>${r.l}</span></h3>${r.pend?'<p class="pnote">Not booked yet: this room is being added for the extra guests.</p>':''}<ul>${r.g.map(([n,v,c])=>`<li>${esc(n)}${c?`<small class="city">${esc(c)}</small>`:''}${badge(v)}</li>`).join('')}${r.g.length===1?'<li class="alone">Room to yourself</li>':''}</ul><div class="price">${p[0]}: <em>${p[1]}</em> · ${p[2]} per person</div></article>`}).join('');
+$('rooms').innerHTML=rooms.map(r=>{const p=P[r.p];return `<article class="room${r.bd?' bd':''}${r.pend?' pend':''}" id="room${r.n}"><div class="no"><b>${r.n}</b><span>${r.l}</span></div>${r.pend?'<p class="pn">Not booked yet: being added for the extra guests</p>':''}<ul>${r.g.map(([n,v,c])=>`<li><div class="nm">${esc(n)}</div><div class="meta">${c?`<span>${esc(c)}</span>`:''}${v===1?'<span class="ok">Planning fee paid</span>':''}</div></li>`).join('')}${r.spare?'<li class="alone">Second bed held for standby</li>':r.g.length===1?'<li class="alone">A room to yourself</li>':''}</ul><p class="pr">${p[0]} room: <b>${p[1]}</b> or about ${p[2]} per person</p></article>`}).join('');
 const all=rooms.flatMap(r=>r.g);
-$('count').textContent=`${all.length} guests · ${rooms.length} rooms planned · 9 booked · ${all.filter(g=>g[1]===1).length} planning fees paid`;
+const standby=['Awose','Agbolahan'];
+$('standby').innerHTML=standby.map(n=>`<li>${esc(n)}</li>`).join('');
+$('tally').innerHTML=`<span><b>${all.length}</b>guests</span><span><b>${standby.length}</b>on standby</span><span><b>${rooms.length}</b>rooms planned</span><span><b>9</b>rooms booked</span><span><b>${all.filter(g=>g[1]===1).length}</b>planning fees paid</span>`;
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim();
+$('q').addEventListener('input',()=>{const q=norm($('q').value);const box=$('rooms');
+  document.querySelectorAll('.room.hit').forEach(x=>x.classList.remove('hit'));
+  if(q.length<2){box.classList.remove('filter');$('found').textContent='';return}
+  const hits=rooms.filter(r=>r.g.some(([n])=>norm(n).includes(q)));
+  if(!hits.length){box.classList.remove('filter');const sb=standby.find(n=>norm(n).includes(q));$('found').textContent=sb?`${sb}, you’re on standby. We’ll let you know if a place opens up.`:'No guest with that name yet. Check the spelling, or message Maison Eniola.';return}
+  box.classList.add('filter');hits.forEach(r=>$('room'+r.n).classList.add('hit'));
+  if(hits.length===1){const r=hits[0],me=r.g.find(([n])=>norm(n).includes(q)),others=r.g.filter(g=>g!==me).map(g=>g[0]);
+    $('found').textContent=`${me[0]}, you’re in Room ${r.n}${others.length?' with '+others.join(' and '):', with a room to yourself'}.`;
+    const el=$('room'+r.n),rc=el.getBoundingClientRect();if(rc.top<80||rc.bottom>innerHeight)el.scrollIntoView({block:'center',behavior:reduce?'auto':'smooth'})}
+  else $('found').textContent=`${hits.length} rooms match. Keep typing your name.`});
 
+/* packing */
+const L=[
+['Documents and money',['Passport','Your eTicket QR code, printed or on your phone','Flight booking and resort details','Travel insurance details','Bank card plus some US dollars in small notes for tips']],
+['In your hand luggage',['Phone, charger and a power bank','US plug adapter (Type A/B, 110 V)','Any medicines you take, in their original packs','A change of clothes and swimwear, in case your case is late','Liquids in bottles of 100 ml or less']],
+['Beach and pool',['Bug spray for your body','Sunscreen and after-sun','Sunglasses and a hat','Swimwear (two or three sets)','Flip-flops or sliders','Waterproof phone pouch']],
+['Clothes',['Light, breathable day outfits','Something nice for each evening','Your outfit for the birthday dinner (Tue 10 August)','Trainers and clothes you don’t mind getting muddy for quad biking','A light layer for the plane and air-conditioned rooms']],
+['Health and extras',['Toiletries','Plasters and painkillers','Reusable water bottle','Small bag for excursions','Earplugs and an eye mask for the flight']]];
+let kk={};try{kk=JSON.parse(localStorage.getItem('fc_pack')||'{}')}catch(e){}
+const total=L.reduce((a,[,it])=>a+it.length,0),C=2*Math.PI*46;
+$('ringfg').style.strokeDasharray=C;
+$('packs').innerHTML=L.map(([h,it],gi)=>`<div class="pk"><h3>${h}</h3>${it.map((t,ii)=>{const id=gi+'-'+ii;return `<label><input type="checkbox" data-id="${id}"${kk[id]?' checked':''}><span>${t}</span></label>`}).join('')}</div>`).join('');
+const upd=()=>{const n=$('packs').querySelectorAll('input:checked').length;$('ringn').textContent=n;$('ringt').textContent=`of ${total} packed`;$('ringfg').style.strokeDashoffset=C*(1-n/total);
+  $('packmsg').textContent=n===total?'All packed. See you in Punta Cana.':n?`${total-n} things left to pack.`:''};
+upd();
+$('packs').addEventListener('change',e=>{const c=e.target;if(!c.dataset.id)return;kk[c.dataset.id]=c.checked;try{localStorage.setItem('fc_pack',JSON.stringify(kk))}catch(err){}upd()});
+$('packclear').onclick=()=>{kk={};try{localStorage.removeItem('fc_pack')}catch(e){}$('packs').querySelectorAll('input').forEach(c=>c.checked=false);upd()};
+
+/* faqs */
 const faqs=[
  ['Do I need a visa?','Canadian and British passports: no visa for stays up to 30 days. Nigerian passports: you need a Dominican visa, unless you hold a valid US, Canadian, UK or Schengen visa or residence permit. If your flight connects in the USA, you also need a valid US visa. Ask us before you book.'],
  ['What is the eTicket?','A free entry and exit form every traveller fills in before airline check-in, at <a href="https://eticket.migracion.gob.do">eticket.migracion.gob.do</a>. You get a QR code to show at check-in.'],
@@ -288,21 +579,8 @@ const faqs=[
  ['What should I pack?','Swimwear, light clothes, sunscreen, bug spray for your body, sandals and an outfit for each evening. Plugs are the US type at 110 V, so bring an adapter if you need one. See the full <a href="#packing">packing list</a>.'],
  ['Can I drink the tap water?','Stick to bottled or filtered water, which the resort provides.'],
 ];
-$('faq').innerHTML=faqs.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('');
-}
-</script>
-<script>
-(()=>{const L=[
-['Documents & money',['Passport','Printed or phone copy of your eTicket','Flight booking and resort details','Travel insurance details','Bank card plus some US dollars in small notes for tips']],
-['In your hand luggage',['Phone, charger and a power bank','US plug adapter (Type A/B, 110 V)','Any medicines you take, in their original packs','A change of clothes and swimwear, in case your case is late','Liquids in bottles of 100 ml or less']],
-['Beach & pool',['Bug spray for your body','Sunscreen and after-sun','Sunglasses and a hat','Swimwear (two or three sets)','Flip-flops or sliders','Waterproof phone pouch']],
-['Clothes',['Light, breathable day outfits','Something nice for each evening','Your outfit for the birthday dinner (Tue 10 Aug)','Trainers and clothes you don\u2019t mind getting muddy for quad biking','A light layer for the plane and air-conditioned rooms']],
-['Health & extras',['Toiletries','Plasters and painkillers','Reusable water bottle','Small bag for excursions','Earplugs and an eye mask for the flight']]];
-let k={};try{k=JSON.parse(localStorage.getItem('fc_pack')||'{}')}catch(e){}
-const el=document.getElementById('packs');
-el.innerHTML=L.map(([h,it],gi)=>`<div class="pk"><h3>${h}</h3>${it.map((t,ii)=>{const id=gi+'-'+ii;return `<label><input type="checkbox" data-id="${id}"${k[id]?' checked':''}><span>${t}</span></label>`}).join('')}</div>`).join('');
-el.addEventListener('change',e=>{const c=e.target;if(!c.dataset.id)return;k[c.dataset.id]=c.checked;try{localStorage.setItem('fc_pack',JSON.stringify(k))}catch(err){}});
-const d=Math.ceil((new Date(2027,7,7)-new Date())/864e5);const cd=document.getElementById('cd');if(d>0)cd.textContent=d+' days to go';else cd.remove();
+$('faq').innerHTML=faqs.map(([q,a],k)=>`<button class="q" aria-expanded="false" aria-controls="fa${k}" id="fq${k}">${q}<i aria-hidden="true"></i></button><div class="a" id="fa${k}" role="region" aria-labelledby="fq${k}"><div><p>${a}</p></div></div>`).join('');
+$('faq').addEventListener('click',e=>{const b=e.target.closest('.q');if(b)b.setAttribute('aria-expanded',b.getAttribute('aria-expanded')!=='true')});
 })();
 </script>
 </body>
