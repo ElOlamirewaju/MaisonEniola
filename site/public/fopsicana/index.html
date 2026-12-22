@@ -191,6 +191,16 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;heigh
 .galctl .n{font:italic 400 20px var(--serif);color:var(--gold-ink)}
 .galctl div{display:flex;gap:10px}
 .galctl button{width:48px;height:48px;border-radius:50%;border:1px solid var(--gold-ink);background:none;color:var(--gold-ink);font-size:18px;cursor:pointer}
+.eats{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -22px;padding:0 22px 8px}
+.eats::-webkit-scrollbar{display:none}
+@media(min-width:880px){.eats{display:grid;grid-template-columns:repeat(4,1fr);overflow:visible;margin:0;padding:0;gap:28px 22px}}
+.eat{flex:none;width:min(70vw,280px);scroll-snap-align:start;padding:0;border:0;background:none;text-align:left;cursor:zoom-in;color:inherit;font:inherit}
+@media(min-width:880px){.eat{width:auto}}
+.eat img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:999px 999px 4px 4px;transition:transform .6s var(--ease)}
+.eat:hover img{transform:scale(1.02)}
+.eat .en{display:block;margin-top:14px;font:italic 500 28px/1.1 var(--serif)}
+.eat .ed{display:block;font-size:15px;color:var(--mute);margin-top:4px}
+.eat .et{display:block;font-size:13px;color:var(--gold-ink);margin-top:6px}
 .perks{list-style:none;margin:0;padding:0;display:grid;border-top:1px solid var(--rule)}
 @media(min-width:720px){.perks{grid-template-columns:1fr 1fr;column-gap:56px}}
 .perks li{padding:16px 0 16px 30px;border-bottom:1px solid var(--rule);position:relative;font:400 21px/1.35 var(--serif)}
@@ -235,7 +245,7 @@ dialog figcaption{color:#EDE6DA;text-align:center;margin-top:12px;font:italic 40
 @media(min-width:720px){.standby{grid-template-columns:auto 1fr;align-items:center}.standby ul{grid-column:1/-1}}
 .standby h3{font:italic 500 32px var(--serif)}.standby p{color:var(--mute);font-size:15px}
 .standby ul{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
-.standby li{font:500 24px var(--serif);padding:6px 20px;border:1px dashed var(--gold-ink);border-radius:999px}
+.standby li{font:500 24px var(--serif);padding:6px 20px;border:1px dashed var(--gold-ink);border-radius:999px}.standby li small{font:400 13px var(--sans);color:var(--mute);margin-left:6px}
 .gnote{margin-top:26px;font-size:14px;color:var(--mute);max-width:70ch}
 
 /* ---------- packing ---------- */
@@ -311,14 +321,14 @@ footer a{color:var(--gold)}
 <div id="menu" role="dialog" aria-modal="true" aria-label="Menu">
   <div class="top"><span class="logo">FopsiCana</span><button class="menu-btn" id="mclose">Close</button></div>
   <nav>
-    <a href="#progress">Trip progress</a><a href="#itinerary">Itinerary</a><a href="#details">Trip details</a><a href="#resort">The resort</a><a href="#guests">Rooms &amp; guests</a><a href="#packing">Packing list</a><a href="#faqs">Questions</a><a href="#contact">Contact us</a>
+    <a href="#progress">Trip progress</a><a href="#itinerary">Itinerary</a><a href="#details">Trip details</a><a href="#resort">The resort</a><a href="#dining">Food &amp; dining</a><a href="#guests">Rooms &amp; guests</a><a href="#packing">Packing list</a><a href="#faqs">Questions</a><a href="#contact">Contact us</a>
   </nav>
   <p class="foot">Planned for Mofope by Maison Eniola</p>
 </div>
 
 <main>
 <section id="home"><div class="wrap hero">
-  <div class="arch"><img src="img/c1.jpg" alt="The main pool and swim-up bar at Caribe Deluxe Princess"></div>
+  <div class="arch"><img src="img/pool-aerial.jpg" alt="The pool and swim-up bar at Caribe Deluxe Princess from above"></div>
   <div>
     <p class="lead">Mofope’s 25th birthday</p>
     <h1>FopsiCana<span>2027</span></h1>
@@ -354,7 +364,7 @@ footer a{color:var(--gold)}
   <h2>Trip progress</h2>
   <p class="intro">Where we are with the bookings. We’ll update this as each step is done.</p>
   <ol class="steps">
-    <li class="done"><span class="dot">✓</span><h3>Accommodation</h3><span class="st">9 rooms booked</span><p>Caribe Deluxe Princess, 5 nights all-inclusive, 7–12 August. 9 rooms are booked for 17 guests; Room 10 is still to be added for the extra guests.</p></li>
+    <li class="done"><span class="dot">✓</span><h3>Accommodation</h3><span class="st">9 rooms booked</span><p>Caribe Deluxe Princess, 5 nights all-inclusive, 7–12 August. 9 rooms are booked for 17 guests. Awose and Agbolahan are on standby.</p></li>
     <li class="next"><span class="dot">2</span><h3>Flights</h3><span class="st">Next up</span><p>Book your flight to land in Punta Cana (PUJ) on Saturday 7 August, ideally close to the 14:35 group arrival.</p></li>
     <li><span class="dot">3</span><h3>Activities</h3><span class="st">Coming soon</span><p>Saona catamaran, quad biking, the birthday boat tour and Coco Bongo.</p></li>
     <li><span class="dot">4</span><h3>Fly to Punta Cana</h3><span class="st">Saturday 7 August 2027</span><p>Pack your bag, fill in your eTicket and get ready for FopsiCana.</p></li>
@@ -379,8 +389,13 @@ footer a{color:var(--gold)}
   <h2>The resort</h2>
   <p class="intro">Caribe Deluxe Princess is an all-inclusive, renovated beach resort on Playa Bávaro, with 8 restaurants, 3 pools, a swim-up bar, a spa, an entertainment team at the main pool and shows every night. Tap a photo to see it larger.</p>
   <div class="gal" id="gal"></div>
-  <div class="galctl"><span class="n" id="galn">1 of 7</span><div><button id="gprev" aria-label="Previous photo">←</button><button id="gnext" aria-label="Next photo">→</button></div></div>
+  <div class="galctl"><span class="n" id="galn">1 of 9</span><div><button id="gprev" aria-label="Previous photo">←</button><button id="gnext" aria-label="Next photo">→</button></div></div>
   <ul class="perks" id="perks"></ul>
+</div></section>
+<section id="dining" class="light"><div class="wrap">
+  <h2>Food &amp; dining</h2>
+  <p class="intro">Eight places to eat and drink are included in your stay, from the buffet to à la carte dinners. Book the à la carte restaurants at the resort when you arrive. For these dinners, men usually need long trousers, a shirt with sleeves and closed shoes. La Cava and Mediterráneo cost extra. Tap a photo to see it larger.</p>
+  <div class="eats" id="eats"></div>
 </div></section>
 <dialog id="lb" aria-label="Photo"><figure><img id="lbimg" alt=""><figcaption id="lbcap"></figcaption></figure>
   <div class="lbctl"><button id="lbprev" aria-label="Previous photo">←</button><button id="lbclose">Close</button><button id="lbnext" aria-label="Next photo">→</button></div></dialog>
@@ -394,7 +409,7 @@ footer a{color:var(--gold)}
   <div class="tally" id="tally"></div>
   <div class="rooms" id="rooms"></div>
   <div class="standby"><h3>On standby</h3><p>If a place opens up, Maison Eniola will let you know.</p><ul id="standby"></ul></div>
-  <p class="gnote">A tick means that guest’s planning fee is paid; it is not the room payment. Room 10 is not booked yet and will be added for the extra guests. Prices are in euros; CA$ amounts are approximate and depend on the exchange rate at payment.</p>
+  <p class="gnote">A tick means that guest’s planning fee is paid; it is not the room payment. Prices are in euros; CA$ amounts are approximate and depend on the exchange rate at payment.</p>
 </div></section>
 
 <section id="packing" class="sea"><div class="wrap">
@@ -505,49 +520,63 @@ const facts=[
 $('facts').innerHTML=facts.map(([k,b,s])=>`<div><dt>${k}</dt><dd><b>${b}</b><small>${s}</small></dd></div>`).join('');
 
 /* resort gallery + lightbox */
-const pics=[['c1','Main pool and swim-up bar'],['car','Caribe Deluxe room with a king bed'],['c2','Pool among the palms'],['c3','Room with garden balcony'],['c4','Lounge corner and terrace'],['c5','Room lounge with sofa bed'],['c6','Bathroom']];
+const pics=[['resort-aerial','The resort and Bávaro beach from above'],['pool-beach','Pool with the beach beyond'],['c1','Main pool and swim-up bar'],['car','Caribe Deluxe room with a king bed'],['c2','Pool among the palms'],['c3','Room with garden balcony'],['c4','Lounge corner and terrace'],['c5','Room lounge with sofa bed'],['c6','Bathroom']];
 const gal=$('gal');
 gal.innerHTML=pics.map(([f,c],k)=>`<button type="button" data-k="${k}" aria-label="Open photo: ${c}"><img src="img/${f}.jpg" alt="${c}"><span>${c}</span></button>`).join('');
 const gw=()=>gal.firstElementChild.offsetWidth+14;
 const gidx=()=>Math.round(gal.scrollLeft/gw());
 gal.addEventListener('scroll',()=>{$('galn').textContent=`${Math.min(gidx(),pics.length-1)+1} of ${pics.length}`},{passive:true});
 $('gprev').onclick=()=>gal.scrollBy({left:-gw(),behavior:reduce?'auto':'smooth'});$('gnext').onclick=()=>gal.scrollBy({left:gw(),behavior:reduce?'auto':'smooth'});
-const lb=$('lb');let li=0;
-const show=k=>{li=(k+pics.length)%pics.length;$('lbimg').src=`img/${pics[li][0]}.jpg`;$('lbimg').alt=pics[li][1];$('lbcap').textContent=pics[li][1]};
-gal.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;show(+b.dataset.k);if(lb.showModal)lb.showModal();else lb.setAttribute('open','')});
+const lb=$('lb');let li=0,lset=pics;
+const show=k=>{li=(k+lset.length)%lset.length;$('lbimg').src=`img/${lset[li][0]}.jpg`;$('lbimg').alt=lset[li][1];$('lbcap').textContent=lset[li][1]};
+const openLb=(set,k)=>{lset=set;show(k);if(lb.showModal)lb.showModal();else lb.setAttribute('open','')};
+gal.addEventListener('click',e=>{const b=e.target.closest('button');if(b)openLb(pics,+b.dataset.k)});
 $('lbprev').onclick=()=>show(li-1);$('lbnext').onclick=()=>show(li+1);$('lbclose').onclick=()=>lb.close();
 lb.addEventListener('click',e=>{if(e.target===lb)lb.close()});
 lb.addEventListener('keydown',e=>{if(e.key==='ArrowRight')show(li+1);if(e.key==='ArrowLeft')show(li-1)});
-$('perks').innerHTML=['8 restaurants: Mexican, Asian, Dominican, Brazilian and Italian','3 outdoor pools and a swim-up bar','Pool games and parties with the entertainment team','Disco, 24-hour bar and nightly shows','Free water park and bowling','Spa, steam room and gym'].map(x=>`<li>${x}</li>`).join('');
+$('perks').innerHTML=['8 places to eat included: buffet, Asian, Italian, Tex-Mex, Dominican, Brazilian, beach snacks and a café','3 outdoor pools and a swim-up bar','Pool games and parties with the entertainment team','Disco, 24-hour bar and nightly shows','Free water park and bowling','Spa, steam room and gym'].map(x=>`<li>${x}</li>`).join('');
+/* dining */
+const eats=[
+ ['food-market','Food Market','Buffet for breakfast, lunch and dinner, with something for everyone','Included, no booking'],
+ ['tao','TAO','Asian food and teppanyaki cooked at the table','Included, book ahead'],
+ ['tagliata','La Tagliata','Italian: pasta, pizza and grills','Included, book ahead'],
+ ['nopal','Nopal','Tex-Mex: tacos, fajitas and nachos','Included, book ahead'],
+ ['pilon','El Pilón','Dominican dishes and local flavours','Included, book ahead'],
+ ['fogo','Fogo','Brazilian grill with meat carved at your table','Included, book ahead'],
+ ['beach-house','Beach House','Light lunches and snacks by the sand','Included, no booking'],
+ ['cappuccino','Cappuccino','Coffee, pastries and cakes','Included, no booking'],
+];
+$('eats').innerHTML=eats.map(([f,n,d,t],k)=>`<button type="button" class="eat" data-k="${k}" aria-label="Open photo: ${n}"><img src="img/${f}.jpg" alt="${n} restaurant" loading="lazy"><span class="en">${n}</span><span class="ed">${d}</span><span class="et">${t}</span></button>`).join('');
+const eatPics=eats.map(([f,n,d])=>[f,`${n}: ${d}`]);
+$('eats').addEventListener('click',e=>{const b=e.target.closest('button');if(b)openLb(eatPics,+b.dataset.k)});
 
 /* rooms */
 const P={d:['Double','€692','CA$1,066'],t:['Triple','€473','CA$729'],s:['Single','€969','CA$1,492']};
 const rooms=[
- {n:1,l:'Birthday girl',p:'d',bd:1,g:[['Mofope',1],['Moyin',1]]},
- {n:2,l:'Girls',p:'d',g:[['Yosola',1],['Tamuno',1]]},
- {n:3,l:'Couple',p:'d',g:[['Gracie',1],['Peter',1]]},
- {n:4,l:'Girls',p:'d',g:[['Ojay',0,'Edinburgh'],['Chinenye',0]]},
- {n:5,l:'Girls',p:'d',g:[['Oyin',0],['Onyinye Nwosu',0]]},
+ {n:1,l:'Couple',p:'d',g:[['Peter',1],['Gracie',1]]},
+ {n:2,l:'Birthday girl',p:'t',bd:1,g:[['Mofope',1],['Moyin',1],['Yosola',1]]},
+ {n:3,l:'Girls',p:'d',g:[['Tamuno',1],['Ojay',0,'Edinburgh']]},
+ {n:4,l:'Girls',p:'d',g:[['Oyin',0],['Chinenye',0]]},
+ {n:5,l:'Girls',p:'d',g:[['Dami Oke',0],['Onyinye Nwosu',0]]},
  {n:6,l:'Sisters',p:'d',g:[['Kenechi',0],['Angel',0]]},
- {n:7,l:'On her own',p:'s',g:[['Dami',0]]},
- {n:8,l:'Boys',p:'d',spare:1,g:[['Tomiwa',1]]},
+ {n:7,l:'Boys',p:'d',g:[['Tomiwa',1],['Lanre',0,'Winnipeg']]},
+ {n:8,l:'Boys',p:'s',sb:1,g:[['Timi Joel',0,'Lagos'],['Awose',2]]},
  {n:9,l:'On his own',p:'s',g:[['Gideon',1,'London']]},
- {n:10,l:'Boys',p:'d',pend:1,g:[['Timi Joel',0,'Lagos'],['Lanre',0,'Winnipeg']]},
 ];
-$('rooms').innerHTML=rooms.map(r=>{const p=P[r.p];return `<article class="room${r.bd?' bd':''}${r.pend?' pend':''}" id="room${r.n}"><div class="no"><b>${r.n}</b><span>${r.l}</span></div>${r.pend?'<p class="pn">Not booked yet: being added for the extra guests</p>':''}<ul>${r.g.map(([n,v,c])=>`<li><div class="nm">${esc(n)}</div><div class="meta">${c?`<span>${esc(c)}</span>`:''}${v===1?'<span class="ok">Planning fee paid</span>':''}</div></li>`).join('')}${r.spare?'<li class="alone">Second bed held for standby</li>':r.g.length===1?'<li class="alone">A room to yourself</li>':''}</ul><p class="pr">${p[0]} room: <b>${p[1]}</b> or about ${p[2]} per person</p></article>`}).join('');
-const all=rooms.flatMap(r=>r.g);
-const standby=['Awose','Agbolahan'];
-$('standby').innerHTML=standby.map(n=>`<li>${esc(n)}</li>`).join('');
-$('tally').innerHTML=`<span><b>${all.length}</b>guests</span><span><b>${standby.length}</b>on standby</span><span><b>${rooms.length}</b>rooms planned</span><span><b>9</b>rooms booked</span><span><b>${all.filter(g=>g[1]===1).length}</b>planning fees paid</span>`;
+$('rooms').innerHTML=rooms.map(r=>{const p=P[r.p];return `<article class="room${r.bd?' bd':''}${r.pend?' pend':''}" id="room${r.n}"><div class="no"><b>${r.n}</b><span>${r.l}</span></div>${r.pend?'<p class="pn">Not booked yet: being added for the extra guests</p>':''}<ul>${r.g.map(([n,v,c])=>`<li><div class="nm">${esc(n)}</div><div class="meta">${c?`<span>${esc(c)}</span>`:''}${v===1?'<span class="ok">Planning fee paid</span>':v===2?'<span class="aw">On standby</span>':''}</div></li>`).join('')}${r.g.length===1?'<li class="alone">A room to yourself</li>':''}</ul><p class="pr">${r.sb?'Single room: <b>€969</b> or about CA$1,492. If Awose joins, it becomes a double at <b>€692</b> or about CA$1,066 each.':`${p[0]} room: <b>${p[1]}</b> or about ${p[2]} per person`}</p></article>`}).join('');
+const all=rooms.flatMap(r=>r.g).filter(g=>g[1]!==2);
+const standby=['Awose','Agbolahan'];const sbNote={Awose:' If you come, you’ll share Room 8 with Timi Joel.'};
+$('standby').innerHTML=standby.map(n=>`<li>${esc(n)}${n==='Awose'?' <small>Room 8 with Timi Joel</small>':''}</li>`).join('');
+$('tally').innerHTML=`<span><b>${all.length}</b>guests</span><span><b>${standby.length}</b>on standby</span><span><b>${rooms.length}</b>rooms booked</span><span><b>${all.filter(g=>g[1]===1).length}</b>planning fees paid</span>`;
 const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim();
 $('q').addEventListener('input',()=>{const q=norm($('q').value);const box=$('rooms');
   document.querySelectorAll('.room.hit').forEach(x=>x.classList.remove('hit'));
   if(q.length<2){box.classList.remove('filter');$('found').textContent='';return}
   const hits=rooms.filter(r=>r.g.some(([n])=>norm(n).includes(q)));
-  if(!hits.length){box.classList.remove('filter');const sb=standby.find(n=>norm(n).includes(q));$('found').textContent=sb?`${sb}, you’re on standby. We’ll let you know if a place opens up.`:'No guest with that name yet. Check the spelling, or message Maison Eniola.';return}
+  if(!hits.length){box.classList.remove('filter');const sb=standby.find(n=>norm(n).includes(q));$('found').textContent=sb?`${sb}, you’re on standby. We’ll let you know if a place opens up.${sbNote[sb]||''}`:'No guest with that name yet. Check the spelling, or message Maison Eniola.';return}
   box.classList.add('filter');hits.forEach(r=>$('room'+r.n).classList.add('hit'));
   if(hits.length===1){const r=hits[0],me=r.g.find(([n])=>norm(n).includes(q)),others=r.g.filter(g=>g!==me).map(g=>g[0]);
-    $('found').textContent=`${me[0]}, you’re in Room ${r.n}${others.length?' with '+others.join(' and '):', with a room to yourself'}.`;
+    $('found').textContent=me[1]===2?`${me[0]}, you’re on standby. If you come, you’ll share Room ${r.n} with ${others.join(' and ')}.`:`${me[0]}, you’re in Room ${r.n}${others.filter(o=>!standby.includes(o)).length?' with '+others.filter(o=>!standby.includes(o)).join(' and '):', with a room to yourself'}.${others.filter(o=>standby.includes(o)).map(o=>` ${o} is on standby and may join you.`).join('')}`;
     const el=$('room'+r.n),rc=el.getBoundingClientRect();if(rc.top<80||rc.bottom>innerHeight)el.scrollIntoView({block:'center',behavior:reduce?'auto':'smooth'})}
   else $('found').textContent=`${hits.length} rooms match. Keep typing your name.`});
 
@@ -556,7 +585,7 @@ const L=[
 ['Documents and money',['Passport','Your eTicket QR code, printed or on your phone','Flight booking and resort details','Travel insurance details','Bank card plus some US dollars in small notes for tips']],
 ['In your hand luggage',['Phone, charger and a power bank','US plug adapter (Type A/B, 110 V)','Any medicines you take, in their original packs','A change of clothes and swimwear, in case your case is late','Liquids in bottles of 100 ml or less']],
 ['Beach and pool',['Bug spray for your body','Sunscreen and after-sun','Sunglasses and a hat','Swimwear (two or three sets)','Flip-flops or sliders','Waterproof phone pouch']],
-['Clothes',['Light, breathable day outfits','Something nice for each evening','Your outfit for the birthday dinner (Tue 10 August)','Trainers and clothes you don’t mind getting muddy for quad biking','A light layer for the plane and air-conditioned rooms']],
+['Clothes',['Light, breathable day outfits','Something nice for each evening','Your outfit for the birthday dinner (Tue 10 August)','Trainers and clothes you don’t mind getting muddy for quad biking','A light layer for the plane and air-conditioned rooms','For men: long trousers and closed shoes for à la carte dinners']],
 ['Health and extras',['Toiletries','Plasters and painkillers','Reusable water bottle','Small bag for excursions','Earplugs and an eye mask for the flight']]];
 let kk={};try{kk=JSON.parse(localStorage.getItem('fc_pack')||'{}')}catch(e){}
 const total=L.reduce((a,[,it])=>a+it.length,0),C=2*Math.PI*46;
@@ -577,6 +606,7 @@ const faqs=[
  ['Is everything included?','At the resort, yes: your room, meals, drinks and snacks. Flights, the Saona trip, quad biking, Coco Bongo and spa treatments are paid separately.'],
  ['Are we allowed to sleep?','Yes. But breakfast closes, the pool party starts and the birthday girl is watching. Plan your naps wisely.'],
  ['What should I pack?','Swimwear, light clothes, sunscreen, bug spray for your body, sandals and an outfit for each evening. Plugs are the US type at 110 V, so bring an adapter if you need one. See the full <a href="#packing">packing list</a>.'],
+ ['What about my valuables?','Use the safe in your room for passports, spare cash, jewellery and anything you don’t need that day. When you go out on trips or at night, take only what you need: a copy of your passport, one card and a little cash, and keep your phone in a zipped pocket or waterproof pouch.'],
  ['Can I drink the tap water?','Stick to bottled or filtered water, which the resort provides.'],
 ];
 $('faq').innerHTML=faqs.map(([q,a],k)=>`<button class="q" aria-expanded="false" aria-controls="fa${k}" id="fq${k}">${q}<i aria-hidden="true"></i></button><div class="a" id="fa${k}" role="region" aria-labelledby="fq${k}"><div><p>${a}</p></div></div>`).join('');
