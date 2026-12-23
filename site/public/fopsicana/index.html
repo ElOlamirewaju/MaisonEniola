@@ -294,11 +294,6 @@ dialog figcaption{color:#EDE6DA;text-align:center;margin-top:12px;font:italic 40
 .room .pn{font-size:14px;color:var(--gold-ink);margin:-4px 0 8px}
 .rooms.filter .room{opacity:.35}
 .rooms.filter .room.hit{opacity:1;border-color:var(--gold-ink);box-shadow:0 0 0 1px var(--gold-ink),0 18px 40px -20px rgba(14,34,41,.35)}
-.standby{margin-top:40px;padding:26px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);display:grid;gap:8px 40px}
-@media(min-width:720px){.standby{grid-template-columns:auto 1fr;align-items:center}.standby ul{grid-column:1/-1}}
-.standby h3{font:italic 500 32px var(--serif)}.standby p{color:var(--mute);font-size:15px}
-.standby ul{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
-.standby li{font:500 24px var(--serif);padding:6px 20px;border:1px dashed var(--gold-ink);border-radius:999px}.standby li small{font:400 13px var(--sans);color:var(--mute);margin-left:6px}
 .gnote{margin-top:26px;font-size:14px;color:var(--mute);max-width:70ch}
 
 /* ---------- packing ---------- */
@@ -411,7 +406,6 @@ footer a{color:var(--gold)}
     <h2>Thank you</h2>
     <blockquote>“Thank you for saying yes to celebrating my 25th with me. Five days of sun, sweets, sea and adventure with my favourite people: I can’t wait to see you all in Punta Cana.”</blockquote>
     <cite>Mofope, the birthday girl</cite>
-    <p class="draft">Draft message for Mofope to edit.</p>
   </div>
 </div></section>
 
@@ -419,7 +413,7 @@ footer a{color:var(--gold)}
   <h2>Trip progress</h2>
   <p class="intro">Where we are with the bookings. We’ll update this as each step is done.</p>
   <ol class="steps">
-    <li class="done"><span class="dot">✓</span><h3>Accommodation</h3><span class="st">9 rooms booked</span><p>Caribe Deluxe Princess, 5 nights all-inclusive, 7–12 August. 9 rooms are booked for 17 guests. Awose and Agbolahan are on standby.</p></li>
+    <li class="done"><span class="dot">✓</span><h3>Accommodation</h3><span class="st">Booked</span><p>Caribe Deluxe Princess, 5 nights all-inclusive, 7–12 August, for all 17 guests.</p></li>
     <li class="next"><span class="dot">2</span><h3>Flights</h3><span class="st">Next up</span><p>Book your flight to land in Punta Cana (PUJ) on Saturday 7 August, ideally close to the 14:35 group arrival.</p></li>
     <li><span class="dot">3</span><h3>Activities</h3><span class="st">Coming soon</span><p>Saona catamaran, quad biking, the birthday boat tour and Coco Bongo.</p></li>
     <li><span class="dot">4</span><h3>Fly to Punta Cana</h3><span class="st">Saturday 7 August 2027</span><p>Pack your bag, fill in your eTicket and get ready for FopsiCana.</p></li>
@@ -457,14 +451,13 @@ footer a{color:var(--gold)}
 
 <section id="guests" class="rv light"><div class="wrap">
   <h2>Rooms &amp; guests</h2>
-  <p class="intro">Who is sleeping where, and the price for each person for the 5-night all-inclusive stay.</p>
+  <p class="intro">Who is sleeping where for the 5 nights.</p>
   <div class="find"><div><label for="q">Find your room</label><input id="q" type="search" placeholder="Type your name" autocomplete="off"></div></div>
   <p id="found" aria-live="polite"></p>
   <p class="rules">Girls share with girls, boys with boys, and Peter and Gracie share a room.</p>
   <div class="tally" id="tally"></div>
   <div class="rooms" id="rooms"></div>
-  <div class="standby"><h3>On standby</h3><p>If a place opens up, Maison Eniola will let you know.</p><ul id="standby"></ul></div>
-  <p class="gnote">A tick means that guest’s planning fee is paid; it is not the room payment. Prices are in euros; CA$ amounts are approximate and depend on the exchange rate at payment.</p>
+  <p class="gnote">A tick means that guest’s planning fee is paid.</p>
 </div></section>
 
 <section id="packing" class="rv sea"><div class="wrap">
@@ -624,32 +617,28 @@ const eatPics=eats.map(([f,n,d])=>[f,`${n}: ${d}`]);
 $('eats').addEventListener('click',e=>{const b=e.target.closest('button');if(b)openLb(eatPics,+b.dataset.k)});
 
 /* rooms */
-const P={d:['Double','€692','CA$1,066'],t:['Triple','€473','CA$729'],s:['Single','€969','CA$1,492']};
 const rooms=[
- {n:1,l:'Couple',p:'d',g:[['Peter',1],['Gracie',1]]},
- {n:2,l:'Birthday girl',p:'t',bd:1,g:[['Mofope',1],['Moyin',1],['Yosola',1]]},
- {n:3,l:'Girls',p:'d',g:[['Tamuno',1],['Ojay',0,'Edinburgh']]},
- {n:4,l:'Girls',p:'d',g:[['Oyin',0],['Chinenye',0]]},
- {n:5,l:'Girls',p:'d',g:[['Dami Oke',0],['Onyinye Nwosu',0]]},
- {n:6,l:'Sisters',p:'d',g:[['Kenechi',0],['Angel',0]]},
- {n:7,l:'Boys',p:'d',g:[['Tomiwa',1],['Lanre',0,'Winnipeg']]},
- {n:8,l:'Boys',p:'s',sb:1,g:[['Timi Joel',0,'Lagos'],['Awose',2]]},
- {n:9,l:'On his own',p:'s',g:[['Gideon',1,'London']]},
+ {n:1,l:'Birthday girl',bd:1,g:[['Mofope',1],['Moyin',1],['Yosola',1]]},
+ {n:2,l:'Couple',g:[['Gracie',1],['Peter',1]]},
+ {n:3,l:'Girls',g:[['Tamuno',1],['Dami',0]]},
+ {n:4,l:'Girls',g:[['Oyin',0],['Chinenye',0],['Onyinye Nwosu',0]]},
+ {n:5,l:'Girls',g:[['Kenechi',0],['Angel',0],['Ojay',0,'Edinburgh']]},
+ {n:6,l:'Boys',g:[['Tomiwa',1],['Awose',0]]},
+ {n:7,l:'On his own',g:[['Gideon',1,'London']]},
+ {n:8,l:'On his own',g:[['Lanre',0,'Winnipeg']]},
 ];
-$('rooms').innerHTML=rooms.map(r=>{const p=P[r.p];return `<article class="room${r.bd?' bd':''}${r.pend?' pend':''}" id="room${r.n}"><div class="no"><b>${r.n}</b><span>${r.l}</span></div>${r.pend?'<p class="pn">Not booked yet: being added for the extra guests</p>':''}<ul>${r.g.map(([n,v,c])=>`<li><div class="nm">${esc(n)}</div><div class="meta">${c?`<span>${esc(c)}</span>`:''}${v===1?'<span class="ok">Planning fee paid</span>':v===2?'<span class="aw">On standby</span>':''}</div></li>`).join('')}${r.g.length===1?'<li class="alone">A room to yourself</li>':''}</ul><p class="pr">${r.sb?'Single room: <b>€969</b> or about CA$1,492. If Awose joins, it becomes a double at <b>€692</b> or about CA$1,066 each.':`${p[0]} room: <b>${p[1]}</b> or about ${p[2]} per person`}</p></article>`}).join('');
-const all=rooms.flatMap(r=>r.g).filter(g=>g[1]!==2);
-const standby=['Awose','Agbolahan'];const sbNote={Awose:' If you come, you’ll share Room 8 with Timi Joel.'};
-$('standby').innerHTML=standby.map(n=>`<li>${esc(n)}${n==='Awose'?' <small>Room 8 with Timi Joel</small>':''}</li>`).join('');
-$('tally').innerHTML=`<span><b>${all.length}</b>guests</span><span><b>${standby.length}</b>on standby</span><span><b>${rooms.length}</b>rooms booked</span><span><b>${all.filter(g=>g[1]===1).length}</b>planning fees paid</span>`;
+$('rooms').innerHTML=rooms.map(r=>{return `<article class="room${r.bd?' bd':''}" id="room${r.n}"><div class="no"><b>${r.n}</b><span>${r.l}</span></div><ul>${r.g.map(([n,v,c])=>`<li><div class="nm">${esc(n)}</div><div class="meta">${c?`<span>${esc(c)}</span>`:''}${v===1?'<span class="ok">Planning fee paid</span>':''}</div></li>`).join('')}${r.g.length===1?'<li class="alone">A room to yourself</li>':''}</ul></article>`}).join('');
+const all=rooms.flatMap(r=>r.g);
+$('tally').innerHTML=`<span><b>${all.length}</b>guests</span><span><b>${rooms.length}</b>rooms</span><span><b>${all.filter(g=>g[1]===1).length}</b>planning fees paid</span>`;
 const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim();
 $('q').addEventListener('input',()=>{const q=norm($('q').value);const box=$('rooms');
   document.querySelectorAll('.room.hit').forEach(x=>x.classList.remove('hit'));
   if(q.length<2){box.classList.remove('filter');$('found').textContent='';return}
   const hits=rooms.filter(r=>r.g.some(([n])=>norm(n).includes(q)));
-  if(!hits.length){box.classList.remove('filter');const sb=standby.find(n=>norm(n).includes(q));$('found').textContent=sb?`${sb}, you’re on standby. We’ll let you know if a place opens up.${sbNote[sb]||''}`:'No guest with that name yet. Check the spelling, or message Maison Eniola.';return}
+  if(!hits.length){box.classList.remove('filter');$('found').textContent='No guest with that name yet. Check the spelling, or message Maison Eniola.';return}
   box.classList.add('filter');hits.forEach(r=>$('room'+r.n).classList.add('hit'));
   if(hits.length===1){const r=hits[0],me=r.g.find(([n])=>norm(n).includes(q)),others=r.g.filter(g=>g!==me).map(g=>g[0]);
-    $('found').textContent=me[1]===2?`${me[0]}, you’re on standby. If you come, you’ll share Room ${r.n} with ${others.join(' and ')}.`:`${me[0]}, you’re in Room ${r.n}${others.filter(o=>!standby.includes(o)).length?' with '+others.filter(o=>!standby.includes(o)).join(' and '):', with a room to yourself'}.${others.filter(o=>standby.includes(o)).map(o=>` ${o} is on standby and may join you.`).join('')}`;
+    $('found').textContent=`${me[0]}, you’re in Room ${r.n}${others.length?' with '+others.join(' and '):', with a room to yourself'}.`;
     const el=$('room'+r.n),rc=el.getBoundingClientRect();if(rc.top<80||rc.bottom>innerHeight)el.scrollIntoView({block:'center',behavior:reduce?'auto':'smooth'})}
   else $('found').textContent=`${hits.length} rooms match. Keep typing your name.`});
 
