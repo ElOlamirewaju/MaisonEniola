@@ -454,7 +454,7 @@ footer a{color:var(--gold)}
   <p class="intro">Who is sleeping where for the 5 nights.</p>
   <div class="find"><div><label for="q">Find your room</label><input id="q" type="search" placeholder="Type your name" autocomplete="off"></div></div>
   <p id="found" aria-live="polite"></p>
-  <p class="rules">Girls share with girls, boys with boys, and Peter and Gracie share a room.</p>
+  <p class="rules">Girls share with girls and boys with boys. Peter and Gracie share a room, and Tomiwa shares with his plus one, Kuti.</p>
   <div class="tally" id="tally"></div>
   <div class="rooms" id="rooms"></div>
   <p class="gnote">A tick means that guest’s planning fee is paid.</p>
@@ -623,9 +623,9 @@ const rooms=[
  {n:3,l:'Girls',g:[['Tamuno',1],['Dami',0]]},
  {n:4,l:'Girls',g:[['Oyin',0],['Chinenye',0],['Onyinye Nwosu',0]]},
  {n:5,l:'Girls',g:[['Kenechi',0],['Angel',0],['Ojay',0,'Edinburgh']]},
- {n:6,l:'Boys',g:[['Tomiwa',1],['Awose',0]]},
+ {n:6,l:'Plus one',g:[['Tomiwa',1],['Kuti',0]]},
  {n:7,l:'On his own',g:[['Gideon',1,'London']]},
- {n:8,l:'On his own',g:[['Lanre',0,'Winnipeg']]},
+ {n:8,l:'Boys',g:[['Awose',0],['Lanre',0,'Winnipeg']]},
 ];
 $('rooms').innerHTML=rooms.map(r=>{return `<article class="room${r.bd?' bd':''}" id="room${r.n}"><div class="no"><b>${r.n}</b><span>${r.l}</span></div><ul>${r.g.map(([n,v,c])=>`<li><div class="nm">${esc(n)}</div><div class="meta">${c?`<span>${esc(c)}</span>`:''}${v===1?'<span class="ok">Planning fee paid</span>':''}</div></li>`).join('')}${r.g.length===1?'<li class="alone">A room to yourself</li>':''}</ul></article>`}).join('');
 const all=rooms.flatMap(r=>r.g);
