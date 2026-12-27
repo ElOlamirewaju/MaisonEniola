@@ -618,14 +618,14 @@ $('eats').addEventListener('click',e=>{const b=e.target.closest('button');if(b)o
 
 /* rooms */
 const rooms=[
- {n:1,l:'Birthday girl',bd:1,g:[['Mofope',1],['Moyin',1],['Yosola',1]]},
- {n:2,l:'Couple',g:[['Gracie',1],['Peter',1]]},
- {n:3,l:'Girls',g:[['Tamuno',1],['Dami',0]]},
- {n:4,l:'Girls',g:[['Oyin',0],['Chinenye',0],['Onyinye Nwosu',0]]},
- {n:5,l:'Girls',g:[['Kenechi',0],['Angel',0],['Ojay',0,'Edinburgh']]},
- {n:6,l:'Plus one',g:[['Tomiwa',1],['Kuti',0]]},
+ {n:1,l:'Birthday girl',bd:1,g:[['Mofope',1,'Winnipeg'],['Moyin',1,'Winnipeg'],['Yosola',1,'Winnipeg']]},
+ {n:2,l:'Couple',g:[['Gracie',1,'Winnipeg'],['Peter',1,'Winnipeg']]},
+ {n:3,l:'Girls',g:[['Tamuno',1,'Calgary'],['Dami Oke',0,'Halifax']]},
+ {n:4,l:'Girls',g:[['Oyin',0,'Winnipeg'],['Chinenye',0,'Toronto'],['Onyinye Nwosu',0,'Abuja']]},
+ {n:5,l:'Girls',g:[['Kenechi',1,'Saskatoon'],['Angel',0,'Saskatoon'],['Ojay',0,'Edinburgh']]},
+ {n:6,l:'Plus one',g:[['Tomiwa',1,'Toronto'],['Kuti',1,'Winnipeg']]},
  {n:7,l:'On his own',g:[['Gideon',1,'London']]},
- {n:8,l:'Boys',g:[['Awose',0],['Lanre',0,'Winnipeg']]},
+ {n:8,l:'Boys',g:[['Awose',0,'Winnipeg'],['Lanre',0,'Winnipeg']]},
 ];
 $('rooms').innerHTML=rooms.map(r=>{return `<article class="room${r.bd?' bd':''}" id="room${r.n}"><div class="no"><b>${r.n}</b><span>${r.l}</span></div><ul>${r.g.map(([n,v,c])=>`<li><div class="nm">${esc(n)}</div><div class="meta">${c?`<span>${esc(c)}</span>`:''}${v===1?'<span class="ok">Planning fee paid</span>':''}</div></li>`).join('')}${r.g.length===1?'<li class="alone">A room to yourself</li>':''}</ul></article>`}).join('');
 const all=rooms.flatMap(r=>r.g);
