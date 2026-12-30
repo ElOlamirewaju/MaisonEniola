@@ -212,7 +212,7 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;heigh
 @media(min-width:880px){.panel{grid-template-columns:.9fr 1.1fr;gap:64px}}
 .panel .dn{font-size:14px;color:var(--gold);letter-spacing:.06em}
 .panel h3{font:italic 500 clamp(48px,11vw,80px)/1 var(--serif);margin:8px 0 12px}
-.panel .bdline{color:#F0A3B1;font:italic 400 20px var(--serif)}
+.panel .bdline{color:#F0A3B1;font:italic 400 20px var(--serif)}.panel .bdline.must{color:var(--gold)}
 .times{list-style:none;margin:0;padding:0}
 .times li{display:grid;grid-template-columns:96px 1fr;gap:18px;padding:18px 0;border-top:1px solid var(--rule-dk)}
 .times li:last-child{border-bottom:1px solid var(--rule-dk)}
@@ -274,7 +274,8 @@ dialog figcaption{color:#EDE6DA;text-align:center;margin-top:12px;font:italic 40
 .rules{color:var(--mute);margin-bottom:8px}
 .tally{display:flex;flex-wrap:wrap;gap:8px 26px;margin:0 0 34px;padding:16px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
 .tally span{font-size:15px;color:var(--mute)}.tally b{font:500 26px var(--serif);color:var(--ink);margin-right:6px}
-.rooms{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr))}
+.rooms{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr))}
+.room.guest{padding:16px 18px}.room.guest .nm{font:500 26px/1.1 var(--serif)}.room.guest .meta{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13px;color:var(--mute);margin-top:4px}
 .room{position:relative;background:#fff;border:1px solid var(--rule);border-radius:4px;padding:22px 22px 18px;transition:border-color .3s,box-shadow .3s,opacity .3s}
 .room .no{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--rule);padding-bottom:12px;margin-bottom:12px}
 .room .no b{font:500 52px/1 var(--serif);color:var(--gold-ink)}
@@ -371,18 +372,18 @@ footer a{color:var(--gold)}
 <div id="menu" role="dialog" aria-modal="true" aria-label="Menu">
   <div class="top"><span class="logo">FopsiCana</span><button class="menu-btn" id="mclose">Close</button></div>
   <nav>
-    <a href="#progress">Trip progress</a><a href="#itinerary">Itinerary</a><a href="#details">Trip details</a><a href="#resort">The resort</a><a href="#dining">Food &amp; dining</a><a href="#guests">Rooms &amp; guests</a><a href="#packing">Packing list</a><a href="#faqs">Questions</a><a href="#contact">Contact us</a>
+    <a href="#progress">Trip progress</a><a href="#itinerary">Itinerary</a><a href="#details">Trip details</a><a href="#resort">The resort</a><a href="#dining">Food &amp; dining</a><a href="#guests">Guest list</a><a href="#packing">Packing list</a><a href="#faqs">Questions</a><a href="#contact">Contact us</a>
   </nav>
   <p class="foot">Planned for Mofope by Maison Eniola</p>
 </div>
 
 <main>
 <section id="home"><div class="wrap hero">
-  <div class="arch"><img src="img/pool-aerial.jpg" alt="The pool and swim-up bar at Caribe Deluxe Princess from above"></div>
+  <div class="arch"><img src="img/df-beach-aerial.jpg" alt="Palm trees and beach at Dreams Flora Resort &amp; Spa from above"></div>
   <div>
     <p class="lead">Mofope’s 25th birthday</p>
     <h1>FopsiCana<span class="yr">2027</span></h1>
-    <p class="where">Sun, sweets, sea and adventure. Five nights at Caribe Deluxe Princess, Punta Cana, from Saturday 7 to Thursday 12 August.</p>
+    <p class="where">Sun, sweets, sea and adventure. Five nights all-inclusive at Dreams Flora Resort &amp; Spa, Punta Cana, from Saturday 7 to Thursday 12 August.</p>
     <div class="count" id="count" aria-live="off">
       <div><b id="cd-d">–</b><small>days</small></div><div><b id="cd-h">–</b><small>hours</small></div><div><b id="cd-m">–</b><small>minutes</small></div><div><b id="cd-s">–</b><small>seconds</small></div>
     </div>
@@ -401,7 +402,7 @@ footer a{color:var(--gold)}
 </div></div>
 
 <section class="rv light"><div class="wrap letter">
-  <figure class="unveil"><img src="img/c2.jpg" alt="Pool lined with palm trees"></figure>
+  <figure class="unveil"><img src="img/df-main-pool.jpg" alt="The main pool at Dreams Flora, by the beach"></figure>
   <div>
     <h2>Thank you</h2>
     <blockquote>“Thank you for saying yes to celebrating my 25th with me. Five days of sun, sweets, sea and adventure with my favourite people: I can’t wait to see you all in Punta Cana.”</blockquote>
@@ -413,9 +414,9 @@ footer a{color:var(--gold)}
   <h2>Trip progress</h2>
   <p class="intro">Where we are with the bookings. We’ll update this as each step is done.</p>
   <ol class="steps">
-    <li class="done"><span class="dot">✓</span><h3>Accommodation</h3><span class="st">Booked</span><p>Caribe Deluxe Princess, 5 nights all-inclusive, 7–12 August, for all 17 guests.</p></li>
+    <li class="done"><span class="dot">✓</span><h3>Accommodation</h3><span class="st">Booked</span><p>Dreams Flora Resort &amp; Spa, 5 nights all-inclusive, 7–12 August: 9 double rooms for all 18 guests.</p></li>
     <li class="next"><span class="dot">2</span><h3>Flights</h3><span class="st">Next up</span><p>Book your flight to land in Punta Cana (PUJ) on Saturday 7 August, ideally close to the 14:35 group arrival.</p></li>
-    <li><span class="dot">3</span><h3>Activities</h3><span class="st">Coming soon</span><p>Saona catamaran, quad biking, the birthday boat tour and Coco Bongo.</p></li>
+    <li><span class="dot">3</span><h3>Activities</h3><span class="st">Coming soon</span><p>Saona Island, La Hacienda buggies and horses, and Coco Bongo.</p></li>
     <li><span class="dot">4</span><h3>Fly to Punta Cana</h3><span class="st">Saturday 7 August 2027</span><p>Pack your bag, fill in your eTicket and get ready for FopsiCana.</p></li>
   </ol>
 </div></section>
@@ -436,23 +437,23 @@ footer a{color:var(--gold)}
 
 <section id="resort" class="rv sea"><div class="wrap">
   <h2>The resort</h2>
-  <p class="intro">Caribe Deluxe Princess is an all-inclusive, renovated beach resort on Playa Bávaro, with 8 restaurants, 3 pools, a swim-up bar, a spa, an entertainment team at the main pool and shows every night. Tap a photo to see it larger.</p>
+  <p class="intro">Dreams Flora Resort &amp; Spa is an all-inclusive beach resort in Cabeza de Toro, Punta Cana, with 8 places to eat, 13 bars and lounges, pools with swim-up bars, a water park and the Dreams Spa. Tap a photo to see it larger.</p>
   <div class="gal" id="gal"></div>
-  <div class="galctl"><span class="n" id="galn">1 of 9</span><div><button id="gprev" aria-label="Previous photo">←</button><button id="gnext" aria-label="Next photo">→</button></div></div>
+  <div class="galctl"><span class="n" id="galn">1 of 10</span><div><button id="gprev" aria-label="Previous photo">←</button><button id="gnext" aria-label="Next photo">→</button></div></div>
   <ul class="perks" id="perks"></ul>
 </div></section>
 <section id="dining" class="rv light"><div class="wrap">
   <h2>Food &amp; dining</h2>
-  <p class="intro">Eight places to eat and drink are included in your stay, from the buffet to à la carte dinners. Book the à la carte restaurants at the resort when you arrive. For these dinners, men usually need long trousers, a shirt with sleeves and closed shoes. La Cava and Mediterráneo cost extra. Tap a photo to see it larger.</p>
+  <p class="intro">Eight places to eat are included in your stay: the World Café buffet, five à la carte restaurants, a beach grill and a 24-hour café. Most don’t need a reservation. Tap a photo to see it larger.</p>
   <div class="eats" id="eats"></div>
 </div></section>
 <dialog id="lb" aria-label="Photo"><figure><img id="lbimg" alt=""><figcaption id="lbcap"></figcaption></figure>
   <div class="lbctl"><button id="lbprev" aria-label="Previous photo">←</button><button id="lbclose">Close</button><button id="lbnext" aria-label="Next photo">→</button></div></dialog>
 
 <section id="guests" class="rv light"><div class="wrap">
-  <h2>Rooms &amp; guests</h2>
-  <p class="intro">Who is sleeping where for the 5 nights.</p>
-  <div class="find"><div><label for="q">Find your room</label><input id="q" type="search" placeholder="Type your name" autocomplete="off"></div></div>
+  <h2>Guest list</h2>
+  <p class="intro">Everyone on the trip. There are 9 double rooms with 2 guests in each; room pairs will be shared soon.</p>
+  <div class="find"><div><label for="q">Find your name</label><input id="q" type="search" placeholder="Type your name" autocomplete="off"></div></div>
   <p id="found" aria-live="polite"></p>
   <p class="rules">Girls share with girls and boys with boys. Peter and Gracie share a room, and Tomiwa shares with his plus one, Kuti.</p>
   <div class="tally" id="tally"></div>
@@ -545,22 +546,22 @@ tick();setInterval(tick,1000);
 /* add to calendar */
 $('ics').onclick=()=>{
   const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Maison Eniola//FopsiCana 2027//EN','BEGIN:VEVENT','UID:fopsicana-2027@maisoneniola.bid','DTSTAMP:20261222T120000Z','DTSTART;VALUE=DATE:20270807','DTEND;VALUE=DATE:20270813',
-   'SUMMARY:FopsiCana 2027 - Mofope\'s 25th in Punta Cana','LOCATION:Caribe Deluxe Princess\\, Playa Bávaro\\, Punta Cana','DESCRIPTION:Group lands at Punta Cana airport (PUJ) at 14:35 on 7 August. Trip page: https://maisoneniola.bid/fopsicana/','END:VEVENT','END:VCALENDAR'].join('\r\n');
+   'SUMMARY:FopsiCana 2027 - Mofope\'s 25th in Punta Cana','LOCATION:Dreams Flora Resort & Spa\\, Cabeza de Toro\\, Punta Cana','DESCRIPTION:Group lands at Punta Cana airport (PUJ) at 14:35 on 7 August. Trip page: https://maisoneniola.bid/fopsicana/','END:VEVENT','END:VCALENDAR'].join('\r\n');
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));a.download='FopsiCana-2027.ics';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000)};
 
 /* itinerary */
 const days=[
- {w:'Sat',n:7,t:'Arrival day',i:[['14:35','Most of the group lands at Punta Cana airport (PUJ)'],['15:00','Check in, find your room, straight to the pool'],['Evening','Welcome dinner together']]},
- {w:'Sun',n:8,t:'Sea day',i:[['Morning','Catamaran trip to Saona Island'],['Afternoon','Natural pool, beach and lunch on the island'],['Evening','Sweets night']]},
- {w:'Mon',n:9,t:'Adventure day',i:[['Morning','Quad biking through the countryside'],['Afternoon','Back to the resort to rest'],['Night','Coco Bongo show and party']]},
- {w:'Tue',n:10,t:'Birthday',bd:1,i:[['Morning','Birthday brunch'],['Afternoon','Boat tour'],['Evening','FopsiCana birthday dinner']]},
- {w:'Wed',n:11,t:'Play day',i:[['Daytime','Optional full-day tour, or pool and spa'],['Afternoon','Fopsilympics pool games'],['Evening','Culture night']]},
- {w:'Thu',n:12,t:'Farewell',i:[['Morning','Farewell brunch'],['12:00','Check out'],['Afternoon','Transfers to the airport']]},
+ {w:'Sat',n:7,t:'Touchdown',i:[['14:35','Arrivals at Punta Cana airport (PUJ)'],['15:00','Check in at Dreams Flora, room reveals and gift bags'],['Evening','Welcome dinner, praise and worship, and sweet games']]},
+ {w:'Sun',n:8,t:'Fops by the Sea',must:1,i:[['All day','Saona Island'],['Evening','Scoops with Fops']]},
+ {w:'Mon',n:9,t:'Fops Gone Wild',i:[['Daytime','La Hacienda: buggies, horses and the jungle'],['Night','Coco Bongo']]},
+ {w:'Tue',n:10,t:'Birthday',bd:1,i:[['Morning','Birthday brunch at La Leña'],['Afternoon','Rest, pool time, then get ready'],['Evening','Birthday dinner at a Dreams Flora restaurant, with speeches']]},
+ {w:'Wed',n:11,t:'Play Day',i:[['Morning','Coffee making'],['Afternoon','Pool party, games and the Fopsilympics'],['Evening','Culture Night: African contemporary dress, cocktails and dancing']]},
+ {w:'Thu',n:12,t:'Farewell',i:[['Morning','Farewell brunch'],['12:00','Check out, then departures']]},
 ];
 const full={Sat:'Saturday',Sun:'Sunday',Mon:'Monday',Tue:'Tuesday',Wed:'Wednesday',Thu:'Thursday'};
 $('tabs').innerHTML=days.map((d,k)=>`<button role="tab" id="tab${k}" aria-controls="panel" aria-selected="${k===0}" tabindex="${k===0?0:-1}"${d.bd?' class="bd"':''}>${d.w}<b>${d.n}</b></button>`).join('');
 let cur=0;
-const drawDay=k=>{const d=days[k];$('panel').setAttribute('aria-labelledby','tab'+k);$('panel').innerHTML=`<div><p class="dn">Day ${k+1} of 6, ${full[d.w]} ${d.n} August</p><h3>${d.t}</h3>${d.bd?'<p class="bdline">Mofope turns 25 today.</p>':''}</div><ol class="times">${d.i.map(([a,b])=>`<li><b>${a}</b><span>${b}</span></li>`).join('')}</ol>`};
+const drawDay=k=>{const d=days[k];$('panel').setAttribute('aria-labelledby','tab'+k);$('panel').innerHTML=`<div><p class="dn">Day ${k+1} of 6, ${full[d.w]} ${d.n} August</p><h3>${d.t}</h3>${d.bd?'<p class="bdline">Mofope turns 25 today.</p>':''}${d.must?'<p class="bdline must">The Saona Island trip is compulsory for everyone.</p>':''}</div><ol class="times">${d.i.map(([a,b])=>`<li><b>${a}</b><span>${b}</span></li>`).join('')}</ol>`};
 const selDay=(k,focus)=>{k=(k+days.length)%days.length;if(k===cur&&$('panel').innerHTML)return;cur=k;
   document.querySelectorAll('#tabs button').forEach((b,i)=>{b.setAttribute('aria-selected',i===k);b.tabIndex=i===k?0:-1});
   const btn=$('tab'+k);if(focus)btn.focus();btn.scrollIntoView({block:'nearest',inline:'nearest',behavior:reduce?'auto':'smooth'});
@@ -575,18 +576,18 @@ $('panel').addEventListener('touchend',e=>{if(sx===null)return;const dx=e.change
 /* details */
 const facts=[
  ['Dates','Sat 7 to Thu 12 August','5 nights, all inclusive'],
- ['Resort','Caribe Deluxe Princess','Playa Bávaro, Punta Cana'],
- ['Fly into','Punta Cana (PUJ)','About 20 km, a 20 to 28 minute drive'],
+ ['Resort','Dreams Flora Resort &amp; Spa','Cabeza de Toro, Punta Cana'],
+ ['Rooms','9 double rooms','2 guests in each room'],
+ ['Fly into','Punta Cana (PUJ)','About 16 km, around a 20 minute drive'],
  ['Group arrival','14:35 on Sat 7 August','Aim to land as close to this as you can'],
  ['Check-in','15:00','Check-out is 12:00 on Thu 12 August'],
- ['Included','Room, meals and drinks','Snacks, pools, shows and activities at the resort'],
- ['Not included','Flights and trips','Saona, quad bikes, Coco Bongo and the spa are extra'],
+ ['Included','Room, meals and drinks','Restaurants, bars, pools and shows at the resort'],
  ['Before you fly','Free eTicket','Fill it in online before airline check-in at <a href="https://eticket.migracion.gob.do">eticket.migracion.gob.do</a>'],
 ];
 $('facts').innerHTML=facts.map(([k,b,s])=>`<div><dt>${k}</dt><dd><b>${b}</b><small>${s}</small></dd></div>`).join('');
 
 /* resort gallery + lightbox */
-const pics=[['resort-aerial','The resort and Bávaro beach from above'],['pool-beach','Pool with the beach beyond'],['c1','Main pool and swim-up bar'],['car','Caribe Deluxe room with a king bed'],['c2','Pool among the palms'],['c3','Room with garden balcony'],['c4','Lounge corner and terrace'],['c5','Room lounge with sofa bed'],['c6','Bathroom']];
+const pics=[['df-aerial2','Dreams Flora and the beach from above'],['df-aerial1','The resort on the Cabeza de Toro coast'],['df-main-pool','Main pool by the beach'],['df-beach-aerial2','The palm-lined beach'],['df-bali-bed','Bali beds on the beach'],['df-barracuda','Barracuda bar, by the pool and beach'],['df-deluxe-room','Deluxe room'],['df-jr-double','Room with two double beds'],['df-bathroom','Bathroom'],['df-spa','Dreams Spa hydrotherapy pool']];
 const gal=$('gal');
 gal.innerHTML=pics.map(([f,c],k)=>`<button type="button" data-k="${k}" aria-label="Open photo: ${c}"><img src="img/${f}.jpg" alt="${c}"><span>${c}</span></button>`).join('');
 const gw=()=>gal.firstElementChild.offsetWidth+14;
@@ -600,54 +601,45 @@ gal.addEventListener('click',e=>{const b=e.target.closest('button');if(b)openLb(
 $('lbprev').onclick=()=>show(li-1);$('lbnext').onclick=()=>show(li+1);$('lbclose').onclick=()=>lb.close();
 lb.addEventListener('click',e=>{if(e.target===lb)lb.close()});
 lb.addEventListener('keydown',e=>{if(e.key==='ArrowRight')show(li+1);if(e.key==='ArrowLeft')show(li-1)});
-$('perks').innerHTML=['8 places to eat included: buffet, Asian, Italian, Tex-Mex, Dominican, Brazilian, beach snacks and a café','3 outdoor pools and a swim-up bar','Pool games and parties with the entertainment team','Disco, 24-hour bar and nightly shows','Free water park and bowling','Spa, steam room and gym'].map(x=>`<li>${x}</li>`).join('');
+$('perks').innerHTML=['8 places to eat: buffet, Asian, Italian, Mexican, French, seafood, a beach grill and a 24-hour café','13 bars and lounges, including swim-up bars','Pools by the beach, with sun loungers and Bali beds','Water park with seven slides','Dreams Spa with hydrotherapy (treatments cost extra)','Live shows in the theatre and a late-night club'].map(x=>`<li>${x}</li>`).join('');
 /* dining */
 const eats=[
- ['food-market','Food Market','Buffet for breakfast, lunch and dinner, with something for everyone','Included, no booking'],
- ['tao','TAO','Asian food and teppanyaki cooked at the table','Included, book ahead'],
- ['tagliata','La Tagliata','Italian: pasta, pizza and grills','Included, book ahead'],
- ['nopal','Nopal','Tex-Mex: tacos, fajitas and nachos','Included, book ahead'],
- ['pilon','El Pilón','Dominican dishes and local flavours','Included, book ahead'],
- ['fogo','Fogo','Brazilian grill with meat carved at your table','Included, book ahead'],
- ['beach-house','Beach House','Light lunches and snacks by the sand','Included, no booking'],
- ['cappuccino','Cappuccino','Coffee, pastries and cakes','Included, no booking'],
+ ['df-world-cafe','World Café','Buffet for breakfast, lunch and dinner, inside and out','Included'],
+ ['df-himitsu','Himitsu','Asian food and teppanyaki tables with ocean views','Included'],
+ ['df-portofino','Portofino','Open-air Italian restaurant','Included'],
+ ['df-el-patio','El Patio','Mexican food, Yucatán style','Included'],
+ ['df-bordeaux','Bordeaux','Classic French dinners','Included'],
+ ['df-seaside-grill','Seaside Grill','Grilled seafood by the sea','Included'],
+ ['df-barefoot-grill','Barefoot Grill','Light lunches right by the beach','Included'],
+ ['df-coco-cafe','Coco Café','Coffee, snacks and late-night bites, open 24 hours','Included'],
 ];
 $('eats').innerHTML=eats.map(([f,n,d,t],k)=>`<button type="button" class="eat" data-k="${k}" aria-label="Open photo: ${n}"><img src="img/${f}.jpg" alt="${n} restaurant" loading="lazy"><span class="en">${n}</span><span class="ed">${d}</span><span class="et">${t}</span></button>`).join('');
 const eatPics=eats.map(([f,n,d])=>[f,`${n}: ${d}`]);
 $('eats').addEventListener('click',e=>{const b=e.target.closest('button');if(b)openLb(eatPics,+b.dataset.k)});
 
 /* rooms */
-const rooms=[
- {n:1,l:'Birthday girl',bd:1,g:[['Mofope',1,'Winnipeg'],['Moyin',1,'Winnipeg'],['Yosola',1,'Winnipeg']]},
- {n:2,l:'Couple',g:[['Gracie',1,'Winnipeg'],['Peter',1,'Winnipeg']]},
- {n:3,l:'Girls',g:[['Tamuno',1,'Calgary'],['Dami Oke',0,'Halifax']]},
- {n:4,l:'Girls',g:[['Oyin',0,'Winnipeg'],['Chinenye',0,'Toronto'],['Onyinye Nwosu',0,'Abuja']]},
- {n:5,l:'Girls',g:[['Kenechi',1,'Saskatoon'],['Angel',0,'Saskatoon'],['Ojay',0,'Edinburgh']]},
- {n:6,l:'Plus one',g:[['Tomiwa',1,'Toronto'],['Kuti',1,'Winnipeg']]},
- {n:7,l:'On his own',g:[['Gideon',1,'London']]},
- {n:8,l:'Boys',g:[['Awose',0,'Winnipeg'],['Lanre',0,'Winnipeg']]},
-];
-$('rooms').innerHTML=rooms.map(r=>{return `<article class="room${r.bd?' bd':''}" id="room${r.n}"><div class="no"><b>${r.n}</b><span>${r.l}</span></div><ul>${r.g.map(([n,v,c])=>`<li><div class="nm">${esc(n)}</div><div class="meta">${c?`<span>${esc(c)}</span>`:''}${v===1?'<span class="ok">Planning fee paid</span>':''}</div></li>`).join('')}${r.g.length===1?'<li class="alone">A room to yourself</li>':''}</ul></article>`}).join('');
-const all=rooms.flatMap(r=>r.g);
-$('tally').innerHTML=`<span><b>${all.length}</b>guests</span><span><b>${rooms.length}</b>rooms</span><span><b>${all.filter(g=>g[1]===1).length}</b>planning fees paid</span>`;
+const guests=[['Mofope',1,'Winnipeg',1],['Moyin',1,'Winnipeg'],['Yosola',1,'Winnipeg'],['Gracie',1,'Winnipeg'],['Peter',1,'Winnipeg'],['Tamuno',1,'Calgary'],['Dami Oke',0,'Halifax'],['Oyin',0,'Winnipeg'],['Chinenye',0,'Toronto'],['Onyinye Nwosu',0,'Abuja'],['Kenechi',1,'Saskatoon'],['Angel',0,'Saskatoon'],['Ojay',0,'Edinburgh'],['Tomiwa',1,'Toronto'],['Kuti',1,'Winnipeg'],['Gideon',1,'London'],['Awose',0,'Winnipeg'],['Lanre',0,'Winnipeg']];
+const rooms=[];
+$('rooms').innerHTML=guests.map(([n,v,c,bd],k)=>`<article class="room guest${bd?' bd':''}" id="g${k}"><div class="nm">${esc(n)}</div><div class="meta"><span>${esc(c)}</span>${v===1?'<span class="ok">Planning fee paid</span>':''}</div></article>`).join('');
+const all=guests;
+$('tally').innerHTML=`<span><b>${all.length}</b>guests</span><span><b>9</b>double rooms</span><span><b>${all.filter(g=>g[1]===1).length}</b>planning fees paid</span>`;
 const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim();
 $('q').addEventListener('input',()=>{const q=norm($('q').value);const box=$('rooms');
   document.querySelectorAll('.room.hit').forEach(x=>x.classList.remove('hit'));
   if(q.length<2){box.classList.remove('filter');$('found').textContent='';return}
-  const hits=rooms.filter(r=>r.g.some(([n])=>norm(n).includes(q)));
+  const hits=guests.map((g,k)=>[g,k]).filter(([g])=>norm(g[0]).includes(q));
   if(!hits.length){box.classList.remove('filter');$('found').textContent='No guest with that name yet. Check the spelling, or message Maison Eniola.';return}
-  box.classList.add('filter');hits.forEach(r=>$('room'+r.n).classList.add('hit'));
-  if(hits.length===1){const r=hits[0],me=r.g.find(([n])=>norm(n).includes(q)),others=r.g.filter(g=>g!==me).map(g=>g[0]);
-    $('found').textContent=`${me[0]}, you’re in Room ${r.n}${others.length?' with '+others.join(' and '):', with a room to yourself'}.`;
-    const el=$('room'+r.n),rc=el.getBoundingClientRect();if(rc.top<80||rc.bottom>innerHeight)el.scrollIntoView({block:'center',behavior:reduce?'auto':'smooth'})}
-  else $('found').textContent=`${hits.length} rooms match. Keep typing your name.`});
+  box.classList.add('filter');hits.forEach(([,k])=>$('g'+k).classList.add('hit'));
+  if(hits.length===1){const [g,k]=hits[0];$('found').textContent=`${g[0]}, you’re on the list. Your room and roommate will be shared soon.`;
+    const el=$('g'+k),rc=el.getBoundingClientRect();if(rc.top<80||rc.bottom>innerHeight)el.scrollIntoView({block:'center',behavior:reduce?'auto':'smooth'})}
+  else $('found').textContent=`${hits.length} guests match. Keep typing your name.`});
 
 /* packing */
 const L=[
 ['Documents and money',['Passport','Your eTicket QR code, printed or on your phone','Flight booking and resort details','Travel insurance details','Bank card plus some US dollars in small notes for tips']],
 ['In your hand luggage',['Phone, charger and a power bank','US plug adapter (Type A/B, 110 V)','Any medicines you take, in their original packs','A change of clothes and swimwear, in case your case is late','Liquids in bottles of 100 ml or less']],
 ['Beach and pool',['Bug spray for your body','Sunscreen and after-sun','Sunglasses and a hat','Swimwear (two or three sets)','Flip-flops or sliders','Waterproof phone pouch']],
-['Clothes',['Light, breathable day outfits','Something nice for each evening','Your outfit for the birthday dinner (Tue 10 August)','Trainers and clothes you don’t mind getting muddy for quad biking','A light layer for the plane and air-conditioned rooms','For men: long trousers and closed shoes for à la carte dinners']],
+['Clothes',['Light, breathable day outfits','Something nice for each evening','Your outfit for the birthday dinner (Tue 10 August)','Trainers and clothes you don’t mind getting muddy for the buggies at La Hacienda','A light layer for the plane and air-conditioned rooms','African contemporary outfit for Culture Night (Wed 11 August)']],
 ['Health and extras',['Toiletries','Plasters and painkillers','Reusable water bottle','Small bag for excursions','Earplugs and an eye mask for the flight']]];
 let kk={};try{kk=JSON.parse(localStorage.getItem('fc_pack')||'{}')}catch(e){}
 const total=L.reduce((a,[,it])=>a+it.length,0),C=2*Math.PI*46;
@@ -665,7 +657,7 @@ const faqs=[
  ['What is the eTicket?','A free entry and exit form every traveller fills in before airline check-in, at <a href="https://eticket.migracion.gob.do">eticket.migracion.gob.do</a>. You get a QR code to show at check-in.'],
  ['How long must my passport be valid?','At least six months after your trip. Check yours today.'],
  ['What currency is used?','The Dominican peso (DOP). US dollars are widely accepted at resorts and on tours. Cards work in most bigger places; bring some small US dollar notes for tips and markets.'],
- ['Is everything included?','At the resort, yes: your room, meals, drinks and snacks. Flights, the Saona trip, quad biking, Coco Bongo and spa treatments are paid separately.'],
+ ['Is everything included?','At the resort, yes: your room, meals, drinks and snacks. Flights, the trips to Saona Island and La Hacienda, Coco Bongo and spa treatments are paid separately.'],
  ['Are we allowed to sleep?','Yes. But breakfast closes, the pool party starts and the birthday girl is watching. Plan your naps wisely.'],
  ['What should I pack?','Swimwear, light clothes, sunscreen, bug spray for your body, sandals and an outfit for each evening. Plugs are the US type at 110 V, so bring an adapter if you need one. See the full <a href="#packing">packing list</a>.'],
  ['What about my valuables?','Use the safe in your room for passports, spare cash, jewellery and anything you don’t need that day. When you go out on trips or at night, take only what you need: a copy of your passport, one card and a little cash, and keep your phone in a zipped pocket or waterproof pouch.'],
