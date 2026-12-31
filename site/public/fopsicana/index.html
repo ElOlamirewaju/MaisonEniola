@@ -643,7 +643,7 @@ $('q').addEventListener('input',()=>{const q=norm($('q').value);const box=$('roo
 const L=[
 ['Documents and money',['Passport','Your eTicket QR code, printed or on your phone','Flight booking and resort details','Travel insurance details','Bank card plus some US dollars in small notes for tips']],
 ['In your hand luggage',['Phone, charger and a power bank','US plug adapter (Type A/B, 110 V)','Any medicines you take, in their original packs','A change of clothes and swimwear, in case your case is late','Liquids in bottles of 100 ml or less']],
-['Beach and pool',['Bug spray for your body','Sunscreen and after-sun','Sunglasses and a hat','Swimwear (two or three sets)','Flip-flops or sliders','Waterproof phone pouch']],
+['Beach and pool',['Bug spray for your body','Sunscreen and after-sun','Sunglasses and a hat','Swimwear (two or three sets)','Flip-flops or sliders','Waterproof bag or purse for your passport, phone and valuables']],
 ['Outfits for the dress code',['Airport fit in black and pink (Sat 7)','Casual wear for the night hangout (Sat 7)','Shades of blue and your best beach outfit (Sun 8)','Adventure outfit and a change of clothes for the buggies (Mon 9)','Tank top and a shiny skirt for Coco Bongo (Mon 9)','Comfy brunch outfit (Tue 10)','Black-tie outfit in black for the birthday dinner (Tue 10)','FopsiCana shirt and shorts (Wed 11)','African contemporary outfit for Culture Night (Wed 11)','Airport fit in grey (Thu 12)','A light layer for the plane and air-conditioned rooms']],
 ['Health and extras',['Toiletries','Plasters and painkillers','Reusable water bottle','Small bag for excursions','Earplugs and an eye mask for the flight']]];
 let kk={};try{kk=JSON.parse(localStorage.getItem('fc_pack')||'{}')}catch(e){}
@@ -665,7 +665,7 @@ const faqs=[
  ['Is everything included?','At the resort, yes: your room, meals, drinks and snacks. Flights, the trips to Saona Island and La Hacienda, Coco Bongo and spa treatments are paid separately.'],
  ['Are we allowed to sleep?','Yes. But breakfast closes, the pool party starts and the birthday girl is watching. Plan your naps wisely.'],
  ['What should I pack?','Swimwear, light clothes, sunscreen, bug spray for your body, sandals and the outfits for each day’s dress code (tap a day in the <a href="#itinerary">itinerary</a> to see it). Plugs are the US type at 110 V, so bring an adapter if you need one. See the full <a href="#packing">packing list</a>.'],
- ['What about my valuables?','Use the safe in your room for passports, spare cash, jewellery and anything you don’t need that day. When you go out on trips or at night, take only what you need: a copy of your passport, one card and a little cash, and keep your phone in a zipped pocket or waterproof pouch.'],
+ ['What about my valuables?','Don’t leave your passport or valuables in the room safe. Keep your passport, cards, cash and phone with you at all times, zipped into a waterproof bag or purse so they stay safe and dry on the beach, the boat and the buggies.'],
  ['Can I drink the tap water?','Stick to bottled or filtered water, which the resort provides.'],
 ];
 $('faq').innerHTML=faqs.map(([q,a],k)=>`<button class="q" aria-expanded="false" aria-controls="fa${k}" id="fq${k}">${q}<i aria-hidden="true"></i></button><div class="a" id="fa${k}" role="region" aria-labelledby="fq${k}"><div><p>${a}</p></div></div>`).join('');
