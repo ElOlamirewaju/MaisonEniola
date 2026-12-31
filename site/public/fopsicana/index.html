@@ -213,6 +213,11 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;heigh
 .panel .dn{font-size:14px;color:var(--gold);letter-spacing:.06em}
 .panel h3{font:italic 500 clamp(48px,11vw,80px)/1 var(--serif);margin:8px 0 12px}
 .panel .bdline{color:#F0A3B1;font:italic 400 20px var(--serif)}.panel .bdline.must{color:var(--gold)}
+.dc{margin-top:26px;padding:18px 20px;border:1px solid var(--rule-dk);border-radius:120px 120px 6px 6px;max-width:420px}
+.dc .dch{font:italic 500 24px var(--serif);color:var(--gold);text-align:center;margin-bottom:8px}
+.dc ul{list-style:none;margin:0;padding:0}
+.dc li{position:relative;padding:7px 0 7px 22px;color:#E3DCCF;font-size:16px;border-top:1px solid rgba(201,168,106,.18)}
+.dc li::before{content:"";position:absolute;left:3px;top:15px;width:7px;height:7px;background:var(--gold);transform:rotate(45deg)}
 .times{list-style:none;margin:0;padding:0}
 .times li{display:grid;grid-template-columns:96px 1fr;gap:18px;padding:18px 0;border-top:1px solid var(--rule-dk)}
 .times li:last-child{border-bottom:1px solid var(--rule-dk)}
@@ -414,7 +419,7 @@ footer a{color:var(--gold)}
   <h2>Trip progress</h2>
   <p class="intro">Where we are with the bookings. We’ll update this as each step is done.</p>
   <ol class="steps">
-    <li class="done"><span class="dot">✓</span><h3>Accommodation</h3><span class="st">Booked</span><p>Dreams Flora Resort &amp; Spa, 5 nights all-inclusive, 7–12 August: 9 double rooms for all 18 guests.</p></li>
+    <li class="done"><span class="dot">✓</span><h3>Accommodation</h3><span class="st">Booked</span><p>Dreams Flora Resort &amp; Spa, 5 nights all-inclusive, 7–12 August: 9 rooms for all 18 guests.</p></li>
     <li class="next"><span class="dot">2</span><h3>Flights</h3><span class="st">Next up</span><p>Book your flight to land in Punta Cana (PUJ) on Saturday 7 August, ideally close to the 14:35 group arrival.</p></li>
     <li><span class="dot">3</span><h3>Activities</h3><span class="st">Coming soon</span><p>Saona Island, La Hacienda buggies and horses, and Coco Bongo.</p></li>
     <li><span class="dot">4</span><h3>Fly to Punta Cana</h3><span class="st">Saturday 7 August 2027</span><p>Pack your bag, fill in your eTicket and get ready for FopsiCana.</p></li>
@@ -452,7 +457,7 @@ footer a{color:var(--gold)}
 
 <section id="guests" class="rv light"><div class="wrap">
   <h2>Guest list</h2>
-  <p class="intro">Everyone on the trip. There are 9 double rooms with 2 guests in each; room pairs will be shared soon.</p>
+  <p class="intro">Everyone on the trip. There are 9 rooms, with 2 guests in most of them; room pairs will be shared soon.</p>
   <div class="find"><div><label for="q">Find your name</label><input id="q" type="search" placeholder="Type your name" autocomplete="off"></div></div>
   <p id="found" aria-live="polite"></p>
   <p class="rules">Girls share with girls and boys with boys. Peter and Gracie share a room, and Tomiwa shares with his plus one, Kuti.</p>
@@ -551,17 +556,17 @@ $('ics').onclick=()=>{
 
 /* itinerary */
 const days=[
- {w:'Sat',n:7,t:'Touchdown',i:[['14:35','Arrivals at Punta Cana airport (PUJ)'],['15:00','Check in at Dreams Flora, room reveals and gift bags'],['Evening','Welcome dinner, praise and worship, and sweet games']]},
- {w:'Sun',n:8,t:'Fops by the Sea',must:1,i:[['All day','Saona Island'],['Evening','Scoops with Fops']]},
- {w:'Mon',n:9,t:'Fops Gone Wild',i:[['Daytime','La Hacienda: buggies, horses and the jungle'],['Night','Coco Bongo']]},
- {w:'Tue',n:10,t:'Birthday',bd:1,i:[['Morning','Birthday brunch at La Leña'],['Afternoon','Rest, pool time, then get ready'],['Evening','Birthday dinner at a Dreams Flora restaurant, with speeches']]},
- {w:'Wed',n:11,t:'Play Day',i:[['Morning','Coffee making'],['Afternoon','Pool party, games and the Fopsilympics'],['Evening','Culture Night: African contemporary dress, cocktails and dancing']]},
- {w:'Thu',n:12,t:'Farewell',i:[['Morning','Farewell brunch'],['12:00','Check out, then departures']]},
+ {w:'Sat',n:7,t:'Touchdown',dc:['Airport fit in black and pink','Casual wear for the night hangout'],i:[['14:35','Arrivals at Punta Cana airport (PUJ)'],['15:00','Check in at Dreams Flora, room reveals and gift bags'],['Evening','Welcome dinner, praise and worship, and sweet games']]},
+ {w:'Sun',n:8,t:'Fops by the Sea',must:1,dc:['Shades of blue, and your best beach outfit for sunset pictures'],i:[['All day','Saona Island'],['Evening','Scoops with Fops']]},
+ {w:'Mon',n:9,t:'Fops Gone Wild',dc:['Adventure outfit, plus a change of clothes for after the buggies','Tank top and a shiny skirt for Coco Bongo'],i:[['Daytime','La Hacienda: buggies, horses and the jungle'],['Night','Coco Bongo']]},
+ {w:'Tue',n:10,t:'Birthday',bd:1,dc:['Comfy brunch outfit','Your hottest black-tie outfit, in black, for the birthday dinner'],i:[['Morning','Birthday brunch at La Leña'],['Afternoon','Rest, pool time, then get ready'],['Evening','Birthday dinner at a Dreams Flora restaurant, with speeches']]},
+ {w:'Wed',n:11,t:'Play Day',dc:['FopsiCana shirt and shorts','African contemporary dress for Culture Night'],i:[['Morning','Coffee making'],['Afternoon','Pool party, games and the Fopsilympics'],['Evening','Culture Night: African contemporary dress, cocktails and dancing']]},
+ {w:'Thu',n:12,t:'Farewell',dc:['Airport fit in grey'],i:[['Morning','Farewell brunch'],['12:00','Check out, then departures']]},
 ];
 const full={Sat:'Saturday',Sun:'Sunday',Mon:'Monday',Tue:'Tuesday',Wed:'Wednesday',Thu:'Thursday'};
 $('tabs').innerHTML=days.map((d,k)=>`<button role="tab" id="tab${k}" aria-controls="panel" aria-selected="${k===0}" tabindex="${k===0?0:-1}"${d.bd?' class="bd"':''}>${d.w}<b>${d.n}</b></button>`).join('');
 let cur=0;
-const drawDay=k=>{const d=days[k];$('panel').setAttribute('aria-labelledby','tab'+k);$('panel').innerHTML=`<div><p class="dn">Day ${k+1} of 6, ${full[d.w]} ${d.n} August</p><h3>${d.t}</h3>${d.bd?'<p class="bdline">Mofope turns 25 today.</p>':''}${d.must?'<p class="bdline must">The Saona Island trip is compulsory for everyone.</p>':''}</div><ol class="times">${d.i.map(([a,b])=>`<li><b>${a}</b><span>${b}</span></li>`).join('')}</ol>`};
+const drawDay=k=>{const d=days[k];$('panel').setAttribute('aria-labelledby','tab'+k);$('panel').innerHTML=`<div><p class="dn">Day ${k+1} of 6, ${full[d.w]} ${d.n} August</p><h3>${d.t}</h3>${d.bd?'<p class="bdline">Mofope turns 25 today.</p>':''}${d.must?'<p class="bdline must">The Saona Island trip is compulsory for everyone.</p>':''}<div class="dc"><p class="dch">Dress code</p><ul>${d.dc.map(x=>`<li>${x}</li>`).join('')}</ul></div></div><ol class="times">${d.i.map(([a,b])=>`<li><b>${a}</b><span>${b}</span></li>`).join('')}</ol>`};
 const selDay=(k,focus)=>{k=(k+days.length)%days.length;if(k===cur&&$('panel').innerHTML)return;cur=k;
   document.querySelectorAll('#tabs button').forEach((b,i)=>{b.setAttribute('aria-selected',i===k);b.tabIndex=i===k?0:-1});
   const btn=$('tab'+k);if(focus)btn.focus();btn.scrollIntoView({block:'nearest',inline:'nearest',behavior:reduce?'auto':'smooth'});
@@ -577,7 +582,7 @@ $('panel').addEventListener('touchend',e=>{if(sx===null)return;const dx=e.change
 const facts=[
  ['Dates','Sat 7 to Thu 12 August','5 nights, all inclusive'],
  ['Resort','Dreams Flora Resort &amp; Spa','Cabeza de Toro, Punta Cana'],
- ['Rooms','9 double rooms','2 guests in each room'],
+ ['Rooms','9 rooms','2 guests in most rooms; pairs shared soon'],
  ['Fly into','Punta Cana (PUJ)','About 16 km, around a 20 minute drive'],
  ['Group arrival','14:35 on Sat 7 August','Aim to land as close to this as you can'],
  ['Check-in','15:00','Check-out is 12:00 on Thu 12 August'],
@@ -622,7 +627,7 @@ const guests=[['Mofope',1,'Winnipeg',1],['Moyin',1,'Winnipeg'],['Yosola',1,'Winn
 const rooms=[];
 $('rooms').innerHTML=guests.map(([n,v,c,bd],k)=>`<article class="room guest${bd?' bd':''}" id="g${k}"><div class="nm">${esc(n)}</div><div class="meta"><span>${esc(c)}</span>${v===1?'<span class="ok">Planning fee paid</span>':''}</div></article>`).join('');
 const all=guests;
-$('tally').innerHTML=`<span><b>${all.length}</b>guests</span><span><b>9</b>double rooms</span><span><b>${all.filter(g=>g[1]===1).length}</b>planning fees paid</span>`;
+$('tally').innerHTML=`<span><b>${all.length}</b>guests</span><span><b>9</b>rooms</span><span><b>${all.filter(g=>g[1]===1).length}</b>planning fees paid</span>`;
 const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim();
 $('q').addEventListener('input',()=>{const q=norm($('q').value);const box=$('rooms');
   document.querySelectorAll('.room.hit').forEach(x=>x.classList.remove('hit'));
@@ -639,7 +644,7 @@ const L=[
 ['Documents and money',['Passport','Your eTicket QR code, printed or on your phone','Flight booking and resort details','Travel insurance details','Bank card plus some US dollars in small notes for tips']],
 ['In your hand luggage',['Phone, charger and a power bank','US plug adapter (Type A/B, 110 V)','Any medicines you take, in their original packs','A change of clothes and swimwear, in case your case is late','Liquids in bottles of 100 ml or less']],
 ['Beach and pool',['Bug spray for your body','Sunscreen and after-sun','Sunglasses and a hat','Swimwear (two or three sets)','Flip-flops or sliders','Waterproof phone pouch']],
-['Clothes',['Light, breathable day outfits','Something nice for each evening','Your outfit for the birthday dinner (Tue 10 August)','Trainers and clothes you don’t mind getting muddy for the buggies at La Hacienda','A light layer for the plane and air-conditioned rooms','African contemporary outfit for Culture Night (Wed 11 August)']],
+['Outfits for the dress code',['Airport fit in black and pink (Sat 7)','Casual wear for the night hangout (Sat 7)','Shades of blue and your best beach outfit (Sun 8)','Adventure outfit and a change of clothes for the buggies (Mon 9)','Tank top and a shiny skirt for Coco Bongo (Mon 9)','Comfy brunch outfit (Tue 10)','Black-tie outfit in black for the birthday dinner (Tue 10)','FopsiCana shirt and shorts (Wed 11)','African contemporary outfit for Culture Night (Wed 11)','Airport fit in grey (Thu 12)','A light layer for the plane and air-conditioned rooms']],
 ['Health and extras',['Toiletries','Plasters and painkillers','Reusable water bottle','Small bag for excursions','Earplugs and an eye mask for the flight']]];
 let kk={};try{kk=JSON.parse(localStorage.getItem('fc_pack')||'{}')}catch(e){}
 const total=L.reduce((a,[,it])=>a+it.length,0),C=2*Math.PI*46;
@@ -659,7 +664,7 @@ const faqs=[
  ['What currency is used?','The Dominican peso (DOP). US dollars are widely accepted at resorts and on tours. Cards work in most bigger places; bring some small US dollar notes for tips and markets.'],
  ['Is everything included?','At the resort, yes: your room, meals, drinks and snacks. Flights, the trips to Saona Island and La Hacienda, Coco Bongo and spa treatments are paid separately.'],
  ['Are we allowed to sleep?','Yes. But breakfast closes, the pool party starts and the birthday girl is watching. Plan your naps wisely.'],
- ['What should I pack?','Swimwear, light clothes, sunscreen, bug spray for your body, sandals and an outfit for each evening. Plugs are the US type at 110 V, so bring an adapter if you need one. See the full <a href="#packing">packing list</a>.'],
+ ['What should I pack?','Swimwear, light clothes, sunscreen, bug spray for your body, sandals and the outfits for each day’s dress code (tap a day in the <a href="#itinerary">itinerary</a> to see it). Plugs are the US type at 110 V, so bring an adapter if you need one. See the full <a href="#packing">packing list</a>.'],
  ['What about my valuables?','Use the safe in your room for passports, spare cash, jewellery and anything you don’t need that day. When you go out on trips or at night, take only what you need: a copy of your passport, one card and a little cash, and keep your phone in a zipped pocket or waterproof pouch.'],
  ['Can I drink the tap water?','Stick to bottled or filtered water, which the resort provides.'],
 ];
