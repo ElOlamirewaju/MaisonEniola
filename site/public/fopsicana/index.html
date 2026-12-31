@@ -383,7 +383,7 @@ footer a{color:var(--gold)}
 <div id="menu" role="dialog" aria-modal="true" aria-label="Menu">
   <div class="top"><span class="logo">FopsiCana</span><button class="menu-btn" id="mclose">Close</button></div>
   <nav>
-    <a href="#progress">Trip progress</a><a href="#itinerary">Itinerary</a><a href="#details">Trip details</a><a href="#resort">The resort</a><a href="#dining">Food &amp; dining</a><a href="#guests">Guest list</a><a href="#packing">Packing list</a><a href="#faqs">Questions</a><a href="#contact">Contact us</a>
+    <a href="#progress">Trip progress</a><a href="#itinerary">Itinerary</a><a href="#details">Trip details</a><a href="#resort">The resort</a><a href="#dining">Food &amp; dining</a><a href="#guests">Rooms &amp; guests</a><a href="#packing">Packing list</a><a href="#faqs">Questions</a><a href="#contact">Contact us</a>
   </nav>
   <p class="foot">Planned for Mofope by Maison Eniola</p>
 </div>
@@ -435,7 +435,7 @@ footer a{color:var(--gold)}
   <ol class="steps">
     <li class="done"><span class="dot">✓</span><h3>Accommodation</h3><span class="st">Booked</span><p>Dreams Flora Resort &amp; Spa, 5 nights all-inclusive, 7–12 August: 9 rooms for all 18 guests.</p></li>
     <li class="next"><span class="dot">2</span><h3>Flights</h3><span class="st">Next up</span><p>Book your flight to land in Punta Cana (PUJ) on Saturday 7 August, ideally close to the 14:35 group arrival.</p></li>
-    <li><span class="dot">3</span><h3>Activities</h3><span class="st">Coming soon</span><p>Saona Island, La Hacienda buggies and horses, and Coco Bongo.</p></li>
+    <li><span class="dot">3</span><h3>Activities</h3><span class="st">Coming soon</span><p>Saona Island, La Hacienda buggies and horses, and Coco Bongo. Budget about £300 to £400 each (about CA$550 to CA$735).</p></li>
     <li><span class="dot">4</span><h3>Fly to Punta Cana</h3><span class="st">Saturday 7 August 2027</span><p>Pack your bag, fill in your eTicket and get ready for FopsiCana.</p></li>
   </ol>
 </div></section>
@@ -470,9 +470,9 @@ footer a{color:var(--gold)}
   <div class="lbctl"><button id="lbprev" aria-label="Previous photo">←</button><button id="lbclose">Close</button><button id="lbnext" aria-label="Next photo">→</button></div></dialog>
 
 <section id="guests" class="rv light"><div class="wrap">
-  <h2>Guest list</h2>
-  <p class="intro">Everyone on the trip. There are 9 rooms, with 2 guests in most of them; room pairs will be shared soon.</p>
-  <div class="find"><div><label for="q">Find your name</label><input id="q" type="search" placeholder="Type your name" autocomplete="off"></div></div>
+  <h2>Rooms &amp; guests</h2>
+  <p class="intro">Who is sleeping where for the 5 nights.</p>
+  <div class="find"><div><label for="q">Find your room</label><input id="q" type="search" placeholder="Type your name" autocomplete="off"></div></div>
   <p id="found" aria-live="polite"></p>
   <p class="rules">Girls share with girls and boys with boys. Peter and Gracie share a room, and Tomiwa shares with his plus one, Kuti.</p>
   <div class="tally" id="tally"></div>
@@ -596,7 +596,8 @@ $('panel').addEventListener('touchend',e=>{if(sx===null)return;const dx=e.change
 const facts=[
  ['Dates','Sat 7 to Thu 12 August','5 nights, all inclusive'],
  ['Resort','Dreams Flora Resort &amp; Spa','Cabeza de Toro, Punta Cana'],
- ['Rooms','9 rooms','2 guests in most rooms; pairs shared soon'],
+ ['Rooms','9 rooms','Mostly pairs, with one room of three'],
+ ['Activities budget','£300 to £400 each','About CA$550 to CA$735, for the trips and activities'],
  ['Fly into','Punta Cana (PUJ)','About 16 km, around a 20 minute drive'],
  ['Group arrival','14:35 on Sat 7 August','Aim to land as close to this as you can'],
  ['Check-in','15:00','Check-out is 12:00 on Thu 12 August'],
@@ -637,21 +638,31 @@ const eatPics=eats.map(([f,n,d])=>[f,`${n}: ${d}`]);
 $('eats').addEventListener('click',e=>{const b=e.target.closest('button');if(b)openLb(eatPics,+b.dataset.k)});
 
 /* rooms */
-const guests=[['Mofope',1,'Winnipeg',1],['Moyin',1,'Winnipeg'],['Yosola',1,'Winnipeg'],['Gracie',1,'Winnipeg'],['Peter',1,'Winnipeg'],['Tamuno',1,'Calgary'],['Dami Oke',1,'Halifax'],['Oyin',0,'Winnipeg'],['Chinenye',0,'Toronto'],['Onyinye Nwosu',0,'Abuja'],['Kenechi',1,'Saskatoon'],['Angel',0,'Saskatoon'],['Ojay',1,'Edinburgh'],['Tomiwa',1,'Toronto'],['Kuti',1,'Winnipeg'],['Gideon',1,'London'],['Awose',1,'Winnipeg'],['Lanre',0,'Winnipeg']];
-const rooms=[];
-$('rooms').innerHTML=guests.map(([n,v,c,bd],k)=>`<article class="room guest${bd?' bd':''}" id="g${k}"><div class="nm">${esc(n)}</div><div class="meta"><span>${esc(c)}</span>${v===1?'<span class="ok">Planning fee paid</span>':''}</div></article>`).join('');
-const all=guests;
-$('tally').innerHTML=`<span><b>${all.length}</b>guests</span><span><b>9</b>rooms</span><span><b>${all.filter(g=>g[1]===1).length}</b>planning fees paid</span>`;
+const rooms=[
+ {n:1,l:'Couple',g:[['Gracie',1,'Winnipeg'],['Peter',1,'Winnipeg']]},
+ {n:2,l:'On his own',g:[['Gideon',1,'London']]},
+ {n:3,l:'Girls',note:'A room of three with two large double beds',g:[['Kenechi',1,'Saskatoon'],['Angel',1,'Saskatoon'],['Ojay',1,'Edinburgh']]},
+ {n:4,l:'Birthday girl',bd:1,g:[['Mofope',1,'Winnipeg'],['Moyin',1,'Winnipeg']]},
+ {n:5,l:'Girls',g:[['Yosola',1,'Winnipeg'],['Tamuno',1,'Calgary']]},
+ {n:6,l:'Girls',g:[['Dami Oke',1,'Halifax'],['Oyin',0,'Winnipeg']]},
+ {n:7,l:'Girls',g:[['Chinenye',0,'Toronto'],['Onyinye Nwosu',0,'Abuja']]},
+ {n:8,l:'Plus one',g:[['Tomiwa',1,'Toronto'],['Kuti',1,'Toronto']]},
+ {n:9,l:'Boys',g:[['Awose',1,'Winnipeg'],['Lanre',0,'Winnipeg']]},
+];
+$('rooms').innerHTML=rooms.map(r=>`<article class="room${r.bd?' bd':''}" id="room${r.n}"><div class="no"><b>${r.n}</b><span>${r.l}</span></div>${r.note?`<p class="pn">${r.note}</p>`:''}<ul>${r.g.map(([n,v,c])=>`<li><div class="nm">${esc(n)}</div><div class="meta"><span>${esc(c)}</span>${v===1?'<span class="ok">Planning fee paid</span>':''}</div></li>`).join('')}${r.g.length===1?'<li class="alone">A room to yourself</li>':''}</ul></article>`).join('');
+const all=rooms.flatMap(r=>r.g);
+$('tally').innerHTML=`<span><b>${all.length}</b>guests</span><span><b>${rooms.length}</b>rooms</span><span><b>${all.filter(g=>g[1]===1).length}</b>planning fees paid</span>`;
 const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim();
 $('q').addEventListener('input',()=>{const q=norm($('q').value);const box=$('rooms');
   document.querySelectorAll('.room.hit').forEach(x=>x.classList.remove('hit'));
   if(q.length<2){box.classList.remove('filter');$('found').textContent='';return}
-  const hits=guests.map((g,k)=>[g,k]).filter(([g])=>norm(g[0]).includes(q));
+  const hits=rooms.filter(r=>r.g.some(([n])=>norm(n).includes(q)));
   if(!hits.length){box.classList.remove('filter');$('found').textContent='No guest with that name yet. Check the spelling, or message Maison Eniola.';return}
-  box.classList.add('filter');hits.forEach(([,k])=>$('g'+k).classList.add('hit'));
-  if(hits.length===1){const [g,k]=hits[0];$('found').textContent=`${g[0]}, you’re on the list. Your room and roommate will be shared soon.`;
-    const el=$('g'+k),rc=el.getBoundingClientRect();if(rc.top<80||rc.bottom>innerHeight)el.scrollIntoView({block:'center',behavior:reduce?'auto':'smooth'})}
-  else $('found').textContent=`${hits.length} guests match. Keep typing your name.`});
+  box.classList.add('filter');hits.forEach(r=>$('room'+r.n).classList.add('hit'));
+  if(hits.length===1){const r=hits[0],me=r.g.find(([n])=>norm(n).includes(q)),others=r.g.filter(g=>g!==me).map(g=>g[0]);
+    $('found').textContent=`${me[0]}, you’re in Room ${r.n}${others.length?' with '+others.join(' and '):', with a room to yourself'}.`;
+    const el=$('room'+r.n),rc=el.getBoundingClientRect();if(rc.top<80||rc.bottom>innerHeight)el.scrollIntoView({block:'center',behavior:reduce?'auto':'smooth'})}
+  else $('found').textContent=`${hits.length} rooms match. Keep typing your name.`});
 
 /* packing */
 const L=[
@@ -677,6 +688,7 @@ const faqs=[
  ['How long must my passport be valid?','At least six months after your trip. Check yours today.'],
  ['What currency is used?','The Dominican peso (DOP). US dollars are widely accepted at resorts and on tours. Cards work in most bigger places; bring some small US dollar notes for tips and markets.'],
  ['Is everything included?','At the resort, yes: your room, meals, drinks and snacks. Flights, the trips to Saona Island and La Hacienda, Coco Bongo and spa treatments are paid separately.'],
+ ['How much should I budget for activities?','Budget about £300 to £400 each (about CA$550 to CA$735) for the trips and activities, such as Saona Island, La Hacienda and Coco Bongo. Exact prices will be confirmed when the activities are booked.'],
  ['Are we allowed to sleep?','Yes. But breakfast closes, the pool party starts and the birthday girl is watching. Plan your naps wisely.'],
  ['What should I pack?','Swimwear, light clothes, sunscreen, bug spray for your body, sandals and the outfits for each day’s dress code (tap a day in the <a href="#itinerary">itinerary</a> to see it). Plugs are the US type at 110 V, so bring an adapter if you need one. See the full <a href="#packing">packing list</a>.'],
  ['What about my valuables?','Don’t leave your passport or valuables in the room safe. Keep your passport, cards, cash and phone with you at all times, zipped into a waterproof bag or purse so they stay safe and dry on the beach, the boat and the buggies.'],
