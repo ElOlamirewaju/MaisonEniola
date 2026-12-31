@@ -623,7 +623,7 @@ const eatPics=eats.map(([f,n,d])=>[f,`${n}: ${d}`]);
 $('eats').addEventListener('click',e=>{const b=e.target.closest('button');if(b)openLb(eatPics,+b.dataset.k)});
 
 /* rooms */
-const guests=[['Mofope',1,'Winnipeg',1],['Moyin',1,'Winnipeg'],['Yosola',1,'Winnipeg'],['Gracie',1,'Winnipeg'],['Peter',1,'Winnipeg'],['Tamuno',1,'Calgary'],['Dami Oke',0,'Halifax'],['Oyin',0,'Winnipeg'],['Chinenye',0,'Toronto'],['Onyinye Nwosu',0,'Abuja'],['Kenechi',1,'Saskatoon'],['Angel',0,'Saskatoon'],['Ojay',0,'Edinburgh'],['Tomiwa',1,'Toronto'],['Kuti',1,'Winnipeg'],['Gideon',1,'London'],['Awose',0,'Winnipeg'],['Lanre',0,'Winnipeg']];
+const guests=[['Mofope',1,'Winnipeg',1],['Moyin',1,'Winnipeg'],['Yosola',1,'Winnipeg'],['Gracie',1,'Winnipeg'],['Peter',1,'Winnipeg'],['Tamuno',1,'Calgary'],['Dami Oke',1,'Halifax'],['Oyin',0,'Winnipeg'],['Chinenye',0,'Toronto'],['Onyinye Nwosu',0,'Abuja'],['Kenechi',1,'Saskatoon'],['Angel',0,'Saskatoon'],['Ojay',1,'Edinburgh'],['Tomiwa',1,'Toronto'],['Kuti',1,'Winnipeg'],['Gideon',1,'London'],['Awose',1,'Winnipeg'],['Lanre',0,'Winnipeg']];
 const rooms=[];
 $('rooms').innerHTML=guests.map(([n,v,c,bd],k)=>`<article class="room guest${bd?' bd':''}" id="g${k}"><div class="nm">${esc(n)}</div><div class="meta"><span>${esc(c)}</span>${v===1?'<span class="ok">Planning fee paid</span>':''}</div></article>`).join('');
 const all=guests;
