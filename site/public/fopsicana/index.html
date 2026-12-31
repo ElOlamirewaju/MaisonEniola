@@ -168,6 +168,12 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;heigh
 .tag a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid var(--rule-dk);border-radius:999px;text-decoration:none;font-size:15px;transition:border-color .2s,background .2s}
 .tag a:hover{border-color:var(--gold);background:rgba(201,168,106,.1)}
 .tag a.rev{background:var(--gold);color:var(--night);border-color:var(--gold)}
+.tag .asks{list-style:none;margin:14px 0 0;padding:0;counter-reset:a}
+.tag .asks li{position:relative;padding:6px 0 6px 34px;font-size:15px;color:#C8D2CF;counter-increment:a}
+.tag .asks li::before{content:counter(a);position:absolute;left:0;top:5px;width:24px;height:24px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;font:500 14px var(--serif);color:var(--gold)}
+.tag .asks b{color:#F3ECE0;font-weight:500}
+.tag .wrap{align-items:flex-start}
+.tag nav{max-width:420px}
 
 /* ---------- letter ---------- */
 .letter{display:grid;gap:44px;align-items:center}
@@ -398,11 +404,19 @@ footer a{color:var(--gold)}
 </div></section>
 
 <div class="tag"><div class="wrap">
-  <p>Share your FopsiCana photos and tag Maison Eniola. After the trip, we’d love a review.</p>
-  <nav aria-label="Tag Maison Eniola">
+  <div class="tagtxt">
+    <p>Share your FopsiCana photos and tag Maison Eniola.</p>
+    <ol class="asks">
+      <li><b>Now:</b> leave a review on how the planning has been so far.</li>
+      <li><b>After the trip:</b> leave a second review about the trip itself.</li>
+      <li><b>Any time:</b> recommend Maison Eniola to your friends and loved ones.</li>
+    </ol>
+  </div>
+  <nav aria-label="Tag, review and recommend Maison Eniola">
+    <a class="rev" href="/reviews/">Leave a review</a>
+    <a href="https://wa.me/?text=I%27m%20going%20on%20a%20trip%20planned%20by%20Maison%20Eniola%20and%20they%27ve%20been%20brilliant.%20If%20you%27re%20planning%20a%20trip%2C%20birthday%2C%20retreat%20or%20wedding%2C%20check%20them%20out%3A%20https%3A//www.maisoneniola.bid">Recommend us on WhatsApp</a>
     <a href="https://instagram.com/maison.eniola">Instagram @maison.eniola</a>
     <a href="https://www.tiktok.com/@maison.eniola">TikTok @maison.eniola</a>
-    <a class="rev" href="/reviews/">Leave a review</a>
   </nav>
 </div></div>
 
