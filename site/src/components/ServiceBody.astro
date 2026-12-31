@@ -5,10 +5,15 @@ import { COPY } from '../data/site.js';
 import { t, href } from '../lib/i18n.js';
 import Tier from './Tier.astro';
 import TermsTabs from './TermsTabs.astro';
+import VisaAdmin from './VisaAdmin.astro';
 
 interface Props { lang: string; svc: number }
 const { lang, svc } = Astro.props;
 const s = SERVICES[svc];
+// A service page shows one service, so "three services" would be wrong here: use the service's own lead.
+const levelsLead = s.levelsLead || UI.levelsLeadFallback;
+// Visa admin is a travel-side service, so it sits under the travel levels only.
+const showVisa = s.key === 'travel';
 ---
 <div class="horizon"></div>
 <section class="paper section" id="levels">
@@ -16,11 +21,13 @@ const s = SERVICES[svc];
     <div class="section-head">
       <span class="kicker" data-reveal>{t(COPY.services.levels, lang)}</span>
       <h2 class="title-l" data-reveal style="--d:1">{t(UI.servicesTitle, lang)}</h2>
-      <p class="lead" data-reveal style="--d:2">{t(UI.servicesLead, lang)}</p>
+      <p class="lead" data-reveal style="--d:2">{t(levelsLead, lang)}</p>
       <p class="price-validity" data-reveal style="--d:3">{t(UI.priceValidity, lang)}</p>
       <p class="next-start" data-next-start={t(UI.nextStart, lang)} hidden></p>
     </div>
     <div class="tiers">{s.tiers.map((_, i) => <Tier lang={lang} svc={svc} ti={i} />)}</div>
+
+    {showVisa && <VisaAdmin lang={lang} />}
 
     <h2 class="subhead" data-reveal>{t(UI.howTitle, lang)}</h2>
     <ol class="steps">

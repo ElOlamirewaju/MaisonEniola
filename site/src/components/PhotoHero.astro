@@ -1,0 +1,108 @@
+---
+/* The opening of the home page: a full-bleed destination photograph, the headline, and two ways in —
+   "Start my trip" (the enquiry) and "Spin to travel next" (the worldwide spin game).
+   This replaced the map opening (components/MapHero.astro), which rendered as an empty dark panel on
+   first load: the map SVG is faint contour line-art, so on most screens the first thing a visitor saw
+   was a near-black arch with nothing in it. MapHero.astro is kept in the repo but is no longer used.
+   The photo is the one eager, high-priority image on the page; the strip beneath it is lazy. */
+import { PLACE_META, COPY } from '../data/site.js';
+import { UI, CONTACT } from '../data/content.js';
+import { t, href } from '../lib/i18n.js';
+import { ICON } from '../lib/icons.js';
+
+interface Props { lang: string }
+const { lang } = Astro.props;
+const H = COPY.home;
+const lines = H.heroLines[lang] || H.heroLines.en;
+const hero = 'amalfi';
+const strip = ['lisbon', 'mallorca', 'iceland'];
+const waPlan = `https://wa.me/${CONTACT.wa}?text=${encodeURIComponent(t(UI.waPlan, lang))}`;
+---
+<section class="phero">
+  <div class="phero-shot">
+    <img
+      src={`/images/places/${hero}-wide-1280.webp`}
+      width="1280" height="720"
+      alt={t(PLACE_META[hero].alt, lang)}
+      fetchpriority="high" decoding="async" />
+    <div class="phero-veil" aria-hidden="true"></div>
+  </div>
+
+  <div class="phero-copy">
+    <span class="kicker" data-reveal>{t(H.eyebrow, lang)}</span>
+    <h1 class="display split">
+      {lines.map((ln, i) => <span class="ln"><span style={`--i:${i}`}>{i === 1 ? <em class="accent">{ln}</em> : ln}</span></span>)}
+    </h1>
+    <p class="lead phero-lead" data-reveal style="--d:4">{t(UI.heroLead, lang)}</p>
+
+    <div class="phero-actions" data-reveal style="--d:5">
+      <a class="btn btn-light" href={href(lang, 'enquire')}>{t(UI.startTrip, lang)}<Fragment set:html={ICON.arrow} /></a>
+      <a class="btn btn-glass" href={href(lang, 'spin')}>{t(UI.spinCta, lang)}</a>
+    </div>
+    {/* The socials say "DM PLAN", so the website says it too. */}
+    <p class="phero-dm" data-reveal style="--d:6">
+      <a href={waPlan} target="_blank" rel="noopener"><Fragment set:html={ICON.wa} />{t(UI.dmPlan, lang)}</a>
+    </p>
+  </div>
+
+  <nav class="phero-strip" aria-label={t(COPY.destinations.title, lang)}>
+    {strip.map((p, i) => (
+      <a href={href(lang, `destinations/${p}`)} style={`--d:${i}`}>
+        <img src={`/images/places/${p}-card-640.webp`} width="640" height="440" alt="" loading="lazy" decoding="async" />
+        <span>{t(COPY.map.labels[p], lang)}</span>
+      </a>
+    ))}
+    <a class="phero-strip-all" href={href(lang, 'destinations')} style="--d:3">
+      <span>{t(COPY.destinations.title, lang)}<Fragment set:html={ICON.arrow} /></span>
+    </a>
+  </nav>
+</section>
+
+<style>
+  .phero { position: relative; isolation: isolate; min-height: min(100svh, 760px); display: flex; flex-direction: column; justify-content: flex-end; overflow: hidden; }
+
+  .phero-shot { position: absolute; inset: 0; z-index: 0; }
+  .phero-shot img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .phero-veil {
+    position: absolute; inset: 0;
+    background:
+      linear-gradient(to top, rgba(3, 19, 31, .94) 0%, rgba(3, 19, 31, .72) 38%, rgba(3, 19, 31, .3) 70%, rgba(3, 19, 31, .45) 100%),
+      linear-gradient(to right, rgba(3, 19, 31, .6), rgba(3, 19, 31, 0) 65%);
+  }
+
+  .phero-copy { position: relative; z-index: 2; padding: calc(96px + clamp(12px, 4vw, 48px)) var(--gutter) clamp(1rem, 3vw, 1.75rem); max-width: 54rem; }
+  /* Room under the line box so descenders and accents are never clipped by the reveal animation. */
+  .phero-copy h1 { font-size: clamp(1.9rem, 7.4vw, 3.6rem); margin: .5rem 0 0; text-shadow: 0 2px 34px rgba(3, 19, 31, .9); }
+  .phero-copy .kicker { color: var(--moon); }
+  .phero-lead { margin: clamp(.8rem, 2vw, 1.15rem) 0 0; max-width: 42rem; color: var(--moon-soft); }
+
+  .phero-actions { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: clamp(1.1rem, 3vw, 1.6rem); }
+  .phero-actions .btn { min-height: 48px; }
+
+  .phero-dm { margin: .85rem 0 0; font-size: .88rem; }
+  .phero-dm a { display: inline-flex; align-items: center; gap: .45rem; color: var(--moon-soft); text-decoration: none; border-bottom: 1px solid var(--moon-line); padding-bottom: 2px; }
+  .phero-dm a:hover, .phero-dm a:focus-visible { color: var(--moon); }
+  .phero-dm :global(svg) { width: 16px; height: 16px; flex: none; }
+
+  .phero-strip { position: relative; z-index: 2; display: grid; grid-template-columns: repeat(2, 1fr); gap: .5rem; padding: 0 var(--gutter) clamp(1.25rem, 4vw, 2rem); }
+  .phero-strip a { position: relative; display: block; overflow: hidden; border-radius: var(--radius-s, 10px); border: 1px solid var(--moon-line); text-decoration: none; min-height: 72px; }
+  .phero-strip a img { width: 100%; height: 100%; min-height: 72px; max-height: 104px; object-fit: cover; display: block; opacity: .85; transition: opacity .5s var(--luxury-ease), transform .7s var(--luxury-ease); }
+  .phero-strip a:hover img, .phero-strip a:focus-visible img { opacity: 1; transform: scale(1.05); }
+  .phero-strip a span {
+    position: absolute; inset: auto 0 0 0; padding: .45rem .7rem; color: var(--moon);
+    font-size: .78rem; letter-spacing: .1em; text-transform: uppercase; font-weight: 500;
+    background: linear-gradient(to top, rgba(3, 19, 31, .88), rgba(3, 19, 31, 0));
+  }
+  .phero-strip-all { display: grid !important; place-items: center; background: rgba(3, 19, 31, .5); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+  .phero-strip-all span { position: static !important; display: inline-flex; align-items: center; gap: .4rem; background: none !important; text-align: center; }
+  .phero-strip-all :global(svg) { width: 16px; height: 16px; }
+
+  @media (min-width: 768px) {
+    .phero-strip { grid-template-columns: repeat(4, 1fr); gap: .75rem; }
+    .phero-strip a, .phero-strip a img { min-height: 96px; }
+  }
+  @media (max-width: 480px) {
+    /* The last tile is the only one that must be reachable without scrolling sideways. */
+    .phero-strip { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>

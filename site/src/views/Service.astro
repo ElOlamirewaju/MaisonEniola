@@ -24,7 +24,7 @@ const S = COPY.services;
   <PageHero lang={lang} place={page.place} kicker={t(s.tab, lang)} title={t(s.title, lang)} lead={t(s.lead, lang)}>
     <p class="hero-pick-label" data-reveal style="--d:4">{t(S.pickLabel, lang)}</p>
     <div class="hero-index" data-reveal style="--d:5">
-      {s.tiers.map((tr, i) => <a href={`#tier-${svc}-${i}`} data-pick><b>{t(tr.pick, lang)}</b><span>{tr.name} · {t(UI.from, lang).toLowerCase()} {money(tr.price, lang)}{tr.plus ? '+' : ''}</span></a>)}
+      {s.tiers.map((tr, i) => <a href={`#tier-${svc}-${i}`} data-pick><b>{t(tr.pick, lang)}</b><span>{tr.name} · {t(UI.from, lang).toLowerCase()} {money(tr.price, lang)}</span></a>)}
     </div>
     <p class="hero-pick-help" data-reveal style="--d:6"><a href={href(lang, 'enquire')}>{t(S.pickHelp, lang)} →</a></p>
   </PageHero>

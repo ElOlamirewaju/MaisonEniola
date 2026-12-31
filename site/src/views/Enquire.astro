@@ -21,7 +21,7 @@ const E = COPY.enquire;
       <div class="cta-band" style="max-width:760px;margin-inline:auto">
         <h2>{t(E.elsewhere, lang)}</h2>
         <div class="acts">
-          <a class="btn btn-wa" href={`https://wa.me/${CONTACT.wa}`} target="_blank" rel="noopener"><Fragment set:html={ICON.wa} />WhatsApp {CONTACT.waLabel}</a>
+          <a class="btn btn-wa" href={`https://wa.me/${CONTACT.wa}?text=${encodeURIComponent(t(UI.waPlan, lang))}`} target="_blank" rel="noopener"><Fragment set:html={ICON.wa} />WhatsApp {CONTACT.waLabel}</a>
           <a class="btn btn-ghost" href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
         </div>
       </div>

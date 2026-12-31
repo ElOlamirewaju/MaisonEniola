@@ -18,6 +18,15 @@ const UI = {
   heroPostcardHint: { en: 'Tap a postcard to look closer', es: 'Toca una postal para verla de cerca' },
   servicesTitle: { en: 'Services and prices', es: 'Servicios y precios' },
   servicesLead: { en: 'Three services, each with three levels, for individuals, couples, families and groups. Prices shown are Maryann’s planning fees.', es: 'Tres servicios, cada uno con tres niveles, para personas, parejas, familias y grupos. Los precios son los honorarios de planificación de Maryann.' },
+  // Shown on a single service page, where "three services" would be wrong: each service supplies its own levelsLead.
+  levelsLeadFallback: { en: 'Three levels, for individuals, couples, families and groups. Prices shown are Maryann’s planning fees.', es: 'Tres niveles, para personas, parejas, familias y grupos. Los precios son los honorarios de planificación de Maryann.' },
+  // WhatsApp links carry this opening line, so an enquiry arrives already labelled (matches the "DM PLAN" call to action).
+  waPlan: { en: 'PLAN - I would like help planning my trip.', es: 'PLAN - Me gustaría ayuda para planificar mi viaje.' },
+  dmPlan: { en: 'Or send “PLAN” on Instagram or WhatsApp', es: 'O escribe “PLAN” por Instagram o WhatsApp' },
+  instagram: { en: 'Instagram', es: 'Instagram' },
+  instagramFollow: { en: 'Maison Eniola on Instagram', es: 'Maison Eniola en Instagram' },
+  spinCta: { en: 'Spin to travel next', es: 'Gira para tu próximo viaje' },
+  startTrip: { en: 'Start my trip', es: 'Empezar mi viaje' },
   // Locked operational string: used word-for-word in the services intro and the footer.
   priceValidity: { en: 'Prices valid from 1 October 2026. Flights, hotels, and venues are paid by you directly to each supplier.', es: 'Precios válidos desde el 1 de octubre de 2026. Vuelos, hoteles y espacios los pagas tú directamente a cada proveedor.' },
   fxNote: { en: 'GBP and USD figures are guides converted from EUR and rounded; invoices are issued in EUR unless agreed otherwise.', es: 'Las cifras en GBP y USD son orientativas, convertidas desde el euro y redondeadas; las facturas se emiten en euros salvo acuerdo.' },
@@ -177,6 +186,24 @@ const QUESTIONS = {
   ],
 };
 
+/* Visa admin: a separate, priced document-checking service. The fee depends on the visa type and how many
+   applicants there are, and is confirmed in writing after the documents have been looked at. Not immigration advice. */
+const VISA_ADMIN = {
+  from: 120, to: 220,
+  title: { en: 'Visa admin support', es: 'Gestión de visados' },
+  sub: { en: 'UK and Schengen visitor visas', es: 'Visados de visita de Reino Unido y Schengen' },
+  lead: { en: 'Document checking and administrative support for a UK or Schengen visitor visa application, as a separate service with its own fee. Where your fee falls in this range depends on the visa type and the number of applicants, and it is confirmed in writing before any work begins.', es: 'Revisión de documentos y apoyo administrativo para una solicitud de visado de visita de Reino Unido o Schengen, como servicio aparte con su propia tarifa. El importe dentro de este rango depende del tipo de visado y del número de solicitantes, y se confirma por escrito antes de empezar.' },
+  rows: [
+    [{ en: 'Document checklist for your visa', es: 'Lista de documentos para tu visado' }, { en: 'A checklist built for the visa you are applying for and the country you are applying from, with the official source for each requirement.', es: 'Una lista hecha para el visado que solicitas y el país desde el que lo solicitas, con la fuente oficial de cada requisito.' }],
+    [{ en: 'Your documents reviewed', es: 'Revisión de tus documentos' }, { en: 'Each document checked against that checklist for gaps, dates and translations, with what is missing listed plainly.', es: 'Cada documento comprobado con esa lista: huecos, fechas y traducciones, con lo que falta indicado con claridad.' }],
+    [{ en: 'Appointment and form admin', es: 'Gestión de cita y formulario' }, { en: 'Help booking the appointment slot and filling in the application form correctly, in English or Spanish.', es: 'Ayuda para reservar la cita y rellenar correctamente el formulario, en inglés o en español.' }],
+    [{ en: 'Travel evidence prepared', es: 'Justificantes de viaje preparados' }, { en: 'Your itinerary, bookings and cover letter put together in the format the consulate expects.', es: 'Tu itinerario, reservas y carta de presentación preparados en el formato que espera el consulado.' }],
+  ],
+  // Locked: Maison Eniola is not registered to give immigration advice and must never imply otherwise.
+  bound: { en: 'This is document checking and administrative support only. It is not immigration advice, Maison Eniola does not represent you to any government or consulate, and the decision rests entirely with consular officers. The government application fee is separate and paid by you.', es: 'Es solo revisión de documentos y apoyo administrativo. No es asesoramiento de inmigración, Maison Eniola no te representa ante ningún gobierno ni consulado, y la decisión corresponde únicamente a los funcionarios consulares. La tasa oficial de solicitud es aparte y la pagas tú.' },
+  terms: { en: 'See the visa terms', es: 'Ver las condiciones de visados' },
+};
+
 const VISA = {
   title: { en: 'Visa guidance', es: 'Visados' },
   items: [
@@ -208,11 +235,12 @@ const SERVICES = [
     key: 'events',
     tab: { en: 'Weddings, events and proposals', es: 'Bodas, eventos y pedidas' },
     short: { en: 'Weddings and proposals', es: 'Bodas y pedidas' },
+    levelsLead: { en: 'Three levels, from a proposal for two to a whole destination wedding. Prices shown are Maryann’s planning fees.', es: 'Tres niveles, desde una pedida para dos hasta una boda completa en destino. Los precios son los honorarios de planificación de Maryann.' },
     title: { en: 'The moment is yours. The rest is handled.', es: 'El momento es vuestro. Del resto se ocupa Maryann.' },
     lead: { en: 'Destination weddings, milestone trips and the proposal you have been imagining. Maryann handles the flights, the stays, the timing and everyone arriving where they should be.', es: 'Bodas en destino, viajes para celebrar y la pedida que llevas tiempo imaginando. Maryann se ocupa de los vuelos, el alojamiento, los horarios y de que todo el mundo llegue donde debe.' },
     tiers: [
       {
-        name: 'The Proposal', pick: { en: 'I’m planning a proposal', es: 'Estoy preparando una pedida' }, sub: { en: 'Just the two of you', es: 'Solo vosotros dos' }, price: 450, plus: false,
+        name: 'The Proposal', pick: { en: 'I’m planning a proposal', es: 'Estoy preparando una pedida' }, sub: { en: 'Just the two of you', es: 'Solo vosotros dos' }, price: 550, plus: false,
         best: { en: 'A surprise proposal abroad, planned in private', es: 'Una pedida sorpresa en el extranjero, planeada con discreción' },
         rows: [
           [{ en: 'Consultation call', es: 'Llamada de consulta' }, { en: 'A 60-minute call on your story, style, budget and dates. Everything agreed is confirmed to you in writing.', es: 'Una llamada de 60 minutos sobre vuestra historia, estilo, presupuesto y fechas. Todo lo acordado se confirma por escrito.' }],
@@ -233,7 +261,7 @@ const SERVICES = [
         ],
       },
       {
-        name: 'Guest Travel', pick: { en: 'Our guests are travelling to us', es: 'Nuestros invitados viajan hasta nosotros' }, sub: { en: 'Your people, handled', es: 'Tus invitados, atendidos' }, price: 950, plus: false,
+        name: 'Guest Travel', pick: { en: 'Our guests are travelling to us', es: 'Nuestros invitados viajan hasta nosotros' }, sub: { en: 'Your people, handled', es: 'Tus invitados, atendidos' }, price: 1200, plus: true,
         best: { en: 'Couples and families bringing guests from several cities', es: 'Parejas y familias con invitados que llegan desde varias ciudades' },
         rows: [
           [{ en: 'Everything in The Proposal', es: 'Todo lo de The Proposal' }, { en: 'Consultation, planning and a held reservation where needed, plus flights and stays booked for the couple.', es: 'Consulta, planificación y reserva de mesa o lugar cuando haga falta, además de vuelos y alojamiento reservados para la pareja.' }],
@@ -255,7 +283,7 @@ const SERVICES = [
         ],
       },
       {
-        name: 'The Whole Event', pick: { en: 'We want the whole event handled', es: 'Queremos que se ocupe de todo el evento' }, sub: { en: 'Ceremony to honeymoon', es: 'De la ceremonia a la luna de miel' }, price: 2400, plus: true,
+        name: 'The Whole Event', pick: { en: 'We want the whole event handled', es: 'Queremos que se ocupe de todo el evento' }, sub: { en: 'Ceremony to honeymoon', es: 'De la ceremonia a la luna de miel' }, price: 2800, plus: true,
         best: { en: 'Multi-day destination weddings with a honeymoon', es: 'Bodas en destino de varios días, con luna de miel' },
         rows: [
           [{ en: 'Everything in Guest Travel', es: 'Todo lo de Guest Travel' }, { en: 'Full guest travel coordination, cost splitting, confirmations and weekend support.', es: 'Coordinación completa de viajes de invitados, reparto de costes, confirmaciones y apoyo durante el fin de semana.' }],
@@ -301,11 +329,12 @@ const SERVICES = [
     key: 'venues',
     tab: { en: 'Venue sourcing', es: 'Búsqueda de espacios' },
     short: { en: 'Venue sourcing', es: 'Búsqueda de espacios' },
+    levelsLead: { en: 'Three stages, from choosing a country to having venues contacted and checked. Each stage builds on the last, and prices shown are Maryann’s sourcing fees.', es: 'Tres etapas, desde elegir el país hasta contactar y comprobar espacios. Cada etapa parte de la anterior y los precios son los honorarios de búsqueda de Maryann.' },
     title: { en: 'You know the wedding you want. Maryann knows where.', es: 'Sabes la boda que quieres. Maryann sabe dónde.' },
     lead: { en: 'Say fairytale and most people say Spain. Maryann might say Iceland, and show you why. She researches destinations and venues against the wedding you described, then tells you the truth about each one.', es: 'Dices boda de cuento y casi todos piensan en España. Maryann quizá diga Islandia, y te explique por qué. Investiga destinos y espacios según la boda que le describes y te cuenta la verdad de cada uno.' },
     tiers: [
       {
-        name: 'Destination Match', pick: { en: 'We don’t know where yet', es: 'Aún no sabemos dónde' }, sub: { en: 'Where, and why there', es: 'Dónde, y por qué allí' }, price: 350, plus: false,
+        name: 'Destination Match', pick: { en: 'We don’t know where yet', es: 'Aún no sabemos dónde' }, sub: { en: 'Where, and why there', es: 'Dónde, y por qué allí' }, price: 450, plus: false,
         best: { en: 'Couples who haven’t chosen a country or region yet', es: 'Parejas que aún no han elegido país ni región' },
         rows: [
           [{ en: 'Consultation call', es: 'Llamada de consulta' }, { en: 'A 60-minute call on your vision, guest numbers, faith or ceremony needs, season and budget, captured as a written brief.', es: 'Una llamada de 60 minutos sobre vuestra idea, invitados, necesidades religiosas o de ceremonia, temporada y presupuesto, recogida en un briefing escrito.' }],
@@ -322,10 +351,10 @@ const SERVICES = [
           { id: 'fourth', type: 'toggle', price: 90, label: { en: 'Fourth destination added to the report', es: 'Cuarto destino en el informe' } },
           { id: 'rush', type: 'pct', pct: 30, label: { en: 'Rush delivery (4 working days)', es: 'Entrega urgente (4 días laborables)' } },
         ],
-        note: { en: 'The full €350 is credited against a Venue Shortlist booked within 30 days of the report.', es: 'Los 350 € se descuentan íntegros de un Venue Shortlist contratado en los 30 días siguientes al informe.' },
+        note: { en: 'The full €450 is credited against a Venue Shortlist booked within 30 days of the report.', es: 'Los 450 € se descuentan íntegros de un Venue Shortlist contratado en los 30 días siguientes al informe.' },
       },
       {
-        name: 'Venue Shortlist', pick: { en: 'We know where, not which venue', es: 'Sabemos dónde, no qué espacio' }, sub: { en: 'Six to eight real options', es: 'De seis a ocho opciones reales' }, price: 850, plus: false, credit: 350,
+        name: 'Venue Shortlist', pick: { en: 'We know where, not which venue', es: 'Sabemos dónde, no qué espacio' }, sub: { en: 'Six to eight real options', es: 'De seis a ocho opciones reales' }, price: 950, plus: false, credit: 450,
         best: { en: 'Couples with a destination who need real venues compared', es: 'Parejas con destino que necesitan comparar espacios reales' },
         rows: [
           [{ en: 'Destination locked first', es: 'Destino fijado primero' }, { en: 'Built on your Destination Match, or on a destination you have already chosen.', es: 'A partir de vuestro Destination Match o de un destino que ya hayáis elegido.' }],
@@ -345,7 +374,7 @@ const SERVICES = [
         ],
       },
       {
-        name: 'Verified Sourcing', pick: { en: 'We want venues contacted and checked', es: 'Queremos espacios contactados y comprobados' }, sub: { en: 'Maryann speaks to them directly', es: 'Maryann habla con ellos directamente' }, price: 1950, plus: true,
+        name: 'Verified Sourcing', pick: { en: 'We want venues contacted and checked', es: 'Queremos espacios contactados y comprobados' }, sub: { en: 'Maryann speaks to them directly', es: 'Maryann habla con ellos directamente' }, price: 2200, plus: true,
         best: { en: 'Couples who want certainty before paying a venue deposit', es: 'Parejas que quieren certeza antes de pagar la reserva de un espacio' },
         rows: [
           [{ en: 'Everything in Venue Shortlist', es: 'Todo lo de Venue Shortlist' }, { en: 'The full shortlist with comparison, restrictions, availability and ranking.', es: 'La selección completa con comparación, restricciones, disponibilidad y clasificación.' }],
@@ -392,11 +421,12 @@ const SERVICES = [
     key: 'travel',
     tab: { en: 'Travel planning', es: 'Planificación de viajes' },
     short: { en: 'Travel planning', es: 'Viajes' },
+    levelsLead: { en: 'Three levels of travel planning, for solo travellers, couples, families and groups. Prices shown are Maryann’s planning fees.', es: 'Tres niveles de planificación de viajes, para quien viaja solo, en pareja, en familia o en grupo. Los precios son los honorarios de planificación de Maryann.' },
     title: { en: 'Someone else can do the planning.', es: 'Deja que otra persona lo planifique.' },
     lead: { en: 'Travelling solo, as a couple, with family or as a group: tell Maryann your dream holiday and your budget. She comes back with real options, with costs compared, distances checked and everything considered.', es: 'Solo, en pareja, en familia o en grupo: cuenta a Maryann tu viaje soñado y tu presupuesto. Vuelve con opciones reales, costes comparados, distancias comprobadas y todo pensado.' },
     tiers: [
       {
-        name: 'Itinerary Only', pick: { en: 'I want a plan, I’ll book it myself', es: 'Quiero un plan y reservo yo' }, sub: { en: 'You book it', es: 'Reservas tú' }, price: 120, plus: false,
+        name: 'Itinerary Only', pick: { en: 'I want a plan, I’ll book it myself', es: 'Quiero un plan y reservo yo' }, sub: { en: 'You book it', es: 'Reservas tú' }, price: 150, plus: false,
         best: { en: 'Solo travellers, couples and families who want a researched plan and book it themselves', es: 'Viajeros solos, parejas y familias que quieren un plan bien investigado y reservar por su cuenta' },
         rows: [
           [{ en: 'Consultation call', es: 'Llamada de consulta' }, { en: 'A 30-minute call on your travel style, budget ceiling, dates and must-sees.', es: 'Una llamada de 30 minutos sobre tu forma de viajar, presupuesto máximo, fechas e imprescindibles.' }],
@@ -418,7 +448,7 @@ const SERVICES = [
         ],
       },
       {
-        name: 'Planned & Booked', pick: { en: 'Plan it and book it for me', es: 'Planifícalo y resérvalo por mí' }, sub: { en: 'Booked for you', es: 'Reservado por Maryann' }, price: 280, plus: false,
+        name: 'Planned & Booked', pick: { en: 'Plan it and book it for me', es: 'Planifícalo y resérvalo por mí' }, sub: { en: 'Booked for you', es: 'Reservado por Maryann' }, price: 320, plus: false,
         best: { en: 'Individuals, couples and families who want the whole trip handled', es: 'Personas, parejas y familias que quieren olvidarse de todo el viaje' },
         rows: [
           [{ en: 'Everything in Itinerary Only', es: 'Todo lo de Itinerary Only' }, { en: 'Consultation, budget-matched options, flight options, day-by-day itinerary and entry checks.', es: 'Consulta, opciones según presupuesto, opciones de vuelo, itinerario día a día y requisitos de entrada.' }],
@@ -440,7 +470,7 @@ const SERVICES = [
         ],
       },
       {
-        name: 'Group & Occasion', pick: { en: 'It’s for a group or an occasion', es: 'Es para un grupo o una ocasión' }, sub: { en: 'Booked for everyone', es: 'Reservado para todos' }, price: 550, plus: true,
+        name: 'Group & Occasion', pick: { en: 'It’s for a group or an occasion', es: 'Es para un grupo o una ocasión' }, sub: { en: 'Booked for everyone', es: 'Reservado para todos' }, price: 750, plus: true,
         best: { en: 'Birthdays, anniversaries, family and friends trips', es: 'Cumpleaños, aniversarios y viajes en familia o con amigos' },
         rows: [
           [{ en: 'Everything in Planned & Booked', es: 'Todo lo de Planned & Booked' }, { en: 'Every booking made for you, a travel pack, on-trip support and cancellation cover.', es: 'Todas las reservas hechas, dossier de viaje, asistencia durante el viaje y cancelaciones cubiertas.' }],
@@ -453,7 +483,7 @@ const SERVICES = [
         turn: { en: '10 working days from the consultation call', es: '10 días laborables desde la llamada de consulta' },
         work: { en: 'Around 11 or more hours of coordination', es: 'Unas 11 horas o más de coordinación' },
         addons: [
-          { id: 'trav', type: 'qty', price: 45, max: 20, unit: { en: 'each', es: 'cada uno' }, label: { en: 'Each additional traveller', es: 'Cada viajero adicional' } },
+          { id: 'trav', type: 'qty', price: 75, max: 20, unit: { en: 'each', es: 'cada uno' }, label: { en: 'Each additional traveller', es: 'Cada viajero adicional' } },
           { id: 'celeb', type: 'qty', price: 60, max: 5, unit: { en: 'each', es: 'cada uno' }, label: { en: 'Celebration touch (private dinner, cake, special experience)', es: 'Detalle de celebración (cena privada, tarta, experiencia especial)' } },
           { id: 'day', type: 'qty', price: 30, max: 21, unit: { en: 'per day', es: 'por día' }, label: { en: 'Extra day beyond 10', es: 'Día adicional a partir de 10' } },
         ],
@@ -553,4 +583,4 @@ const PDF_COPY = {
   },
 };
 
-export { CONTACT, TIER_COLORS, UI, PLAN_CHOICES, QUESTIONS, VISA, MASS, PLAN_FEES, NO_COMM, SUPPLIER, SERVICES, PLACES, LEGAL, CANCEL_14, STATUTORY, PDF_COPY };
+export { CONTACT, TIER_COLORS, UI, PLAN_CHOICES, QUESTIONS, VISA, VISA_ADMIN, MASS, PLAN_FEES, NO_COMM, SUPPLIER, SERVICES, PLACES, LEGAL, CANCEL_14, STATUTORY, PDF_COPY };

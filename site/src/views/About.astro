@@ -10,16 +10,35 @@ interface Props { lang: string }
 const { lang } = Astro.props;
 const A = COPY.about, H = COPY.home;
 const story = t(A.story, lang).trim().split(/\n\s*\n/).filter(Boolean);
+const credentials = (A.credentials || []).filter(c => t(c, lang).trim());
+const response = t(A.response, lang).trim();
 ---
 <Base lang={lang} slug="about" title={t(A.title, lang)} description={t(A.lead, lang)}>
   <PageHero lang={lang} place="lisbon" kicker={t(A.kicker, lang)} title={t(A.heading, lang)} lead={t(A.lead, lang)} short />
   <section class="scene">
     <div class="wrap about-grid">
+      {/* The portrait is the main image of this page and sits near the top, so it loads eagerly:
+          lazy-loading left a dark empty panel in the layout for the first second or so. The box itself
+          is already reserved by .portrait's 4/5 aspect-ratio, so nothing shifts while it arrives. */}
       <figure class="portrait has-photo" data-reveal>
-        <img src="/images/maryann-portrait-800.webp" srcset="/images/maryann-portrait-800.webp 800w, /images/maryann-portrait-1600.webp 1600w" sizes="(min-width: 960px) 34vw, 100vw" width="800" height="1000" alt={t(A.portraitAlt, lang)} decoding="async" loading="lazy" />
+        <img src="/images/maryann-portrait-800.webp" srcset="/images/maryann-portrait-800.webp 800w, /images/maryann-portrait-1600.webp 1600w" sizes="(min-width: 960px) 34vw, 100vw" width="800" height="1000" alt={t(A.portraitAlt, lang)} decoding="async" loading="eager" fetchpriority="high" />
       </figure>
       <div style="display:grid;gap:2rem">
         {story.length > 0 && <div class="story" data-reveal style="--d:1">{story.map(p => <p class="lead">{p}</p>)}</div>}
+        {/* Credentials and response time. Both are empty in site.js until Maryann writes them, and both
+            disappear entirely while they are: an empty promise is worse than no promise. */}
+        {credentials.length > 0 && (
+          <div class="about-creds" data-reveal style="--d:1">
+            <h2 class="title-l" style="font-size:1.6rem;margin-bottom:.9rem">{t(A.credentialsTitle, lang)}</h2>
+            <ul>{credentials.map(c => <li>{t(c, lang)}</li>)}</ul>
+          </div>
+        )}
+        {response && (
+          <div class="about-response" data-reveal style="--d:2">
+            <h2 class="title-l" style="font-size:1.6rem;margin-bottom:.5rem">{t(A.responseTitle, lang)}</h2>
+            <p>{response}</p>
+          </div>
+        )}
         <div class="bound-night" data-reveal style="--d:2">
           <h2 class="title-l" style="font-size:1.6rem">{t(UI.boundTitle, lang)}</h2>
           <p>{t(UI.boundText, lang)}</p>

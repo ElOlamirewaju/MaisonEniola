@@ -85,7 +85,12 @@ em.accent{font-style:italic;color:var(--glow)}
 .foot-langs a[aria-current]{color:var(--moon);font-weight:500}
 
 .mobile-bar{display:none}
+/* The sticky Enquire / WhatsApp bar is fixed over the page, so the page needs that much room at the
+   bottom or the bar sits on top of the final paragraph, the last button or the footer's fine print. */
+:root{--mobile-bar-h:0px}
 @media (max-width:767px){
+  :root{--mobile-bar-h:calc(66px + env(safe-area-inset-bottom))}
+  body{padding-bottom:var(--mobile-bar-h)}
   .mobile-bar{display:flex;gap:.5rem;position:fixed;left:0;right:0;bottom:0;z-index:50;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(3,19,31,.78);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-top:1px solid var(--moon-line)}
   .mobile-bar .btn{flex:1;min-height:46px;padding-inline:.8rem}
   body{padding-bottom:70px}
@@ -120,12 +125,12 @@ em.accent{font-style:italic;color:var(--glow)}
    class arrives with the bundle. Transform only, no fade: Chrome does not count text that fades in from
    opacity 0 as the largest paint (LCP). */
 @media (prefers-reduced-motion: no-preference){
-  .hero [data-reveal],.page-hero [data-reveal],.mhero [data-reveal],.motion .hero [data-reveal],.motion .page-hero [data-reveal],.motion .mhero [data-reveal]{animation:enter-hero .9s var(--luxury-ease) both;animation-delay:calc(var(--d,0) * 90ms + 120ms);transition:none;opacity:1;filter:none}
-  .hero .split .ln>span,.page-hero .split .ln>span,.mhero .split .ln>span,.motion .hero .split .ln>span,.motion .page-hero .split .ln>span,.motion .mhero .split .ln>span{animation:rise 1.2s var(--luxury-ease) both;animation-delay:calc(var(--i,0) * 100ms + 100ms);transition:none}
+  .hero [data-reveal],.page-hero [data-reveal],.mhero [data-reveal],.phero [data-reveal],.motion .hero [data-reveal],.motion .page-hero [data-reveal],.motion .mhero [data-reveal],.motion .phero [data-reveal]{animation:enter-hero .9s var(--luxury-ease) both;animation-delay:calc(var(--d,0) * 90ms + 120ms);transition:none;opacity:1;filter:none}
+  .hero .split .ln>span,.page-hero .split .ln>span,.mhero .split .ln>span,.phero .split .ln>span,.motion .hero .split .ln>span,.motion .page-hero .split .ln>span,.motion .mhero .split .ln>span,.motion .phero .split .ln>span{animation:rise 1.2s var(--luxury-ease) both;animation-delay:calc(var(--i,0) * 100ms + 100ms);transition:none}
 }
 @keyframes enter-hero{from{transform:translate3d(0,22px,0)}to{transform:none}}
 @keyframes rise{from{transform:translate3d(0,108%,0) rotate(2deg)}to{transform:none}}
-.split .ln{display:block;overflow:hidden;padding-bottom:.08em;margin-bottom:-.08em}
+.split .ln{display:block;overflow:hidden;padding:.06em .06em .22em;margin:-.06em -.06em -.22em}
 .split .ln>span{display:inline-block}
 .motion .split .ln>span{transform:translate3d(0,108%,0) rotate(2deg);transform-origin:0 100%;transition:transform 1.3s var(--luxury-ease);transition-delay:calc(var(--i,0) * 110ms + 150ms)}
 .motion .split.is-in .ln>span{transform:none}

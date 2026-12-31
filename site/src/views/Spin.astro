@@ -1,0 +1,136 @@
+---
+/* "Where should you travel next?" — the public spin game.
+
+   Every destination is rendered into the page at build time, so the whole list works with no JavaScript
+   at all: without scripts the spinner button is hidden and the full list shows instead. With scripts,
+   scripts/spin.js shuffles the reel and settles on one card.
+
+   The game suggests; it never quotes. No price, package or availability claim belongs on this page —
+   the honest note stays visible under the result. */
+import Base from '../layouts/Base.astro';
+import FinalCall from '../components/FinalCall.astro';
+import { COPY } from '../data/site.js';
+import { SPIN, SPIN_TAGS } from '../data/spin.js';
+import { UI, CONTACT } from '../data/content.js';
+import { t, href } from '../lib/i18n.js';
+import { ICON } from '../lib/icons.js';
+
+interface Props { lang: string }
+const { lang } = Astro.props;
+const S = COPY.spin;
+const waPlan = `https://wa.me/${CONTACT.wa}?text=${encodeURIComponent(t(UI.waPlan, lang))}`;
+---
+<Base lang={lang} slug="spin" title={t(S.title, lang)} description={t(S.lead, lang)}>
+  <section class="page-hero spin-hero">
+    <div class="wrap">
+      <span class="kicker" data-reveal>{t(S.kicker, lang)}</span>
+      <h1 class="title-xl" data-reveal style="--d:1">{t(S.heading, lang)}</h1>
+      <p class="lead" data-reveal style="--d:2">{t(S.lead, lang)}</p>
+    </div>
+  </section>
+
+  <section class="paper section">
+    <div class="wrap">
+      <div class="spin" data-spin data-lang={lang}>
+        {/* Filters. Without scripts these are plain anchors into the list below. */}
+        <fieldset class="spin-filters" data-spin-filters hidden>
+          <legend>{t(S.filterLabel, lang)}</legend>
+          <label><input type="radio" name="spin-tag" value="" checked /><span>{t(S.filterAll, lang)}</span></label>
+          {SPIN_TAGS.map(tag => (
+            <label><input type="radio" name="spin-tag" value={tag} /><span>{t(S.tags[tag], lang)}</span></label>
+          ))}
+        </fieldset>
+
+        <div class="spin-stage" data-spin-stage hidden>
+          <div class="spin-reel" data-spin-reel aria-hidden="true"></div>
+          <p class="spin-count" data-spin-count>{t(S.count, lang, { n: SPIN.length })}</p>
+          <button type="button" class="btn btn-primary spin-go" data-spin-go
+                  data-label-spin={t(S.spinBtn, lang)} data-label-busy={t(S.spinning, lang)} data-label-again={t(S.again, lang)}>
+            {t(S.spinBtn, lang)}
+          </button>
+        </div>
+
+        {/* The result is announced, so a screen reader hears where it landed. */}
+        <article class="spin-result" data-spin-result hidden aria-live="polite">
+          <p class="spin-result-kicker" data-spin-reskicker>{t(S.resultKicker, lang)}</p>
+          <h2 class="title-l" data-spin-name></h2>
+          <p class="spin-where" data-spin-where></p>
+          <p class="spin-why" data-spin-why></p>
+          <p class="spin-season"><b>{t(S.season, lang)}:</b> <span data-spin-season></span></p>
+          <div class="spin-acts">
+            <a class="btn btn-primary" data-spin-cta href={href(lang, 'enquire')}>{t(S.cta, lang)}</a>
+            <a class="btn btn-ghost" href={waPlan} target="_blank" rel="noopener"><Fragment set:html={ICON.wa} />{t(UI.whatsappShort, lang)}</a>
+          </div>
+        </article>
+
+        <p class="spin-honest">{t(S.honest, lang)}</p>
+
+        {/* The full list: the no-JavaScript fallback, and worth having for search engines and for browsing. */}
+        <details class="spin-list" data-spin-list open>
+          <summary><h2 class="subhead">{t(S.listTitle, lang)}</h2></summary>
+          <ul>
+            {SPIN.map(d => (
+              <li data-tag={d.tag}>
+                <h3>{t(d.name, lang)}</h3>
+                <p class="spin-where">{t(d.where, lang)}</p>
+                <p class="spin-why">{t(d.why, lang)}</p>
+                <p class="spin-season"><b>{t(S.season, lang)}:</b> {t(d.season, lang)}</p>
+                <a class="linklike" href={`${href(lang, 'enquire')}?s=2&amp;dest=${encodeURIComponent(t(d.name, lang))}`}>{t(S.cta, lang)}</a>
+              </li>
+            ))}
+          </ul>
+        </details>
+
+        <p class="spin-all">
+          <a class="btn btn-ghost" href={href(lang, 'travel')}>{t(S.ctaAll, lang)}</a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <FinalCall lang={lang} place="lisbon" />
+</Base>
+
+<script>
+  import { startSpin } from '../scripts/spin.js';
+  startSpin();
+</script>
+
+<style>
+  .spin { max-width: 54rem; margin-inline: auto; }
+
+  .spin-filters { border: 0; padding: 0; margin: 0 0 1.5rem; }
+  .spin-filters legend { font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; font-weight: 500; color: var(--ink-soft, #5a5a5a); margin-bottom: .6rem; padding: 0; }
+  .spin-filters label { display: inline-flex; align-items: center; margin: 0 .4rem .4rem 0; }
+  .spin-filters input { position: absolute; opacity: 0; width: 0; height: 0; }
+  .spin-filters span { display: inline-flex; align-items: center; min-height: 40px; padding: 0 1rem; border: 1px solid var(--line); border-radius: 999px; font-size: .88rem; cursor: pointer; transition: background .3s, color .3s, border-color .3s; }
+  .spin-filters input:checked + span { background: var(--ocean, #063A5C); border-color: var(--ocean, #063A5C); color: #fff; }
+  .spin-filters input:focus-visible + span { outline: 2px solid var(--gold, #E6A123); outline-offset: 2px; }
+
+  .spin-stage { text-align: center; padding: clamp(1.25rem, 4vw, 2rem); border: 1px solid var(--line); border-radius: var(--radius-s, 10px); background: var(--surface); }
+  .spin-reel { font-family: var(--serif); font-size: clamp(1.5rem, 6vw, 2.6rem); line-height: 1.15; min-height: 2.4em; display: flex; align-items: center; justify-content: center; padding: 0 .25rem; }
+  .spin-count { font-size: .8rem; color: var(--ink-soft, #5a5a5a); margin: .25rem 0 1rem; }
+  .spin-go { min-width: 11rem; min-height: 48px; }
+
+  .spin-result { margin-top: 1.5rem; padding: clamp(1.25rem, 4vw, 2rem); border: 1px solid var(--line); border-top: 6px solid var(--gold, #E6A123); border-radius: var(--radius-s, 10px); background: var(--surface); }
+  .spin-result[hidden] { display: none; }
+  .spin-result-kicker { font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; font-weight: 500; color: var(--ink-soft, #5a5a5a); margin: 0; }
+  .spin-result h2 { margin: .3rem 0 .2rem; }
+  .spin-where { font-size: .9rem; color: var(--ink-soft, #5a5a5a); margin: 0 0 .75rem; }
+  .spin-why { margin: 0 0 .75rem; }
+  .spin-season { font-size: .9rem; margin: 0; }
+  .spin-acts { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.25rem; }
+
+  .spin-honest { font-size: .85rem; color: var(--ink-soft, #5a5a5a); margin: 1.5rem 0 0; padding-top: 1rem; border-top: 1px solid var(--line); }
+
+  .spin-list { margin-top: 2.5rem; }
+  .spin-list summary { cursor: pointer; }
+  .spin-list summary h2 { display: inline; }
+  .spin-list ul { list-style: none; padding: 0; margin: 1.25rem 0 0; display: grid; gap: 1rem; }
+  .spin-list li { padding: 1rem 1.15rem; border: 1px solid var(--line); border-radius: var(--radius-s, 10px); background: var(--surface); }
+  .spin-list li[hidden] { display: none; }
+  .spin-list h3 { margin: 0 0 .15rem; font-size: 1.05rem; }
+  .spin-all { margin-top: 2rem; text-align: center; }
+
+  @media (min-width: 720px) { .spin-list ul { grid-template-columns: repeat(2, 1fr); } }
+</style>

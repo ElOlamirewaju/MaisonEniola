@@ -3,9 +3,10 @@
    the language switch, the consultation pill, and the menu button that opens the full-screen menu.
    The island persists across page changes (transition:persist), so scripts/chrome.js refreshes the
    aria-current marks and the language-switch targets after every navigation. */
-import { NAV, COPY } from '../data/site.js';
+import { NAV, COPY, PROFILES } from '../data/site.js';
 import { t, href } from '../lib/i18n.js';
 import { ICON } from '../lib/icons.js';
+import { UI } from '../data/content.js';
 
 interface Props { lang: string; slug?: string }
 const { lang, slug = '' } = Astro.props;
@@ -27,6 +28,12 @@ const C = COPY.common;
       <a href={href('en', slug)} lang="en" hreflang="en" data-lang-link="en" aria-current={lang === 'en' ? 'true' : undefined}>EN</a>
       <a href={href('es', slug)} lang="es" hreflang="es" data-lang-link="es" aria-current={lang === 'es' ? 'true' : undefined}>ES</a>
     </div>
+
+    {PROFILES.instagram && (
+      <a class="ig-link" href={PROFILES.instagram} target="_blank" rel="noopener" aria-label={t(UI.instagramFollow, lang)}>
+        <Fragment set:html={ICON.ig} />
+      </a>
+    )}
 
     <a class="pill" href={href(lang, 'enquire')} data-magnetic-item>{t(C.consult, lang)}</a>
 
@@ -71,10 +78,15 @@ const C = COPY.common;
     transition:transform .5s var(--luxury-ease),box-shadow .5s var(--luxury-ease),background-color .5s var(--luxury-ease)}
   .pill:hover{background:#AE3F12;box-shadow:0 12px 30px rgba(231,91,36,.28)}
 
+  .ig-link{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;border-radius:999px;color:var(--ocean-fixed);flex:none;
+    transition:color .4s var(--luxury-ease),background-color .4s var(--luxury-ease)}
+  .ig-link:hover,.ig-link:focus-visible{color:var(--coral-ink-fixed);background:rgba(6,58,92,.06)}
+  .ig-link svg{width:20px;height:20px}
+
   .menu-btn{display:none;min-height:46px;min-width:46px;border:1px solid rgba(6,58,92,.18);background:transparent;border-radius:999px;cursor:pointer;color:var(--ocean-fixed);align-items:center;justify-content:center;flex:none}
 
   @media (max-width:1079px){
-    .explore,.pill{display:none}
+    .explore,.pill,.ig-link{display:none}
     .menu-btn{display:inline-flex}
     .lang{margin-left:auto}
   }

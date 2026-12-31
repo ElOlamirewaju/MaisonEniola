@@ -25,6 +25,7 @@ export const MENU = [
   { slug: 'destinations', label: { en: 'Destinations', es: 'Destinos' } },
   { slug: 'reviews', label: { en: 'Reviews', es: 'Opiniones' } },
   { slug: 'about', label: { en: 'About', es: 'Sobre Maryann' } },
+  { slug: 'spin', label: { en: 'Where next?', es: '¿Adónde vamos?' } },
 ];
 
 /* Links to review and social profiles. Leave a value empty and its button is hidden.
@@ -34,7 +35,12 @@ export const PROFILES = {
   google: '',
   bodas: '',
   hitched: '',
-  instagram: '',
+  // The business account (confirmed by Maryann, 31 Dec 2026). The clean profile URL is used on
+  // purpose: the ?gwpx= and ?utm_source=qr parameters on a shared QR link are single-use tracking
+  // and do not belong in a permanent site link.
+  // Leave this as an empty string and every Instagram link on the site disappears cleanly.
+  instagram: 'https://www.instagram.com/maison.eniola/',
+  instagramHandle: '@maison.eniola',
   pinterest: '',
 };
 
@@ -251,6 +257,33 @@ export const COPY = {
     anon: { en: 'A client', es: 'Cliente' },
     read: { en: 'Read more reviews', es: 'Leer más opiniones' },
   },
+  // The public spin game: "Where should you travel next?" (views/Spin.astro, data/spin.js, scripts/spin.js).
+  spin: {
+    title: { en: 'Where should you travel next?', es: '¿Adónde deberías viajar?' },
+    kicker: { en: 'A bit of fun', es: 'Un juego' },
+    heading: { en: 'Where should you travel next?', es: '¿Adónde deberías viajar?' },
+    lead: { en: 'Stuck for ideas? Give it a spin. You will land on a real place, with the months that usually suit it and a line on what it is actually like.', es: '¿Sin ideas? Dale a girar. Caerás en un lugar real, con los meses que suelen venirle bien y una línea sobre cómo es de verdad.' },
+    spinBtn: { en: 'Spin', es: 'Girar' },
+    spinning: { en: 'Spinning…', es: 'Girando…' },
+    again: { en: 'Spin again', es: 'Girar otra vez' },
+    resultKicker: { en: 'You are going to', es: 'Te vas a' },
+    season: { en: 'Usually best', es: 'Mejor época' },
+    filterLabel: { en: 'Narrow it down', es: 'Afina la búsqueda' },
+    filterAll: { en: 'Anywhere', es: 'Donde sea' },
+    tags: {
+      city: { en: 'Cities', es: 'Ciudades' },
+      nature: { en: 'Outdoors', es: 'Naturaleza' },
+      coast: { en: 'Coast', es: 'Costa' },
+      culture: { en: 'Culture', es: 'Cultura' },
+    },
+    cta: { en: 'Plan this trip', es: 'Planificar este viaje' },
+    ctaAll: { en: 'See travel planning and prices', es: 'Ver planificación de viajes y precios' },
+    count: { en: '{n} places in the hat', es: '{n} lugares en el sombrero' },
+    // Honest framing: the game suggests, it does not quote. Keep this on the page.
+    honest: { en: 'This is a game, not a quote. Nothing here is a price, a package or a promise that a trip is available on your dates. Tell Maryann where you landed and she will check it properly against your brief, your dates and your budget.', es: 'Esto es un juego, no un presupuesto. Nada de aquí es un precio, un paquete ni una promesa de que el viaje esté disponible en tus fechas. Cuenta a Maryann dónde has caído y lo comprobará como corresponde según tu idea, tus fechas y tu presupuesto.' },
+    noScript: { en: 'The spinner needs JavaScript. Here is the whole list instead.', es: 'El juego necesita JavaScript. Aquí tienes la lista completa.' },
+    listTitle: { en: 'Every place in the hat', es: 'Todos los lugares del sombrero' },
+  },
   about: {
     title: { en: 'About', es: 'Sobre Maryann' },
     kicker: { en: 'About', es: 'Sobre mí' },
@@ -260,6 +293,25 @@ export const COPY = {
     story: { en: '', es: '' },
     portraitAlt: { en: 'Maryann Eniola seated on a leather bench in a navy suit, looking at the camera', es: 'Maryann Eniola sentada en un banco de cuero con traje azul marino, mirando a la cámara' },
     principlesTitle: { en: 'What you can count on', es: 'Con lo que puedes contar' },
+
+    /* TO FILL IN — both blocks below are empty on purpose and simply do not render while they are.
+       Write them in Maryann's own words; nothing here should be guessed on her behalf.
+
+       credentials: what she has actually done, one line each. Years planning, languages spoken,
+       countries she has sourced in, the kind of events she has run. No invented qualifications,
+       and nothing that reads as a licence or registration she does not hold: the site says travel
+       planner and travel designer, never certified travel agent. For example:
+         { en: 'Planning trips and sourcing venues since 20XX', es: 'Planificando viajes y buscando espacios desde 20XX' },
+    */
+    credentialsTitle: { en: 'Who you are working with', es: 'Con quién trabajas' },
+    credentials: [],
+
+    /* response: how quickly an enquiry actually gets a reply, and in which hours. Only promise what
+       can be kept every week, including the weeks she is travelling with clients. For example:
+         { en: 'Enquiries are answered within one working day, Monday to Friday, 9:00 to 18:00 CET.', es: '...' }
+    */
+    responseTitle: { en: 'When you will hear back', es: 'Cuándo tendrás respuesta' },
+    response: { en: '', es: '' },
   },
   notFound: {
     title: { en: 'This path isn’t on the map.', es: 'Este camino no está en el mapa.' },

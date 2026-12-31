@@ -58,7 +58,7 @@ export function controlsHTML(state, lang, uid) {
   const t = o => tr(o, lang), svc = SERVICES[state.svc], tier = svc.tiers[state.tier];
   const addons = tier.addons.filter(a => a.type !== 'ref');
   const services = SERVICES.map((s, i) => `<div class="opt"><input type="radio" name="${uid}-svc" id="${uid}-s${i}" value="${i}" data-svc ${i === state.svc ? 'checked' : ''}><label for="${uid}-s${i}">${esc(t(s.short))}</label></div>`).join('');
-  const tiers = svc.tiers.map((x, i) => `<div class="opt"><input type="radio" name="${uid}-tier" id="${uid}-t${i}" value="${i}" data-tier ${i === state.tier ? 'checked' : ''}><label for="${uid}-t${i}">${esc(x.name)}<small>${esc(t(x.pick))} · ${t(UI.from).toLowerCase()} ${money(x.price, lang)}${x.plus ? '+' : ''}</small></label></div>`).join('');
+  const tiers = svc.tiers.map((x, i) => `<div class="opt"><input type="radio" name="${uid}-tier" id="${uid}-t${i}" value="${i}" data-tier ${i === state.tier ? 'checked' : ''}><label for="${uid}-t${i}">${esc(x.name)}<small>${esc(t(x.pick))} · ${t(UI.from).toLowerCase()} ${money(x.price, lang)}</small></label></div>`).join('');
   const rows = addons.map(a => {
     const id = `${uid}-a-${a.id}`, v = state.add[a.id] || 0;
     const ctl = a.type === 'qty'

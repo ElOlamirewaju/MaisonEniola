@@ -23,7 +23,7 @@ const addonPrice = a => {
       <h3 id={`tn-${key}`} class="drift d2">{tr.name}</h3>
       <p class="tier-sub drift d3">{t(tr.sub, lang)}</p>
     </div>
-    <div class="tier-price drift d2"><small>{t(UI.from, lang)}</small><strong>{money(tr.price, lang)}{tr.plus ? '+' : ''}</strong><span>{fx(tr.price, lang)}</span></div>
+    <div class="tier-price drift d2"><small>{t(UI.from, lang)}</small><strong>{money(tr.price, lang)}</strong><span>{fx(tr.price, lang)}</span></div>
   </div>
   <p class="tier-best drift d4"><b>{t(UI.bestFor, lang)}:</b> {t(tr.best, lang)}</p>
   <div class="tier-body">

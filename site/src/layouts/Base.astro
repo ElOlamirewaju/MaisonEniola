@@ -5,7 +5,7 @@ import '../styles/immersive.css';
 import '../styles/components.css';
 import { ClientRouter } from 'astro:transitions';
 import LuxuryNav from '../components/LuxuryNav.astro';
-import { MENU, COPY } from '../data/site.js';
+import { MENU, COPY, PROFILES } from '../data/site.js';
 import { CONTACT, UI, LEGAL } from '../data/content.js';
 import { t, href } from '../lib/i18n.js';
 import { ICON } from '../lib/icons.js';
@@ -21,6 +21,9 @@ const C = COPY.common;
 const brand = COPY.meta.brand, tagline = COPY.meta.tagline;
 const pageTitle = slug ? `${title} | ${COPY.meta.titleSuffix}` : title;
 const year = new Date().getFullYear();
+/* Every WhatsApp link opens with the PLAN line, so an enquiry arrives already labelled and Maryann
+   can see at a glance that it came from the website rather than a DM. */
+const waPlan = `https://wa.me/${CONTACT.wa}?text=${encodeURIComponent(t(UI.waPlan, lang))}`;
 ---
 <!doctype html>
 <html lang={lang}>
@@ -78,7 +81,8 @@ const year = new Date().getFullYear();
       </nav>
       <div class="menu-foot">
         <a class="btn btn-light" href={href(lang, 'enquire')}>{t(C.startEnquiry, lang)}</a>
-        <a class="btn btn-glass" href={`https://wa.me/${CONTACT.wa}`} target="_blank" rel="noopener"><Fragment set:html={ICON.wa} />WhatsApp</a>
+        <a class="btn btn-glass" href={waPlan} target="_blank" rel="noopener"><Fragment set:html={ICON.wa} />WhatsApp</a>
+        {PROFILES.instagram && <a class="btn btn-glass" href={PROFILES.instagram} target="_blank" rel="noopener"><Fragment set:html={ICON.ig} />Instagram</a>}
         <a class="btn btn-glass" href={href(other, altSlug)} lang={other} hreflang={other}>{other === 'es' ? 'Español' : 'English'}</a>
       </div>
     </div>
@@ -104,8 +108,9 @@ const year = new Date().getFullYear();
             <h2>{t(C.contact, lang)}</h2>
             <ul>
               <li><a href={href(lang, 'enquire')}>{t(C.startEnquiry, lang)}</a></li>
-              <li><a href={`https://wa.me/${CONTACT.wa}`} target="_blank" rel="noopener">WhatsApp {CONTACT.waLabel}</a></li>
+              <li><a href={waPlan} target="_blank" rel="noopener">WhatsApp {CONTACT.waLabel}</a></li>
               <li><a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></li>
+              {PROFILES.instagram && <li><a href={PROFILES.instagram} target="_blank" rel="noopener">Instagram {PROFILES.instagramHandle}</a></li>}
               <li>{t(UI.footLangs, lang)}</li>
             </ul>
           </div>
@@ -137,7 +142,7 @@ const year = new Date().getFullYear();
 
     <div class="mobile-bar">
       <a class="btn btn-light" href={href(lang, 'enquire')}>{t(C.enquire, lang)}</a>
-      <a class="btn btn-glass" href={`https://wa.me/${CONTACT.wa}`} target="_blank" rel="noopener"><Fragment set:html={ICON.wa} />WhatsApp</a>
+      <a class="btn btn-glass" href={waPlan} target="_blank" rel="noopener"><Fragment set:html={ICON.wa} />WhatsApp</a>
     </div>
 
     <div class="grain" aria-hidden="true"></div>
